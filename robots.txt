@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pullaway.co.uk/sitemap.xml
