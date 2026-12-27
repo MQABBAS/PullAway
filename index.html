@@ -30,15 +30,15 @@
       "name": "PullAway",
       "url": "https://pullaway.co.uk/",
       "logo": "https://pullaway.co.uk/assets/icon-512.png",
-      "parentOrganization": { "@id": "https://www.drivesq.co.uk/#org" },
+      "parentOrganization": { "@id": "https://www.drivesq.co.uk/#school" },
       "sameAs": ["https://www.drivesq.co.uk/", "https://sqdrivingschool.com/"]
     },
     {
       "@type": "DrivingSchool",
-      "@id": "https://www.drivesq.co.uk/#org",
-      "name": "DriveSQ",
+      "@id": "https://www.drivesq.co.uk/#school",
+      "name": "DriveSQ Driving School",
       "url": "https://www.drivesq.co.uk/",
-      "subOrganization": { "@id": "https://pullaway.co.uk/#org" }
+      "subOrganization": [{ "@id": "https://pullaway.co.uk/#org" }, { "@type": "Organization", "@id": "https://sqdrivingschool.com/#org", "name": "SQ Driving School", "url": "https://sqdrivingschool.com/" }]
     },
     {
       "@type": "SoftwareApplication",
@@ -46,7 +46,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, iPhone, Android",
       "description": "Driving school management software: enquiries, automatic assignment to instructors, instructor offers, diary, learner profiles, payment records and a learning library.",
-      "creator": { "@id": "https://www.drivesq.co.uk/#org" },
+      "creator": { "@id": "https://www.drivesq.co.uk/#school" },
       "publisher": { "@id": "https://pullaway.co.uk/#org" }
     },
     {
