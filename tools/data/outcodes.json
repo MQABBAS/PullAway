@@ -1,0 +1,1515 @@
+{
+"M1": {
+"latitude": 53.47754245072995,
+"longitude": -2.236135180656931,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Ardwick",
+"Deansgate",
+"Hulme",
+"Piccadilly"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M2": {
+"latitude": 53.48043447887321,
+"longitude": -2.244519877934274,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Deansgate",
+"Piccadilly"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M3": {
+"latitude": 53.483773328660384,
+"longitude": -2.252914559190033,
+"admin_district": [
+"Manchester",
+"Salford"
+],
+"admin_ward": [
+"Blackfriars & Trinity",
+"Broughton",
+"Cheetham",
+"Deansgate",
+"Hulme",
+"Ordsall"
+],
+"parish": [
+"Manchester, unparished area",
+"Salford, unparished area"
+]
+},
+"M4": {
+"latitude": 53.485061649812764,
+"longitude": -2.2301021385767807,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Ancoats & Beswick",
+"Cheetham",
+"Deansgate",
+"Miles Platting & Newton Heath",
+"Piccadilly"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M5": {
+"latitude": 53.47890410108871,
+"longitude": -2.282760013996892,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Ordsall",
+"Pendleton & Charlestown",
+"Quays",
+"Weaste & Seedley"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M6": {
+"latitude": 53.49281987799039,
+"longitude": -2.2984081877990445,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Claremont",
+"Eccles",
+"Pendleton & Charlestown",
+"Weaste & Seedley"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M7": {
+"latitude": 53.5055388664955,
+"longitude": -2.2628288857509595,
+"admin_district": [
+"Bury",
+"Manchester",
+"Salford"
+],
+"admin_ward": [
+"Broughton",
+"Cheetham",
+"Crumpsall",
+"Kersal & Broughton Park",
+"St. Mary's"
+],
+"parish": [
+"Bury, unparished area",
+"Manchester, unparished area",
+"Salford, unparished area"
+]
+},
+"M8": {
+"latitude": 53.50871203860528,
+"longitude": -2.2401431357409773,
+"admin_district": [
+"Bury",
+"Manchester",
+"Salford"
+],
+"admin_ward": [
+"Broughton",
+"Cheetham",
+"Crumpsall",
+"Harpurhey",
+"Higher Blackley",
+"Sedgley"
+],
+"parish": [
+"Bury, unparished area",
+"Manchester, unparished area",
+"Salford, unparished area"
+]
+},
+"M9": {
+"latitude": 53.522002950184486,
+"longitude": -2.213907887453877,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Charlestown",
+"Crumpsall",
+"Harpurhey",
+"Higher Blackley",
+"Moston"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M11": {
+"latitude": 53.47881907246381,
+"longitude": -2.180990420289856,
+"admin_district": [
+"Manchester",
+"Tameside"
+],
+"admin_ward": [
+"Ancoats & Beswick",
+"Clayton & Openshaw",
+"Droylsden East"
+],
+"parish": [
+"Manchester, unparished area",
+"Tameside, unparished area"
+]
+},
+"M12": {
+"latitude": 53.464407221343855,
+"longitude": -2.2019307687747034,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Ancoats & Beswick",
+"Ardwick",
+"Gorton & Abbey Hey",
+"Levenshulme",
+"Longsight",
+"Piccadilly",
+"Rusholme"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M13": {
+"latitude": 53.460476794661126,
+"longitude": -2.215434566735112,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Ardwick",
+"Hulme",
+"Longsight",
+"Rusholme"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M14": {
+"latitude": 53.44855434324061,
+"longitude": -2.2259233096836053,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Ardwick",
+"Fallowfield",
+"Hulme",
+"Moss Side",
+"Old Moat",
+"Rusholme",
+"Whalley Range",
+"Withington"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M15": {
+"latitude": 53.46771334810116,
+"longitude": -2.2517065268987353,
+"admin_district": [
+"Manchester",
+"Trafford"
+],
+"admin_ward": [
+"Ardwick",
+"Deansgate",
+"Gorse Hill & Cornbrook",
+"Hulme",
+"Moss Side",
+"Old Trafford"
+],
+"parish": [
+"Manchester, unparished area",
+"Trafford, unparished area"
+]
+},
+"M16": {
+"latitude": 53.45522441628962,
+"longitude": -2.2650053981900453,
+"admin_district": [
+"Manchester",
+"Trafford"
+],
+"admin_ward": [
+"Chorlton",
+"Chorlton Park",
+"Gorse Hill & Cornbrook",
+"Longford",
+"Moss Side",
+"Old Trafford",
+"Whalley Range"
+],
+"parish": [
+"Manchester, unparished area",
+"Trafford, unparished area"
+]
+},
+"M17": {
+"latitude": 53.46797298757766,
+"longitude": -2.319748546583849,
+"admin_district": [
+"Salford",
+"Trafford"
+],
+"admin_ward": [
+"Davyhulme",
+"Gorse Hill & Cornbrook",
+"Lostock & Barton",
+"Pendleton & Charlestown"
+],
+"parish": [
+"Salford, unparished area",
+"Trafford, unparished area"
+]
+},
+"M18": {
+"latitude": 53.46115052268914,
+"longitude": -2.1707661512605037,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Gorton & Abbey Hey",
+"Levenshulme",
+"Longsight"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M19": {
+"latitude": 53.436412661710094,
+"longitude": -2.1962306480793052,
+"admin_district": [
+"Manchester",
+"Stockport"
+],
+"admin_ward": [
+"Burnage",
+"Didsbury East",
+"Heatons North",
+"Heatons South",
+"Levenshulme",
+"Longsight",
+"Reddish North",
+"Rusholme"
+],
+"parish": [
+"Manchester, unparished area",
+"Stockport, unparished area"
+]
+},
+"M20": {
+"latitude": 53.424208737991364,
+"longitude": -2.232701856768557,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Burnage",
+"Chorlton Park",
+"Didsbury East",
+"Didsbury West",
+"Old Moat",
+"Withington"
+],
+"parish": [
+"Manchester, unparished area"
+]
+},
+"M21": {
+"latitude": 53.438010982118236,
+"longitude": -2.272930090784043,
+"admin_district": [
+"Manchester",
+"Trafford"
+],
+"admin_ward": [
+"Chorlton",
+"Chorlton Park",
+"Longford",
+"Whalley Range"
+],
+"parish": [
+"Manchester, unparished area",
+"Trafford, unparished area"
+]
+},
+"M22": {
+"latitude": 53.38576923280864,
+"longitude": -2.260125743164871,
+"admin_district": [
+"Cheshire East",
+"Manchester",
+"Stockport"
+],
+"admin_ward": [
+"Cheadle West & Gatley",
+"Northenden",
+"Sharston",
+"Wilmslow Lacey Green",
+"Woodhouse Park"
+],
+"parish": [
+"Manchester, unparished area",
+"Stockport, unparished area",
+"Styal"
+]
+},
+"M23": {
+"latitude": 53.3996248168498,
+"longitude": -2.2888158998779007,
+"admin_district": [
+"Manchester",
+"Trafford"
+],
+"admin_ward": [
+"Baguley",
+"Brooklands",
+"Northenden",
+"Timperley North"
+],
+"parish": [
+"Manchester, unparished area",
+"Trafford, unparished area"
+]
+},
+"M24": {
+"latitude": 53.55175008983445,
+"longitude": -2.1981222710795865,
+"admin_district": [
+"Bury",
+"Manchester",
+"Oldham",
+"Rochdale"
+],
+"admin_ward": [
+"Castleton",
+"Chadderton North",
+"Chadderton South",
+"East Middleton",
+"Higher Blackley",
+"Holyrood",
+"Hopwood Hall",
+"North Middleton",
+"South Middleton",
+"Unsworth",
+"West Middleton"
+],
+"parish": [
+"Bury, unparished area",
+"Manchester, unparished area",
+"Oldham, unparished area",
+"Rochdale, unparished area"
+]
+},
+"M25": {
+"latitude": 53.52829655089057,
+"longitude": -2.2757692124681936,
+"admin_district": [
+"Bury",
+"Manchester"
+],
+"admin_ward": [
+"Higher Blackley",
+"Holyrood",
+"Sedgley",
+"St. Mary's",
+"Unsworth"
+],
+"parish": [
+"Bury, unparished area",
+"Manchester, unparished area"
+]
+},
+"M26": {
+"latitude": 53.56236573580525,
+"longitude": -2.334624998841249,
+"admin_district": [
+"Bolton",
+"Bury"
+],
+"admin_ward": [
+"Bury West",
+"Kearsley",
+"Little Lever & Darcy Lever",
+"Pilkington Park",
+"Radcliffe East",
+"Radcliffe North & Ainsworth",
+"Radcliffe West"
+],
+"parish": [
+"Bolton, unparished area",
+"Bury, unparished area"
+]
+},
+"M27": {
+"latitude": 53.512105637681145,
+"longitude": -2.3363559619565235,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Claremont",
+"Pendlebury & Clifton",
+"Swinton Park",
+"Swinton & Wardley",
+"Worsley & Westwood Park"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M28": {
+"latitude": 53.514734294380034,
+"longitude": -2.3998178367528897,
+"admin_district": [
+"Salford",
+"Wigan"
+],
+"admin_ward": [
+"Astley",
+"Boothstown & Ellenbrook",
+"Little Hulton",
+"Swinton & Wardley",
+"Tyldesley & Mosley Common",
+"Walkden North",
+"Walkden South",
+"Worsley & Westwood Park"
+],
+"parish": [
+"Salford, unparished area",
+"Wigan, unparished area"
+]
+},
+"M30": {
+"latitude": 53.48431000314793,
+"longitude": -2.3550323767051435,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Barton & Winton",
+"Eccles",
+"Higher Irlam & Peel Green",
+"Weaste & Seedley",
+"Worsley & Westwood Park"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M31": {
+"latitude": 53.41912279400749,
+"longitude": -2.424640355805244,
+"admin_district": [
+"Trafford"
+],
+"admin_ward": [
+"Bucklow-St Martins",
+"Urmston"
+],
+"parish": [
+"Carrington",
+"Partington",
+"Trafford, unparished area"
+]
+},
+"M32": {
+"latitude": 53.45102546391754,
+"longitude": -2.3094260706921923,
+"admin_district": [
+"Trafford"
+],
+"admin_ward": [
+"Gorse Hill & Cornbrook",
+"Longford",
+"Lostock & Barton",
+"Sale Central",
+"Stretford & Humphrey Park"
+],
+"parish": [
+"Trafford, unparished area"
+]
+},
+"M33": {
+"latitude": 53.42098500385853,
+"longitude": -2.3263871356913204,
+"admin_district": [
+"Manchester",
+"Trafford"
+],
+"admin_ward": [
+"Ashton upon Mersey",
+"Broadheath",
+"Brooklands",
+"Bucklow-St Martins",
+"Manor",
+"Sale Central",
+"Sale Moor",
+"Timperley North"
+],
+"parish": [
+"Carrington",
+"Manchester, unparished area",
+"Trafford, unparished area"
+]
+},
+"M34": {
+"latitude": 53.45658197971924,
+"longitude": -2.1185632784711377,
+"admin_district": [
+"Tameside"
+],
+"admin_ward": [
+"Audenshaw",
+"Denton North East",
+"Denton South",
+"Denton West",
+"St Peter's"
+],
+"parish": [
+"Tameside, unparished area"
+]
+},
+"M35": {
+"latitude": 53.50720203578155,
+"longitude": -2.15499543126177,
+"admin_district": [
+"Oldham"
+],
+"admin_ward": [
+"Failsworth East",
+"Failsworth West"
+],
+"parish": [
+"Oldham, unparished area"
+]
+},
+"M38": {
+"latitude": 53.53276553474317,
+"longitude": -2.4236458821752263,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Little Hulton",
+"Walkden North",
+"Walkden South"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M40": {
+"latitude": 53.50404937804882,
+"longitude": -2.1911572080344355,
+"admin_district": [
+"Manchester",
+"Oldham"
+],
+"admin_ward": [
+"Ancoats & Beswick",
+"Chadderton South",
+"Charlestown",
+"Clayton & Openshaw",
+"Failsworth West",
+"Harpurhey",
+"Miles Platting & Newton Heath",
+"Moston"
+],
+"parish": [
+"Manchester, unparished area",
+"Oldham, unparished area"
+]
+},
+"M41": {
+"latitude": 53.451014301960775,
+"longitude": -2.36549897843137,
+"admin_district": [
+"Trafford"
+],
+"admin_ward": [
+"Bucklow-St Martins",
+"Davyhulme",
+"Flixton",
+"Lostock & Barton",
+"Stretford & Humphrey Park",
+"Urmston"
+],
+"parish": [
+"Carrington",
+"Trafford, unparished area"
+]
+},
+"M43": {
+"latitude": 53.48348601762827,
+"longitude": -2.1491349791666683,
+"admin_district": [
+"Manchester",
+"Tameside"
+],
+"admin_ward": [
+"Ashton Waterloo",
+"Audenshaw",
+"Clayton & Openshaw",
+"Droylsden East",
+"Droylsden West"
+],
+"parish": [
+"Manchester, unparished area",
+"Tameside, unparished area"
+]
+},
+"M44": {
+"latitude": 53.44079752719662,
+"longitude": -2.4272045020920503,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Cadishead & Lower Irlam",
+"Higher Irlam & Peel Green"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M45": {
+"latitude": 53.54762694582046,
+"longitude": -2.290383964396284,
+"admin_district": [
+"Bury"
+],
+"admin_ward": [
+"Besses",
+"Holyrood",
+"Pilkington Park",
+"St. Mary's",
+"Unsworth"
+],
+"parish": [
+"Bury, unparished area"
+]
+},
+"M50": {
+"latitude": 53.47484259405936,
+"longitude": -2.2944862029702993,
+"admin_district": [
+"Salford"
+],
+"admin_ward": [
+"Pendleton & Charlestown",
+"Quays",
+"Weaste & Seedley"
+],
+"parish": [
+"Salford, unparished area"
+]
+},
+"M90": {
+"latitude": 53.36354235365853,
+"longitude": -2.278193170731706,
+"admin_district": [
+"Manchester"
+],
+"admin_ward": [
+"Northenden",
+"Woodhouse Park"
+],
+"parish": [
+"Manchester, unparished area",
+"Ringway"
+]
+},
+"BL0": {
+"latitude": 53.6486172748227,
+"longitude": -2.3168583563829768,
+"admin_district": [
+"Bury",
+"Rossendale"
+],
+"admin_ward": [
+"Bury West",
+"Greenfield & Eden",
+"North Manor",
+"Radcliffe West",
+"Ramsbottom"
+],
+"parish": [
+"Bury, unparished area",
+"Rossendale, unparished area"
+]
+},
+"BL1": {
+"latitude": 53.59049900701944,
+"longitude": -2.4450063331533523,
+"admin_district": [
+"Bolton"
+],
+"admin_ward": [
+"Astley Bridge",
+"Bradshaw",
+"Halliwell",
+"Heaton, Lostock & Chew Moor",
+"Horwich North",
+"Queens Park & Central",
+"Smithills",
+"Tonge with the Haulgh"
+],
+"parish": [
+"Bolton, unparished area",
+"Horwich"
+]
+},
+"BL2": {
+"latitude": 53.588494309027794,
+"longitude": -2.3950397378472212,
+"admin_district": [
+"Bolton",
+"Bury"
+],
+"admin_ward": [
+"Bradshaw",
+"Breightmet",
+"Bromley Cross",
+"Great Lever",
+"Halliwell",
+"Little Lever & Darcy Lever",
+"Queens Park & Central",
+"Radcliffe North & Ainsworth",
+"Tonge with the Haulgh"
+],
+"parish": [
+"Bolton, unparished area",
+"Bury, unparished area"
+]
+},
+"BL3": {
+"latitude": 53.564591945205365,
+"longitude": -2.431811720259553,
+"admin_district": [
+"Bolton",
+"Bury"
+],
+"admin_ward": [
+"Farnworth North",
+"Great Lever",
+"Heaton, Lostock & Chew Moor",
+"Hulton",
+"Little Lever & Darcy Lever",
+"Queens Park & Central",
+"Radcliffe West",
+"Rumworth",
+"Westhoughton North & Hunger Hill"
+],
+"parish": [
+"Bolton, unparished area",
+"Bury, unparished area"
+]
+},
+"BL4": {
+"latitude": 53.54637307882352,
+"longitude": -2.4018485858823526,
+"admin_district": [
+"Bolton"
+],
+"admin_ward": [
+"Farnworth North",
+"Farnworth South",
+"Horwich South & Blackrod",
+"Hulton",
+"Kearsley"
+],
+"parish": [
+"Bolton, unparished area",
+"Horwich"
+]
+},
+"BL5": {
+"latitude": 53.5481346784703,
+"longitude": -2.5156517847025466,
+"admin_district": [
+"Bolton"
+],
+"admin_ward": [
+"Halliwell",
+"Horwich South & Blackrod",
+"Hulton",
+"Westhoughton North & Hunger Hill",
+"Westhoughton South"
+],
+"parish": [
+"Bolton, unparished area",
+"Horwich",
+"Westhoughton"
+]
+},
+"BL6": {
+"latitude": 53.591842444553464,
+"longitude": -2.5408355917566245,
+"admin_district": [
+"Bolton",
+"Chorley"
+],
+"admin_ward": [
+"Adlington & Anderton",
+"Heaton, Lostock & Chew Moor",
+"Horwich North",
+"Horwich South & Blackrod",
+"Smithills",
+"Westhoughton North & Hunger Hill"
+],
+"parish": [
+"Anderton",
+"Blackrod",
+"Bolton, unparished area",
+"Horwich",
+"Rivington",
+"Westhoughton"
+]
+},
+"BL7": {
+"latitude": 53.6316963248032,
+"longitude": -2.422362830708664,
+"admin_district": [
+"Blackburn with Darwen",
+"Bolton"
+],
+"admin_ward": [
+"Astley Bridge",
+"Bradshaw",
+"Bromley Cross",
+"West Pennine"
+],
+"parish": [
+"Bolton, unparished area",
+"North Turton"
+]
+},
+"BL8": {
+"latitude": 53.60506960455913,
+"longitude": -2.3279484311199194,
+"admin_district": [
+"Blackburn with Darwen",
+"Bolton",
+"Bury",
+"Rossendale"
+],
+"admin_ward": [
+"Bradshaw",
+"Bury East",
+"Bury West",
+"Elton",
+"Helmshore",
+"North Manor",
+"Radcliffe North & Ainsworth",
+"Ramsbottom",
+"Tottington",
+"West Pennine"
+],
+"parish": [
+"Bolton, unparished area",
+"Bury, unparished area",
+"North Turton",
+"Rossendale, unparished area"
+]
+},
+"BL9": {
+"latitude": 53.592231252062994,
+"longitude": -2.28708200675169,
+"admin_district": [
+"Bury",
+"Rochdale",
+"Rossendale"
+],
+"admin_ward": [
+"Besses",
+"Bury East",
+"Bury West",
+"Greenfield & Eden",
+"Moorside",
+"Norden",
+"North Manor",
+"Pilkington Park",
+"Radcliffe East",
+"Ramsbottom",
+"Redvales",
+"Unsworth",
+"West Heywood"
+],
+"parish": [
+"Bury, unparished area",
+"Rochdale, unparished area",
+"Rossendale, unparished area"
+]
+},
+"OL1": {
+"latitude": 53.5499213050193,
+"longitude": -2.1069310759330726,
+"admin_district": [
+"Oldham"
+],
+"admin_ward": [
+"Chadderton Central",
+"Chadderton North",
+"Coldhurst",
+"Royton North",
+"Royton South",
+"Saddleworth North",
+"Shaw",
+"St James'",
+"St Mary's"
+],
+"parish": [
+"Oldham, unparished area",
+"Saddleworth",
+"Shaw and Crompton"
+]
+},
+"OL2": {
+"latitude": 53.57316713211012,
+"longitude": -2.1099697999999996,
+"admin_district": [
+"Oldham",
+"Rochdale"
+],
+"admin_ward": [
+"Balderstone & Kirkholt",
+"Crompton",
+"Royton North",
+"Royton South",
+"Shaw",
+"St Mary's"
+],
+"parish": [
+"Oldham, unparished area",
+"Rochdale, unparished area",
+"Shaw and Crompton"
+]
+},
+"OL3": {
+"latitude": 53.55329048739494,
+"longitude": -2.0115367142857132,
+"admin_district": [
+"Oldham"
+],
+"admin_ward": [
+"Failsworth East",
+"Royton North",
+"Saddleworth North",
+"Saddleworth South"
+],
+"parish": [
+"Oldham, unparished area",
+"Saddleworth"
+]
+},
+"OL4": {
+"latitude": 53.54244003148858,
+"longitude": -2.0734166736641195,
+"admin_district": [
+"Oldham"
+],
+"admin_ward": [
+"Alexandra",
+"Saddleworth North",
+"Saddleworth South",
+"Saddleworth West & Lees",
+"Shaw",
+"St James'",
+"St Mary's",
+"Waterhead"
+],
+"parish": [
+"Oldham, unparished area",
+"Saddleworth",
+"Shaw and Crompton"
+]
+},
+"OL5": {
+"latitude": 53.518058381081104,
+"longitude": -2.038418283783783,
+"admin_district": [
+"Oldham",
+"Tameside"
+],
+"admin_ward": [
+"Mossley",
+"Saddleworth South",
+"Stalybridge North"
+],
+"parish": [
+"Mossley",
+"Saddleworth",
+"Tameside, unparished area"
+]
+},
+"OL6": {
+"latitude": 53.49469903452122,
+"longitude": -2.0858263953229415,
+"admin_district": [
+"Oldham",
+"Tameside"
+],
+"admin_ward": [
+"Alexandra",
+"Ashton Hurst",
+"Ashton St Michael's",
+"Ashton Waterloo",
+"Audenshaw",
+"Mossley",
+"St Peter's"
+],
+"parish": [
+"Oldham, unparished area",
+"Tameside, unparished area"
+]
+},
+"OL7": {
+"latitude": 53.49066268883614,
+"longitude": -2.1072508622327786,
+"admin_district": [
+"Tameside"
+],
+"admin_ward": [
+"Ashton Waterloo",
+"Audenshaw",
+"Droylsden East",
+"St Peter's"
+],
+"parish": [
+"Tameside, unparished area"
+]
+},
+"OL8": {
+"latitude": 53.52583975853952,
+"longitude": -2.11684330859835,
+"admin_district": [
+"Oldham"
+],
+"admin_ward": [
+"Alexandra",
+"Coldhurst",
+"Failsworth East",
+"Hollinwood",
+"Medlock Vale",
+"St Mary's",
+"Werneth"
+],
+"parish": [
+"Oldham, unparished area"
+]
+},
+"OL9": {
+"latitude": 53.53919293415636,
+"longitude": -2.144415697530861,
+"admin_district": [
+"Oldham"
+],
+"admin_ward": [
+"Chadderton Central",
+"Chadderton North",
+"Chadderton South",
+"Coldhurst",
+"Failsworth East",
+"St Mary's",
+"Werneth"
+],
+"parish": [
+"Oldham, unparished area"
+]
+},
+"OL10": {
+"latitude": 53.590181958536505,
+"longitude": -2.223201956097561,
+"admin_district": [
+"Rochdale"
+],
+"admin_ward": [
+"Bamford",
+"Hopwood Hall",
+"Norden",
+"North Heywood",
+"West Heywood",
+"West Middleton"
+],
+"parish": [
+"Rochdale, unparished area"
+]
+},
+"OL11": {
+"latitude": 53.60567742154137,
+"longitude": -2.176668312906219,
+"admin_district": [
+"Rochdale"
+],
+"admin_ward": [
+"Balderstone & Kirkholt",
+"Bamford",
+"Castleton",
+"Central Rochdale",
+"Kingsway",
+"Milkstone & Deeplish",
+"Norden",
+"North Heywood",
+"Spotland & Falinge"
+],
+"parish": [
+"Rochdale, unparished area"
+]
+},
+"OL12": {
+"latitude": 53.636566534177234,
+"longitude": -2.165456476793251,
+"admin_district": [
+"Rochdale",
+"Rossendale"
+],
+"admin_ward": [
+"Bamford",
+"Central Rochdale",
+"Healey",
+"Kingsway",
+"Milkstone & Deeplish",
+"Norden",
+"Smallbridge & Firgrove",
+"Spotland & Falinge",
+"Wardle, Shore & West Littleborough",
+"Whitworth"
+],
+"parish": [
+"Rochdale, unparished area",
+"Whitworth"
+]
+},
+"OL15": {
+"latitude": 53.644835905380376,
+"longitude": -2.0998970111317266,
+"admin_district": [
+"Calderdale",
+"Rochdale"
+],
+"admin_ward": [
+"Kingsway",
+"Littleborough Lakeside",
+"Todmorden West",
+"Wardle, Shore & West Littleborough"
+],
+"parish": [
+"Rochdale, unparished area",
+"Todmorden"
+]
+},
+"OL16": {
+"latitude": 53.612392202666655,
+"longitude": -2.1312457911111045,
+"admin_district": [
+"Oldham",
+"Rochdale"
+],
+"admin_ward": [
+"Balderstone & Kirkholt",
+"Bamford",
+"Central Rochdale",
+"Kingsway",
+"Littleborough Lakeside",
+"Milkstone & Deeplish",
+"Milnrow & Newhey",
+"Shaw",
+"Smallbridge & Firgrove",
+"Wardle, Shore & West Littleborough"
+],
+"parish": [
+"Rochdale, unparished area",
+"Shaw and Crompton"
+]
+},
+"SK1": {
+"latitude": 53.407620278884416,
+"longitude": -2.151595617529883,
+"admin_district": [
+"Stockport"
+],
+"admin_ward": [
+"Brinnington & Stockport Central",
+"Manor"
+],
+"parish": [
+"Stockport, unparished area"
+]
+},
+"SK2": {
+"latitude": 53.39432137966094,
+"longitude": -2.1321967389830507,
+"admin_district": [
+"Stockport"
+],
+"admin_ward": [
+"Brinnington & Stockport Central",
+"Davenport & Cale Green",
+"Hazel Grove",
+"Manor",
+"Norbury & Woodsmoor",
+"Offerton"
+],
+"parish": [
+"Stockport, unparished area"
+]
+},
+"SK3": {
+"latitude": 53.39843053027821,
+"longitude": -2.1721273633387903,
+"admin_district": [
+"Stockport"
+],
+"admin_ward": [
+"Brinnington & Stockport Central",
+"Cheadle East & Cheadle Hulme North",
+"Davenport & Cale Green",
+"Edgeley",
+"Norbury & Woodsmoor"
+],
+"parish": [
+"Stockport, unparished area"
+]
+},
+"SK4": {
+"latitude": 53.41947794993885,
+"longitude": -2.1819369206349206,
+"admin_district": [
+"Manchester",
+"Stockport"
+],
+"admin_ward": [
+"Brinnington & Stockport Central",
+"Didsbury East",
+"Heatons North",
+"Heatons South",
+"Reddish South"
+],
+"parish": [
+"Manchester, unparished area",
+"Stockport, unparished area"
+]
+},
+"SK5": {
+"latitude": 53.43537407617499,
+"longitude": -2.1524159351701773,
+"admin_district": [
+"Stockport",
+"Tameside"
+],
+"admin_ward": [
+"Brinnington & Stockport Central",
+"Denton West",
+"Reddish North",
+"Reddish South"
+],
+"parish": [
+"Stockport, unparished area",
+"Tameside, unparished area"
+]
+},
+"SK6": {
+"latitude": 53.40519876179243,
+"longitude": -2.080225720125786,
+"admin_district": [
+"Cheshire East",
+"Stockport"
+],
+"admin_ward": [
+"Bredbury Green & Romiley",
+"Bredbury & Woodley",
+"Disley",
+"Hazel Grove",
+"Marple North",
+"Marple South & High Lane",
+"Poynton East and Pott Shrigley"
+],
+"parish": [
+"Disley",
+"Kettleshulme and Lyme Handley",
+"Stockport, unparished area"
+]
+},
+"SK7": {
+"latitude": 53.368325118383076,
+"longitude": -2.1436301376323375,
+"admin_district": [
+"Cheshire East",
+"Stockport"
+],
+"admin_ward": [
+"Bramhall North",
+"Bramhall South & Woodford",
+"Brinnington & Stockport Central",
+"Handforth",
+"Hazel Grove",
+"Marple South & High Lane",
+"Norbury & Woodsmoor",
+"Offerton"
+],
+"parish": [
+"Handforth",
+"Stockport, unparished area"
+]
+},
+"SK8": {
+"latitude": 53.379294462349435,
+"longitude": -2.2089844111445776,
+"admin_district": [
+"Cheshire East",
+"Stockport"
+],
+"admin_ward": [
+"Bramhall North",
+"Bramhall South & Woodford",
+"Cheadle East & Cheadle Hulme North",
+"Cheadle Hulme South",
+"Cheadle West & Gatley",
+"Handforth",
+"Heald Green"
+],
+"parish": [
+"Handforth",
+"Stockport, unparished area"
+]
+},
+"SK14": {
+"latitude": 53.45204728647826,
+"longitude": -2.056048265087857,
+"admin_district": [
+"High Peak",
+"Stockport",
+"Tameside"
+],
+"admin_ward": [
+"Bredbury & Woodley",
+"Dukinfield",
+"Hyde Godley",
+"Hyde Newton",
+"Hyde Werneth",
+"Longdendale",
+"Marple North",
+"Stalybridge South",
+"Tintwistle"
+],
+"parish": [
+"Stockport, unparished area",
+"Tameside, unparished area",
+"Tintwistle"
+]
+},
+"SK15": {
+"latitude": 53.48707866020863,
+"longitude": -2.04701935767511,
+"admin_district": [
+"Tameside"
+],
+"admin_ward": [
+"Ashton St Michael's",
+"Dukinfield Stalybridge",
+"Mossley",
+"Stalybridge North",
+"Stalybridge South"
+],
+"parish": [
+"Mossley",
+"Tameside, unparished area"
+]
+},
+"SK16": {
+"latitude": 53.47460595642705,
+"longitude": -2.082567252723312,
+"admin_district": [
+"Tameside"
+],
+"admin_ward": [
+"Dukinfield",
+"Dukinfield Stalybridge",
+"Hyde Godley"
+],
+"parish": [
+"Tameside, unparished area"
+]
+},
+"WA14": {
+"latitude": 53.387875395225514,
+"longitude": -2.3609697427055707,
+"admin_district": [
+"Cheshire East",
+"Trafford"
+],
+"admin_ward": [
+"Altrincham",
+"Bowdon",
+"Broadheath",
+"Hale",
+"High Legh",
+"Mobberley",
+"Timperley North"
+],
+"parish": [
+"Ashley",
+"Dunham Massey",
+"High Legh",
+"Little Bollington with Agden",
+"Millington and Rostherne",
+"Mobberley",
+"Trafford, unparished area"
+]
+},
+"WA15": {
+"latitude": 53.3844160852321,
+"longitude": -2.3255403257383986,
+"admin_district": [
+"Cheshire East",
+"Manchester",
+"Trafford"
+],
+"admin_ward": [
+"Altrincham",
+"Brooklands",
+"Hale",
+"Hale Barns & Timperley South",
+"Mobberley",
+"Timperley Central",
+"Timperley North",
+"Woodhouse Park"
+],
+"parish": [
+"Ashley",
+"Manchester, unparished area",
+"Ringway",
+"Trafford, unparished area"
+]
+}
+}
