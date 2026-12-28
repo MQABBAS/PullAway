@@ -111,3 +111,6 @@ footer h3{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:upperca
 section.dark a.btn-lime,.cta a.btn-lime{color:var(--night)}
 .prose p{margin:10px 0}.prose ul,.prose ol{margin:10px 0;padding-left:22px}.prose li{margin:7px 0}.prose a{color:var(--go);font-weight:600}
 .chips+div.rv{margin-top:34px}
+
+.grid>*{min-width:0}
+.calc{display:grid;gap:18px}.calc label{font-weight:600;display:block;margin-bottom:6px}.calc input[type=range]{width:100%;accent-color:#16a34a}.calc select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.calc-out{font-size:2rem;font-weight:800;line-height:1.1}.chk{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#16a34a}

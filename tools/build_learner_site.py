@@ -82,6 +82,11 @@ BOROUGH_LESSONS = ["automatic-driving-lessons", "manual-driving-lessons", "inten
 def lburl(slug, k): return f"/{slug}/{k}/"
 def nurl(n): return f"/driving-lessons/{G.TOWNS[n[2]]['borough']}/{n[0]}/"
 def gurl(g): return f"/guides/{g['slug']}/"
+TOWN_LESSONS = ["automatic-driving-lessons", "intensive-driving-courses"]
+def lturl(slug, t): return f"/{slug}/{t['borough']}/{t['slug']}/"
+def plurl(p): return f"/driving-lessons/near/{p[0]}/"
+def wcurl(t): return f"/driving-test-centres/for/{t['slug']}/"
+def bturl(k): return f"/driving-test-centres/{k}/best-time/"
 
 # ---------------------------------------------------------------- shared pieces
 WA_LINK = f"https://wa.me/{G.WHATSAPP}?text=" + "Hi%2C%20I%20found%20you%20on%20PullAway%20and%20I%20want%20to%20book%20driving%20lessons."
@@ -214,12 +219,26 @@ def centre_cards(keys_with_miles, detail=True):
     return f'<div class="grid g2c">{"".join(out)}</div><p class="fine rv">Figures: DVSA car driving test data by test centre, published on GOV.UK under the Open Government Licence v3.0. A pass rate describes everyone who took a test there, not what will happen on your test.</p>'
 
 
-PORTAL = sec(h("Included with your lessons", "The DriveSQ learner portal and app", "Every learner who books through PullAway gets DriveSQ's own portal at no extra cost.") + f"""
+PORTAL = sec(h("Included with your lessons", "PullAway uses the DriveSQ Student Portal", "PullAway does not have its own learner app. Every learner who books here uses DriveSQ's Student Portal and app, at no extra cost.") + f"""
 <div class="grid g3c" style="margin-top:22px">
-<div class="card rv"><h3>See every lesson</h3><p>Your booked lessons, what you covered and what comes next, in one place on your phone.</p></div>
-<div class="card rv d1"><h3>Track your progress</h3><p>Your instructor marks each skill as you improve, so you can see how close you are to test standard.</p></div>
-<div class="card rv d2"><h3>Free learning resources</h3><p>Guides, theory help and videos you can use between lessons.</p></div></div>
-<div class="contact rv"><a class="btn btn-lime" href="{G.DRIVESQ_RESOURCES}">See the free DriveSQ resources</a><a class="btn btn-ghost" href="{G.APP_STORE}" rel="noopener">DriveSQ on the App Store</a></div>""", "dark")
+<div class="card rv"><h3>Your lessons</h3><p>See your booked lessons and ask to move one, from your phone.</p></div>
+<div class="card rv d1"><h3>Your progress</h3><p>Your instructor marks each skill as you improve, so you can see how close you are to test standard.</p></div>
+<div class="card rv d2"><h3>Learning resources</h3><p>Theory practice, mock tests, hazard perception help, road signs, show me tell me questions and videos to use between lessons.</p></div></div>
+<div class="contact rv"><a class="btn btn-lime" href="/drivesq-portal/">What is in the portal</a><a class="btn btn-ghost" href="{G.DRIVESQ_RESOURCES}">DriveSQ Learning Centre</a><a class="btn btn-ghost" href="{G.APP_STORE}" rel="noopener">App Store</a></div>""", "dark")
+
+COMPARE = sec(h("Compare", "Manual or automatic, weekly or intensive") + f"""<div class="grid g2c" style="margin-top:22px;align-items:start">
+<div class="tbl rv"><table><thead><tr><th></th><th>Manual</th><th>Automatic</th></tr></thead><tbody>
+<tr><td>Price</td><td>{money(P['hour'])} an hour</td><td>{money(P['hour'])} an hour</td></tr>
+<tr><td>Gears and clutch</td><td>You change gear</td><td>The car does it</td></tr>
+<tr><td>Licence lets you drive</td><td>Manual and automatic</td><td>Automatic only</td></tr>
+<tr><td>Usually suits</td><td>Anyone who may need to drive a manual car or van</td><td>Nervous learners, busy city driving, electric cars</td></tr>
+<tr><td>Hours needed</td><td>Often more, because of clutch control</td><td>Often fewer, but it varies by person</td></tr></tbody></table></div>
+<div class="tbl rv d1"><table><thead><tr><th></th><th>Weekly lessons</th><th>10-hour block</th><th>Intensive course</th></tr></thead><tbody>
+<tr><td>Price</td><td>{money(P['hour'])} an hour</td><td>{money(P['block10'])}</td><td>{money(P['int10'])} for 10 hours</td></tr>
+<tr><td>Per hour</td><td>{money(P['hour'])}</td><td>{money(P['block10'] // 10)} ({money(P['block10_new'] // 10)} on a new learner's first block)</td><td>{money(P['int_hour'])} (less on bigger courses)</td></tr>
+<tr><td>Pace</td><td>One {P['min_hours']}-hour lesson a week is typical</td><td>Same pace, paid together</td><td>Several lessons a week</td></tr>
+<tr><td>Usually suits</td><td>School, college or work around it</td><td>Learners who know they will carry on</td><td>A deadline, or time off to focus</td></tr></tbody></table></div></div>
+<p class="fine rv">New learners pay {money(P['block10_new'])} for a first 10-hour block, and NHS staff and students {money(P['block10_nhs'])}. Every lesson is at least {P['min_hours']} hours.</p>""")
 
 HOW = sec(h("How it works", "Book in three steps") + """<div class="grid g3c" style="margin-top:22px">
 <div class="card rv"><h3>1. Enter your postcode</h3><p>We tell you straight away whether we cover your street, the price, and your nearest test centre.</p></div>
@@ -245,7 +264,7 @@ def footer():
 <p style="margin-top:12px">Book driving lessons across Greater Manchester. Lessons are provided by DriveSQ instructors. PullAway never takes a payment.</p>
 <p><a href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><br><a href="{WA_LINK}" rel="noopener">WhatsApp {G.PHONE_SHOW}</a></p></div>
 <div><h3>Areas</h3><ul>{bl}</ul></div>
-<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li></ul></div>
+<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
 <div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
 </div>
 <div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
@@ -331,7 +350,7 @@ def build_town(t):
 <div class="card rv d1"><h3>The next few</h3><p>Junctions, turning and meeting traffic on local roads, then short stretches of {esc(low(t['roads'][-1][0]))}.</p></div>
 <div class="card rv d2"><h3>Building up</h3><p>{esc(t['roads'][0][0])} and {esc(t['roads'][1][0])}, roundabouts, manoeuvres and independent driving, at the pace you are ready for.</p></div></div>""")
     body += PORTAL
-    near_links = [(n[1], nurl(n)) for n in M.N if n[2] == t["slug"]] + [(x["name"], turl(x)) for x in sib] + [(f"{pc} postcode", purl(pc)) for pc in t["pcs"] if pc in POSTCODE_PAGES] + [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]
+    near_links = [(f"{dict(LESSONS)[sl]} in {name}", lturl(sl, t)) for sl in TOWN_LESSONS] + [(f"Which test centre for {name}?", wcurl(t))] + [(pl[1][0].upper() + pl[1][1:], plurl(pl)) for pl in M.PLACES if pl[5] == t["slug"]] + [(n[1], nurl(n)) for n in M.N if n[2] == t["slug"]] + [(x["name"], turl(x)) for x in sib] + [(f"{pc} postcode", purl(pc)) for pc in t["pcs"] if pc in POSTCODE_PAGES] + [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]
     body += sec(h("Nearby", f"Other areas near {esc(name)}") + chips(near_links), "soft")
     body += faq_block(qa) + cta(name) + footer()
     write(path, body, 0.8)
@@ -358,7 +377,8 @@ def build_borough(k):
     body += sec(h("Postcodes", f"Postcode districts we cover in {esc(name)}") + chips([(pc, purl(pc) if pc in POSTCODE_PAGES else None) for pc in pcs]) +
                 h("Other boroughs", "Elsewhere in Greater Manchester") + chips([(x["name"], burl(kk)) for kk, x in G.BOROUGHS.items() if kk != k]), "soft")
     body += sec(h("Lessons", f"Kinds of lesson in {esc(name)}") + chips([(f"{dict(LESSONS)[sl]} in {name}", lburl(sl, k)) for sl in BOROUGH_LESSONS]) +
-                h("Smaller areas", f"Neighbourhoods in {esc(name)}") + chips([(n[1], nurl(n)) for n in M.N if G.TOWNS[n[2]]["borough"] == k]))
+                h("Smaller areas", f"Neighbourhoods in {esc(name)}") + chips([(n[1], nurl(n)) for n in M.N if G.TOWNS[n[2]]["borough"] == k]) +
+                h("Hospitals, colleges and workplaces", f"Lessons near where you work or study in {esc(name)}") + chips([(pl[1][0].upper() + pl[1][1:], plurl(pl)) for pl in M.PLACES if G.TOWNS[pl[5]]["borough"] == k]))
     body += faq_block(qa) + cta(name) + footer()
     write(path, body, 0.9)
 
@@ -421,6 +441,7 @@ def build_centre(k):
                     "".join(f'<a class="card rv d{i % 3}" href="{turl(t)}"><h3>{esc(t["name"])}</h3><p>Postcodes {esc(", ".join(t["pcs"]))}. {money(P["hour"])} an hour.</p></a>' for i, t in enumerate(served)) + "</div>", "soft")
     body += HOW + PORTAL
     body += sec(h("Other centres", "Other Greater Manchester test centres") + chips([(f"{x['name']} ({CS[kk]['p']}%)", curl(kk)) for kk, x in G.CENTRES.items() if kk != k]))
+    body += sec(h("More figures", f"{esc(name)} by age and month") + chips([(f"{name} pass rates by age and month", bturl(k))] + [(f"Which test centre for {t['name']}?", wcurl(t)) for t in served]), "soft")
     body += faq_block(qa) + cta(f"the {name} area") + footer()
     write(path, body, 0.8)
 
@@ -501,6 +522,7 @@ def build_prices():
     body = head(title, desc, path, [service_ld("Driving lessons in Greater Manchester", "Greater Manchester", path), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, "Driving lesson <em>prices</em>", f"{money(P['hour'])} an hour, manual or automatic, everywhere we cover. The same prices as DriveSQ, with nothing to pay on this site.", ["No booking fee", "Same price manual or automatic", "Pay DriveSQ, not this website"])
     body += sec(h("Prices", "Every price, in one table") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "", "prices")
+    body += COMPARE
     body += HOW + PORTAL + faq_block(qa) + cta("Greater Manchester") + footer()
     write(path, body, 0.8)
 
@@ -626,7 +648,7 @@ def build_lesson_borough(slug, k):
     body += sec(h(f"{label} in {name}", f"What to expect in {esc(name)}", esc(L["intro"])) + f'<div class="note rv" style="margin-top:18px"><b>In {esc(name)}:</b> {esc(local)}</div><div class="grid g4c" style="margin-top:22px">' +
                 "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(x)}</p></div>' for i, (a, x) in enumerate(L["points"])) + "</div>")
     body += sec(h("Your driving test", f"Test centres for {esc(name)} learners", "Pass rates for all cars, automatic cars and first attempts.") + '<div style="margin-top:20px">' + centre_table(keys) + "</div>", "soft")
-    body += sec(h("Where we teach", f"{esc(label)} across {esc(name)}", esc(b["blurb"])) + chips([(t["name"], turl(t)) for t in towns] + [(pc, purl(pc)) for pc in pcs if pc in POSTCODE_PAGES]))
+    body += sec(h("Where we teach", f"{esc(label)} across {esc(name)}", esc(b["blurb"])) + chips([(f"{label} in {t['name']}", lturl(slug, t)) if slug in TOWN_LESSONS else (t["name"], turl(t)) for t in towns] + [(pc, purl(pc)) for pc in pcs if pc in POSTCODE_PAGES]))
     body += sec(h("Prices", f"What it costs in {esc(name)}") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "soft", "prices")
     body += HOW + PORTAL
     body += sec(h("More", f"Other lessons in {esc(name)}") + chips([(f"{dict(LESSONS)[x]} in {name}", lburl(x, k)) for x in BOROUGH_LESSONS if x != slug] + [(f"All driving lessons in {name}", burl(k))]) +
@@ -724,6 +746,225 @@ def build_guides_index():
     write(path, body, 0.7)
 
 
+def build_place(pl):
+    slug, name, kind, lat, lon, parent = pl; t = G.TOWNS[parent]; b = G.BOROUGHS[t["borough"]]; path = plurl(pl); C = M.PLACE_COPY[kind]
+    near = nearest(lat, lon); mi, ck = near[0]; s = CS[ck]; c = G.CENTRES[ck]; Name = name[0].upper() + name[1:]
+    crumbs = [("PullAway", "/"), (b["name"], burl(t["borough"])), (t["name"], turl(t)), (Name, None)]
+    offer = money(P["block10_nhs"]) if kind != "work" else money(P["hour"])
+    title = f"Driving Lessons near {Name} | {'10 Hours ' + offer if kind != 'work' else offer + ' an Hour'} | PullAway"
+    lead = fill(C["lead"]).replace("{name}", name)
+    desc = (f"Driving lessons for {C['who']} at {name}, {b['name']}. " if kind != "work" else f"Driving lessons near {name}, {b['name']}. ") + f"{money(P['hour'])} an hour, manual or automatic, pick-up from {('the hospital' if kind == 'hospital' else 'college' if kind == 'college' else 'work')} or home. Nearest test centre {c['name']}."
+    qa = [(f"Can you pick me up from {name}?", f"Yes, from {name} or from home, as long as it is in the postcode you book for. Say where you want to start and finish in the notes."),
+          (f"Which test centre is nearest to {name}?", f"{c['name']}, about {mi} mile{'s' if mi != 1 else ''} away. Its pass rate from April 2025 to March 2026 was {s['p']}% across {num(s['n'])} tests, and {s['first']}% for first attempts (DVSA figures)."),
+          ("Is there a discount?", f"A 10-hour block is {money(P['block10_nhs'])} for NHS staff and students, against {money(P['block10'])} normally. Single lessons are {money(P['hour'])} an hour with a {P['min_hours']}-hour minimum. Ask DriveSQ what applies to you when they contact you.")] + \
+         [x for x in common_faq(Name, near) if x[0].startswith(("Is there a minimum", "What if I need to cancel", "Do I pay", "Who gives", "Can I learn in an automatic", "Can I ask for a female"))]
+    body = head(title, desc, path, [service_ld(f"Driving lessons near {Name}", f"{Name}, {b['name']}", path), crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"Driving lessons near <em>{esc(Name)}</em>", esc(lead), [f"{money(P['hour'])} an hour, manual or automatic", f"Nearest test centre: {c['name']}", "No payment to book"])
+    body += sec(h(f"For {C['who']}", f"Learning to drive around {esc(name)}", f"Lessons near {esc(name)} are run by the DriveSQ instructors who cover {esc(t['name'])}.") + '<div class="grid g4c" style="margin-top:22px">' +
+                "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(fill(x))}</p></div>' for i, (a, x) in enumerate(C["points"])) + f'</div><p class="fine rv">PullAway and DriveSQ are independent of {esc(name)} and are not endorsed by it.</p>')
+    body += sec(h("Roads nearby", f"Where you will drive from {esc(name)}", esc(b["learn"])) + '<ol class="rd" style="margin-top:20px">' + "".join(f"<li class=rv><b>{esc(r)}</b><span>{esc(w)}</span></li>" for r, w in t["roads"]) +
+                f'</ol><div class="note warn rv" style="margin-top:16px"><b>What catches learners out around here:</b> {esc(t["watch"])}</div>', "soft")
+    body += sec(h("Your driving test", f"Test centres near {esc(name)}") + '<div style="margin-top:22px">' + centre_cards(near) + "</div>")
+    body += sec(h("Prices", "What it costs") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "soft", "prices")
+    body += HOW + PORTAL
+    others = [x for x in M.PLACES if x[0] != slug and (x[5] == parent or (x[2] == kind and G.TOWNS[x[5]]["borough"] == t["borough"]))][:10]
+    body += sec(h("Nearby", f"Other places near {esc(name)}") + chips([(t["name"], turl(t))] + [(x[1][0].upper() + x[1][1:], plurl(x)) for x in others] + [(n[1], nurl(n)) for n in M.N if n[2] == parent][:6] + [(f"All of {b['name']}", burl(t["borough"]))]), "soft")
+    body += faq_block(qa) + cta(Name) + footer()
+    write(path, body, 0.6)
+
+
+def build_which_centre(t):
+    b = G.BOROUGHS[t["borough"]]; name = t["name"]; path = wcurl(t); near = nearest(t["lat"], t["lon"], 3); mi, ck = near[0]; s = CS[ck]; c = G.CENTRES[ck]
+    crumbs = [("PullAway", "/"), ("Test centres", "/driving-test-centres/"), (f"For {name}", None)]
+    title = f"Which Driving Test Centre for {name}? Nearest Centres and Pass Rates | PullAway"
+    desc = f"The nearest driving test centres to {name}: {', '.join(G.CENTRES[k]['name'] + ' (' + str(m) + ' mi, ' + str(CS[k]['p']) + '%)' for m, k in near)}. DVSA pass rates for April 2025 to March 2026."
+    rows = "".join(f'<tr><td><a href="{curl(k)}">{esc(G.CENTRES[k]["name"])}</a></td><td class=n>{m}</td><td class=n>{CS[k]["p"]}%</td><td class=n>{CS[k]["first"]}%</td><td class=n>{CS[k]["auto"]}%</td><td class=n>{num(CS[k]["n"])}</td></tr>' for m, k in near)
+    best = max(near, key=lambda x: CS[x[1]]["p"]); bk = best[1]
+    qa = [(f"Which test centre is closest to {name}?", f"{c['name']}, about {mi} mile{'s' if mi != 1 else ''} away in a straight line. Its pass rate was {s['p']}% across {num(s['n'])} tests from April 2025 to March 2026 (DVSA)."),
+          (f"Which centre near {name} has the highest pass rate?", f"Of the three nearest, {G.CENTRES[bk]['name']} had the highest at {CS[bk]['p']}%" + (", and it is also the closest." if bk == ck else f", about {best[0]} miles away. That does not make it the better choice: a centre you have practised around is usually worth more than a few points.")),
+          ("Can I choose any test centre?", "Yes. You can book at any centre in the country. Most learners choose the one nearest to where they have their lessons, because they know the roads."),
+          ("Do the distances allow for traffic?", "No. They are straight-line distances, rounded to the nearest mile. Driving distance is a little further.")] + \
+         [x for x in common_faq(name, near) if x[0].startswith(("How much", "Is there a minimum", "Do I pay", "Who gives"))]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"Which test centre for <em>{esc(name)}</em>?", f"The three driving test centres nearest to {esc(name)}, with distance and the DVSA's own pass rates. Then check your postcode to book lessons on the roads around your centre.",
+                 [f"Nearest: {c['name']}, about {mi} mile{'s' if mi != 1 else ''}", "Official DVSA figures", "No payment to book"])
+    body += sec(h("The answer", f"Test centres nearest to {esc(name)}", f"Most learners in {esc(name)} use {esc(c['name'])}.") + f'<div style="margin-top:20px"><div class="tbl rv"><table><thead><tr><th>Test centre</th><th class="n">Miles</th><th class="n">All cars</th><th class="n">First attempts</th><th class="n">Automatic</th><th class="n">Tests</th></tr></thead><tbody>{rows}</tbody></table></div><p class="fine rv">Distances are straight-line and rounded. Pass rates: DVSA car driving test data, April 2025 to March 2026, Open Government Licence v3.0. National pass rate {NAT}%.</p></div>')
+    body += sec(h("In detail", "The two closest centres") + '<div style="margin-top:22px">' + centre_cards(near[:2]) + "</div>", "soft")
+    body += sec(h("How to choose", "Nearest is usually best") + f"""<div class="grid g3c" style="margin-top:22px">
+<div class="card rv"><h3>Learn where you will be tested</h3><p>Lessons in {esc(name)} use {esc(t['roads'][0][0])} and {esc(t['roads'][1][0])}, the kind of roads examiners at {esc(c['name'])} use too.</p></div>
+<div class="card rv d1"><h3>Pass rates describe other people</h3><p>A rate tells you about everyone who took a test there last year. It does not predict yours.</p></div>
+<div class="card rv d2"><h3>Ask your instructor</h3><p>They know which centre suits where you live and how you drive, and will tell you honestly.</p></div></div>""")
+    body += HOW
+    sib = [x for x in G.T if x["borough"] == t["borough"] and x["slug"] != t["slug"]]
+    body += sec(h("More", f"Lessons and test centres around {esc(name)}") + chips([(f"Driving lessons in {name}", turl(t)), (f"When to take your test at {c['name']}", bturl(ck))] + [(f"Which test centre for {x['name']}?", wcurl(x)) for x in sib] + [("All test centres", "/driving-test-centres/")]), "soft")
+    body += faq_block(qa) + cta(name) + footer()
+    write(path, body, 0.6)
+
+
+def build_best_time(k):
+    c = G.CENTRES[k]; s = CS[k]; name = c["name"]; path = bturl(k); raw = dvsa["centres"][k]
+    ages = [a for a in raw.get("age", []) if a.get("p") is not None and (a.get("n") or 0) >= 50]; months = [m for m in raw.get("months", []) if m.get("p") is not None and (m.get("n") or 0) >= 100]
+    crumbs = [("PullAway", "/"), ("Test centres", "/driving-test-centres/"), (name, curl(k)), ("By age and month", None)]
+    bm = max(months, key=lambda m: m["p"]); wm = min(months, key=lambda m: m["p"]); ba = max(ages, key=lambda a: a["p"]); wa = min(ages, key=lambda a: a["p"])
+    title = f"{name} Driving Test Pass Rates by Age and Month | PullAway"
+    desc = f"{name} test centre pass rates by age and by month, April 2025 to March 2026 (DVSA). Highest month {bm['mo']} at {bm['p']}%, lowest {wm['mo']} at {wm['p']}%. {ba['age']}-year-olds passed {ba['p']}%."
+    mrows = "".join(f"<tr><td>{esc(m['mo'])}</td><td class=n>{m['p']}%</td><td class=n>{num(m['n'])}</td></tr>" for m in months)
+    arows = "".join(f"<tr><td>{esc(str(a['age']))}</td><td class=n>{a['p']}%</td><td class=n>{num(a['n'])}</td></tr>" for a in ages)
+    qa = [(f"What is the best month to take a test at {name}?", f"In the year from April 2025 to March 2026 the highest pass rate was in {bm['mo']} ({bm['p']}% of {num(bm['n'])} tests) and the lowest in {wm['mo']} ({wm['p']}% of {num(wm['n'])}). Monthly figures move around from year to year, so do not plan your test around them."),
+          (f"Which age group passes most at {name}?", f"{ba['age']}-year-olds had the highest pass rate at {ba['p']}% ({num(ba['n'])} tests). The lowest was the {wa['age']} group at {wa['p']}% ({num(wa['n'])} tests)."),
+          ("Why do younger learners pass more often?", "Nobody can say for certain from these figures. Younger learners often have regular lessons close together, which is a likely part of it. Plenty of older learners pass first time."),
+          ("Should I wait for a 'good' month?", "No. Take your test when your instructor agrees you are ready. Being ready matters far more than the month.")]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"<em>{esc(name)}</em> pass rates by age and month", f"When do people pass at {esc(name)}? The DVSA's figures for April 2025 to March 2026, broken down by month and by age.", ["Official DVSA figures", f"Overall pass rate {s['p']}%", "No payment to book"])
+    body += sec(f"""<div class="grid g4c">
+<div class="card rv"><div class="stat" data-count="{bm['p']}" data-suf="%">{bm['p']}%</div><div class="stat-l">highest month: {esc(bm['mo'])}</div><div class="bar"><i data-w="{bm['p']}"></i></div></div>
+<div class="card rv d1"><div class="stat" data-count="{wm['p']}" data-suf="%">{wm['p']}%</div><div class="stat-l">lowest month: {esc(wm['mo'])}</div><div class="bar"><i data-w="{wm['p']}"></i></div></div>
+<div class="card rv d2"><div class="stat" data-count="{ba['p']}" data-suf="%">{ba['p']}%</div><div class="stat-l">highest age group: {esc(str(ba['age']))}</div><div class="bar"><i data-w="{ba['p']}"></i></div></div>
+<div class="card rv d3"><div class="stat" data-count="{s['p']}" data-suf="%">{s['p']}%</div><div class="stat-l">all tests at {esc(name)}</div><div class="bar"><i data-w="{s['p']}"></i></div></div></div>""", "soft")
+    body += sec(f'<div class="grid g2c" style="align-items:start"><div>' + h("By month", f"{esc(name)}, month by month") + f'<div class="tbl rv" style="margin-top:16px"><table><thead><tr><th>Month</th><th class="n">Pass rate</th><th class="n">Tests</th></tr></thead><tbody>{mrows}</tbody></table></div></div><div>' +
+                h("By age", f"{esc(name)}, by age") + f'<div class="tbl rv" style="margin-top:16px"><table><thead><tr><th>Age</th><th class="n">Pass rate</th><th class="n">Tests</th></tr></thead><tbody>{arows}</tbody></table></div></div></div>' +
+                '<p class="fine rv">DVSA car driving test data by test centre, April 2025 to March 2026, published on GOV.UK under the Open Government Licence v3.0. Small groups are left out because their rates are unreliable.</p>')
+    body += sec('<div class="narrow">' + h("Reading these figures", "What they do and do not tell you") + '<div class="prose rv"><p>These rates describe everyone who took a test at this centre in one year. A month with a higher rate is not an easier month: the mix of candidates changes, and a few dozen tests either way moves the figure. Use them out of interest, not to choose a date.</p><p>What does change your chances is practice on the roads around the centre, a mock test under real conditions, and taking the test when you are ready.</p></div></div>', "soft")
+    body += HOW
+    body += sec(h("More", f"More about {esc(name)}") + chips([(f"{name} test centre", curl(k))] + [(f"{G.CENTRES[x]['name']} by age and month", bturl(x)) for x in G.CENTRES if x != k] + [("Pass rates compared", "/guides/greater-manchester-driving-test-pass-rates/")]))
+    body += faq_block(qa) + cta(name) + footer()
+    write(path, body, 0.6)
+
+
+def build_lesson_town(slug, t):
+    L = LESSON_COPY[slug]; label = dict(LESSONS)[slug]; short = "Automatic driving lessons" if slug.startswith("automatic") else "Intensive driving courses"
+    b = G.BOROUGHS[t["borough"]]; name = t["name"]; path = lturl(slug, t); near = nearest(t["lat"], t["lon"]); mi, ck = near[0]; s = CS[ck]; c = G.CENTRES[ck]
+    crumbs = [("PullAway", "/"), (label, f"/{slug}/"), (b["name"], lburl(slug, t["borough"])), (name, None)]
+    auto = slug.startswith("automatic"); price = money(P["hour"]) if auto else money(P["int10"])
+    title = f"{short} in {name} | From {price} | PullAway"
+    desc = (f"Automatic driving lessons in {name} ({', '.join(t['pcs'])}). {price} an hour, the same as manual. At {c['name']} the automatic pass rate was {s['auto']}% (DVSA). Check your postcode." if auto else
+            f"Intensive and crash driving courses in {name} ({', '.join(t['pcs'])}). From {price} for 10 hours to {money(P['int40'])} for 40. Nearest test centre {c['name']}, {s['p']}% pass rate. Check your postcode.")
+    local = (f"In an automatic there is no clutch to manage on {t['roads'][0][0]} or in the queues that build around {name}, so you can keep your attention on lanes, signs and other road users. At {c['name']}, about {mi} mile{'s' if mi != 1 else ''} away, {s['auto']}% of automatic tests were passed across {num(s['auton'])} tests, against {s['p']}% for all cars (DVSA, April 2025 to March 2026)." if auto else
+             f"An intensive course in {name} covers the same ground as weekly lessons in far less time: quiet streets first, then {t['roads'][0][0]} and {t['roads'][1][0]}, then the roads around {c['name']}, about {mi} mile{'s' if mi != 1 else ''} away. It only works if a test date is available there or at another nearby centre, and DriveSQ will tell you what is realistic before you commit.")
+    qa = [(f"How much {'are automatic lessons' if auto else 'is an intensive course'} in {name}?", (f"{money(P['hour'])} an hour, the same as manual, with a {P['min_hours']}-hour minimum. A 10-hour block is {money(P['block10'])}." if auto else f"{money(P['int10'])} for 10 hours, {money(P['int20'])} for 20, {money(P['int30'])} for 30 and {money(P['int40'])} for 40. Intensive hours are {money(P['int_hour'])} each.")),
+          (f"Where do {'automatic lessons' if auto else 'intensive courses'} in {name} start?", f"From your door, anywhere in {pcs_text(t['pcs'])}. Early hours are on quieter streets such as {t['spots'][0][0].lower() + t['spots'][0][1:]}.")] + L["qa"] + \
+         [x for x in common_faq(name, near) if x[0].startswith(("Which test centre", "Is there a minimum", "What if I need to cancel", "Do I pay", "Who gives"))]
+    body = head(title, desc, path, [service_ld(f"{short} in {name}", name, path, L["kind"]), crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"{esc(short)} in <em>{esc(name)}</em>", L["lead"], [f"From {price}", "Picked up from your door", "No payment to book"])
+    body += sec(h(f"{short} in {name}", f"What to expect in {esc(name)}", esc(L["intro"])) + f'<div class="note rv" style="margin-top:18px"><b>In {esc(name)}:</b> {esc(local)}</div><div class="grid g4c" style="margin-top:22px">' +
+                "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(x)}</p></div>' for i, (a, x) in enumerate(L["points"])) + "</div>")
+    body += sec(h("The roads", f"Where you will drive in {esc(name)}", esc(b["learn"])) + '<ol class="rd" style="margin-top:20px">' + "".join(f"<li class=rv><b>{esc(r)}</b><span>{esc(w)}</span></li>" for r, w in t["roads"]) +
+                f'</ol><div class="note warn rv" style="margin-top:16px"><b>What catches learners out here:</b> {esc(t["watch"])}</div>', "soft")
+    body += sec(h("Your driving test", f"Test centres near {esc(name)}", "Pass rates for all cars, automatic cars and first attempts.") + '<div style="margin-top:20px">' + centre_table([k for _, k in nearest(t["lat"], t["lon"], 3)]) + "</div>")
+    body += sec(h("Prices", f"What it costs in {esc(name)}") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "soft", "prices")
+    body += HOW + PORTAL
+    sib = [x for x in G.T if x["borough"] == t["borough"] and x["slug"] != t["slug"]]
+    body += sec(h("More", f"Other lessons in {esc(name)}") + chips([(f"All driving lessons in {name}", turl(t))] + [(f"{dict(LESSONS)[x]} in {name}", lturl(x, t)) for x in TOWN_LESSONS if x != slug] + [(f"{label} in {b['name']}", lburl(slug, t["borough"])), (f"Which test centre for {name}?", wcurl(t))]) +
+                h("Nearby", f"{esc(short)} near {esc(name)}") + chips([(x["name"], lturl(slug, x)) for x in sib]), "soft")
+    body += faq_block(qa) + cta(name) + footer()
+    write(path, body, 0.6)
+
+
+def build_instructor_jobs():
+    path = "/become-a-driving-instructor/"; crumbs = [("PullAway", "/"), ("Become a driving instructor", None)]
+    title = "Become a Driving Instructor in Greater Manchester | DriveSQ | PullAway"; desc = "How to become a driving instructor: the three DVSA exams, the trainee licence, and how to join DriveSQ's team in Greater Manchester."
+    qa = [("How do I qualify as a driving instructor?", "You apply to the DVSA to start the process, pass a criminal record check, then pass three exams: Part 1 (theory and hazard perception), Part 2 (driving ability) and Part 3 (instructional ability)."),
+          ("Can I teach before I am fully qualified?", "After passing Part 2 you can apply for a trainee licence, the pink badge, which lets you be paid to teach while you prepare for Part 3. It has conditions and a time limit, so check GOV.UK."),
+          ("What are the basic requirements?", "You must be at least 21, have held a full car licence for at least three years, and meet the DVSA's rules on driving record and character. GOV.UK has the full list."),
+          ("How do I join DriveSQ?", f"Apply through DriveSQ's website. DriveSQ works with qualified ADIs and trainee instructors across Greater Manchester, and sends learners by postcode."),
+          ("Does PullAway employ instructors?", "No. PullAway is DriveSQ's booking site for learners. Instructors work with DriveSQ.")]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Become a <em>driving instructor</em>", "Thinking about teaching people to drive? Here is how qualifying works, and how to join DriveSQ's team in Greater Manchester.", ["Three DVSA exams", "Teach on a trainee licence after Part 2", "Join through DriveSQ"])
+    body += sec(h("Qualifying", "The three exams") + """<div class="grid g3c" style="margin-top:22px">
+<div class="card rv"><h3>Part 1: theory</h3><p>Multiple-choice questions and a hazard perception test, to a higher standard than the learner test.</p></div>
+<div class="card rv d1"><h3>Part 2: driving ability</h3><p>An extended driving test of your own driving, with an eyesight check and vehicle safety questions.</p></div>
+<div class="card rv d2"><h3>Part 3: instructional ability</h3><p>An examiner watches you give a real lesson and marks how well you teach.</p></div></div>""" +
+                f'<div class="note rv" style="margin-top:18px"><b>Ready to apply, or already qualified?</b> <a href="{G.DRIVESQ}">Join DriveSQ at drivesq.co.uk</a>, or WhatsApp {G.PHONE_SHOW}. Fees, time limits and the exact rules are set by the DVSA, so confirm them on GOV.UK.</div>')
+    body += sec(h("Are you a learner?", "Looking for lessons instead") + chips([(n, f"/{s}/") for s, n in LESSONS[:6]] + [(b["name"], burl(k)) for k, b in G.BOROUGHS.items()]), "soft")
+    body += faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.5)
+
+
+def build_portal():
+    path = "/drivesq-portal/"; crumbs = [("PullAway", "/"), ("DriveSQ Student Portal", None)]
+    title = "The DriveSQ Student Portal: What PullAway Learners Get | PullAway"; desc = "PullAway uses the DriveSQ Student Portal. Learners get their lessons, progress, theory practice, mock tests, hazard perception help and videos in one place, at no extra cost."
+    qa = [("Does PullAway have its own app?", "No. PullAway is DriveSQ's booking site for Greater Manchester. Learners use the DriveSQ Student Portal and the DriveSQ app."),
+          ("Does the portal cost extra?", "No. It is included with your lessons."),
+          ("How do I get in?", "After you book, DriveSQ matches you with an instructor. You then sign in to the Student Portal on DriveSQ's website or in the DriveSQ app with the phone number you booked with."),
+          ("Can I use the learning resources before I book?", "Yes. DriveSQ's Learning Centre is free to use on its website."),
+          ("Who runs the portal?", "DriveSQ. PullAway is owned by DriveSQ, and your lessons, instructor and portal are all DriveSQ's.")]
+    feats = [("Your lessons", "See what is booked and ask to move a lesson."), ("Your progress", "Each skill is marked by your instructor as you improve, from moving off to independent driving."), ("Theory practice", "Practice questions and a four-week theory plan."),
+             ("Mock tests", "Timed mock theory tests, so the real one is not your first."), ("Hazard perception", "Help with how the clips are scored and what to click for."), ("Road signs and the Highway Code", "A reference with the official pictures."),
+             ("Show me, tell me", "The vehicle safety questions the examiner asks, with answers."), ("Videos", "Short videos to watch between lessons."), ("Test day planning", "What to bring and what happens, step by step.")]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "PullAway uses the <em>DriveSQ Student Portal</em>", "Book your lessons here, then learn with DriveSQ's own portal and app: your lessons, your progress and a full set of learning resources, at no extra cost.", ["Included with every booking", "Theory, mock tests and videos", "No payment to book"])
+    body += sec(h("What is inside", "Everything in the DriveSQ Student Portal", "PullAway does not run a separate system. These are DriveSQ's tools, and every PullAway learner gets them.") + '<div class="grid g3c" style="margin-top:22px">' +
+                "".join(f'<div class="card rv d{i % 3}"><h3>{esc(a)}</h3><p>{esc(x)}</p></div>' for i, (a, x) in enumerate(feats)) +
+                f'</div><div class="contact rv"><a class="btn btn-lime" href="{G.DRIVESQ_RESOURCES}">Open the DriveSQ Learning Centre</a><a class="btn btn-ghost" href="{G.DRIVESQ}student.html">Student Portal sign-in</a><a class="btn btn-ghost" href="{G.APP_STORE}" rel="noopener">DriveSQ on the App Store</a></div>')
+    body += sec(h("Why it matters", "Most driving schools give you a lesson and nothing else") + """<div class="grid g3c" style="margin-top:22px">
+<div class="card rv"><h3>You know where you stand</h3><p>You can see which skills are at test standard and which are not, instead of guessing.</p></div>
+<div class="card rv d1"><h3>Theory and practical together</h3><p>Use the theory tools between lessons, so you are not waiting on a theory pass when you are ready to drive.</p></div>
+<div class="card rv d2"><h3>Fewer wasted hours</h3><p>Reading up on a topic before the lesson means more of your paid time is spent driving.</p></div></div>""", "soft")
+    body += HOW + sec(h("Start", "Lessons and tools") + chips([(n, f"/{s}/") for s, n in LESSONS[:5]] + [("Cost calculator", "/driving-lesson-cost-calculator/"), ("Am I test ready?", "/am-i-ready-for-my-driving-test/"), ("Learner guides", "/guides/")]))
+    body += faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.8)
+
+
+def build_calculator():
+    path = "/driving-lesson-cost-calculator/"; crumbs = [("PullAway", "/"), ("Prices", "/prices/"), ("Cost calculator", None)]
+    title = "Driving Lesson Cost Calculator: What Will Learning to Drive Cost? | PullAway"; desc = f"Work out what learning to drive will cost in Greater Manchester at DriveSQ's prices: {money(P['hour'])} an hour, 10-hour blocks and intensive courses. Move the slider to match your hours."
+    qa = [("How many hours of lessons will I need?", "It varies a lot. The DVSA has said that learners who pass have had, on average, about 45 hours of professional lessons plus about 22 hours of private practice. Some need far fewer and some need more. Your instructor will give you an honest estimate after your first lesson."),
+          ("Is the calculator a quote?", "No. It multiplies DriveSQ's published prices by the hours you choose. Your real cost depends on how many hours you need."),
+          ("What else will I have to pay for?", "A provisional licence, the theory test and the practical test, all paid to the DVLA or DVSA on GOV.UK. Their fees change, so check GOV.UK for the current amounts."),
+          ("Does private practice reduce the cost?", "Usually, yes. Practice between lessons with a family member who meets the supervising rules means you need fewer paid hours."),
+          ("Is there a minimum booking?", f"Yes. Every lesson is at least {P['min_hours']} hours, so the smallest booking is {money(P['hour'] * P['min_hours'])}.")]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Driving lesson <em>cost calculator</em>", "Move the slider to the number of hours you expect to need and see the cost three ways: paying by the hour, in 10-hour blocks, or as an intensive course.", [f"{money(P['hour'])} an hour", "Real DriveSQ prices", "No payment to book"])
+    body += sec(f"""<div class="grid g2c" style="align-items:start"><div class="card rv"><div class="calc">
+<div><label for="cHours">Hours of lessons: <b id="cHoursV">40</b></label><input type="range" id="cHours" min="2" max="60" step="2" value="40"></div>
+<div><label for="cWho">Who is learning</label><select id="cWho"><option value="std">Standard price</option><option value="new">New learner (first block {money(P['block10_new'])})</option><option value="nhs">NHS staff or student (blocks {money(P['block10_nhs'])})</option></select></div>
+<p class="fine">Not sure? The DVSA's often-quoted average for people who pass is about 45 hours of lessons plus 22 hours of private practice. Many learners need fewer, especially with practice at home.</p></div></div>
+<div class="grid" style="gap:14px"><div class="card rv"><div class="stat-l">Paying by the hour</div><div class="calc-out" id="cHourly"></div><div class="stat-l" id="cHourlyN"></div></div>
+<div class="card rv d1"><div class="stat-l">In 10-hour blocks</div><div class="calc-out" id="cBlock"></div><div class="stat-l" id="cBlockN"></div></div>
+<div class="card rv d2"><div class="stat-l">Intensive course</div><div class="calc-out" id="cInt"></div><div class="stat-l" id="cIntN"></div></div></div></div>
+<p class="fine rv">This is arithmetic on DriveSQ's published prices, not a quote. It does not include DVLA and DVSA fees for your licence and tests.</p>
+<script>(function(){{var P={{h:{P['hour']},b:{P['block10']},bn:{P['block10_new']},bs:{P['block10_nhs']},i:{{10:{P['int10']},20:{P['int20']},30:{P['int30']},40:{P['int40']}}},ih:{P['int_hour']}}};
+function g(i){{return document.getElementById(i)}}function m(n){{return '\u00a3'+n.toLocaleString('en-GB')}}
+function run(){{var H=+g('cHours').value,w=g('cWho').value;g('cHoursV').textContent=H;
+g('cHourly').textContent=m(H*P.h);g('cHourlyN').textContent=H+' hours at '+m(P.h)+', in '+(H/2)+' two-hour lessons';
+var nb=Math.floor(H/10),rest=H-nb*10,c=rest*P.h;for(var k=0;k<nb;k++)c+=(w=='nhs'?P.bs:(w=='new'&&k==0?P.bn:P.b));
+g('cBlock').textContent=m(c);g('cBlockN').textContent=nb?nb+' block'+(nb>1?'s':'')+(rest?' plus '+rest+' single hours':'')+(H*P.h-c>0?', saving '+m(H*P.h-c):', the same as paying by the hour'):'Blocks start at 10 hours';
+var t=Math.min(40,Math.floor(H/10)*10),ic=t?P.i[t]+(H-t)*P.ih:0;g('cInt').textContent=t?m(ic):'From '+m(P.i[10]);g('cIntN').textContent=t?t+'-hour course'+(H>t?' plus '+(H-t)+' hours at '+m(P.ih):'')+', over days or weeks':'Intensive courses start at 10 hours';}}
+g('cHours').addEventListener('input',run);g('cWho').addEventListener('change',run);run();}})();</script>""")
+    body += COMPARE
+    body += sec(h("Prices", "The full price list") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "soft", "prices")
+    body += HOW + PORTAL + faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.8)
+
+
+READY = [("Controls", ["I move off and stop smoothly without thinking about it", "I rarely stall, and recover calmly when I do", "I choose the right gear, or drive an automatic smoothly, without being told"]),
+         ("Observation", ["I check mirrors before every change of speed or direction", "I check blind spots before moving off and changing lanes", "I spot hazards early and slow down before I reach them"]),
+         ("Junctions and roundabouts", ["I pick the correct lane at roundabouts without help", "I judge gaps at junctions safely, neither rushing nor waiting too long", "I deal with traffic lights, box junctions and crossings correctly"]),
+         ("Faster roads", ["I join and leave a dual carriageway confidently", "I keep to the speed limit and make progress when it is safe"]),
+         ("Manoeuvres", ["I can parallel park and bay park, with good observation", "I can pull up on the right and reverse", "I can do an emergency stop under control"]),
+         ("Independence", ["I can follow a sat nav or road signs for 20 minutes without prompts", "My instructor has not had to use the dual controls or step in for several lessons", "I have passed a mock test, or come close, on roads near my test centre", "I know the show me, tell me questions"])]
+
+def build_ready():
+    path = "/am-i-ready-for-my-driving-test/"; crumbs = [("PullAway", "/"), ("Am I ready for my driving test?", None)]
+    title = "Am I Ready for My Driving Test? An Honest 18-Point Check | PullAway"; desc = "Tick what is true for you and see how close you are to test standard. Eighteen honest checks across controls, observation, junctions, manoeuvres and independent driving."
+    n = sum(len(x) for _, x in READY)
+    qa = [("How do I know I am ready for my driving test?", "You are ready when you can drive for about 40 minutes on unfamiliar roads, safely and without help. The clearest signs are that your instructor has stopped prompting you and that you have passed a mock test."),
+          ("Is this check official?", "No. It is a guide based on what the test assesses. Your instructor's view is the one to trust."),
+          ("Are my answers saved or sent anywhere?", "No. The ticks stay on your screen and are gone when you leave the page."),
+          ("What if I am not ready and my test is soon?", "Move the test on GOV.UK in good time rather than lose the fee, and use the extra weeks on the items you could not tick."),
+          ("Can I book a mock test?", "Yes. Ask for a mock test lesson in the notes when you book.")]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Am I <em>ready</em> for my driving test?", f"Tick every statement that is true most of the time, not just on a good day. {n} checks, nothing saved, and an honest answer at the end.", ["Takes two minutes", "Nothing is saved or sent", "No payment to book"])
+    items = "".join(f'<h3 class="rv" style="margin-top:26px">{esc(g)}</h3><ul class="chk rv">' + "".join(f'<li><label><input type="checkbox" class="rdy"><span>{esc(x)}</span></label></li>' for x in xs) + "</ul>" for g, xs in READY)
+    body += sec('<div class="narrow">' + h("The check", "Be honest with yourself") + items + f"""<div class="note rv" style="margin-top:26px" aria-live="polite"><b id="rScore">0 of {n} ticked.</b> <span id="rMsg">Tick the statements that are true for you.</span></div></div>
+<script>(function(){{var b=[].slice.call(document.querySelectorAll('.rdy')),n=b.length;function run(){{var c=b.filter(function(x){{return x.checked}}).length;document.getElementById('rScore').textContent=c+' of '+n+' ticked.';
+document.getElementById('rMsg').textContent=c==n?'On your own account you are at test standard. Confirm it with a mock test and your instructor.':c>=n-3?'Close. Work on the few you left blank, then take a mock test.':c>=n/2?'Getting there, but not test ready yet. The blanks are your lesson plan.':c?'Early days. That is normal: keep having regular lessons and come back to this.':'Tick the statements that are true for you.';}}
+b.forEach(function(x){{x.addEventListener('change',run)}});}})();</script>""")
+    body += sec(h("Next", "Close the gaps") + chips([("Mock driving test", "/mock-driving-test/"), ("Refresher lessons", "/refresher-driving-lessons/"), ("Cost calculator", "/driving-lesson-cost-calculator/"), ("Test centres and pass rates", "/driving-test-centres/"), ("Learner guides", "/guides/"), ("DriveSQ Student Portal", "/drivesq-portal/")]), "soft")
+    body += HOW + PORTAL + faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.8)
+
+
 def main():
     build_js(); build_home()
     for k in G.BOROUGHS: build_borough(k)
@@ -738,6 +979,13 @@ def main():
     for u in M.UNIS: build_uni(u)
     build_guides_index()
     for g in M.GUIDES: build_guide(g)
+    for pl in M.PLACES: build_place(pl)
+    build_portal(); build_calculator(); build_ready()
+    for t in G.T: build_which_centre(t)
+    for k in G.CENTRES: build_best_time(k)
+    for sl in TOWN_LESSONS:
+        for t in G.T: build_lesson_town(sl, t)
+    build_instructor_jobs()
     build_prices(); build_terms()
     PAGES.append(("/for-schools/", 0.7))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in PAGES) + "</urlset>\n"
