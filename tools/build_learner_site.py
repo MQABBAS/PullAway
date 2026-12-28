@@ -98,6 +98,7 @@ def head(title, desc, path, schema):
 <html lang="en-GB" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="EGlRbP4_S4khGYxh0Dq1bIfHO1AY54irbDvlfPr_ySM">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -187,6 +188,7 @@ def hero(crumbs, h1, lead, ticks, pc=""):
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 <div class="hero-grid"><div class="hc"><h1>{h1}</h1><p class="lead">{lead}</p>
 <ul class="ticks">{"".join(f"<li>{esc(t)}</li>" for t in ticks)}</ul>
+<a class="rev" href="{G.DRIVESQ}" aria-label="DriveSQ is rated 5 out of 5 from more than 220 Google reviews"><span class="st" aria-hidden="true">★★★★★</span><span><b>5/5</b> from <b>220+ Google reviews</b> of DriveSQ</span></a>
 <div class="contact"><a class="btn btn-ghost btn-sm" href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><a class="btn btn-ghost btn-sm" href="{WA_LINK}" rel="noopener">WhatsApp us</a></div></div>
 {booking(pc)}</div></div>{ROAD}</section>"""
 
@@ -264,7 +266,7 @@ def footer():
 <p style="margin-top:12px">Book driving lessons across Greater Manchester. Lessons are provided by DriveSQ instructors. PullAway never takes a payment.</p>
 <p><a href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><br><a href="{WA_LINK}" rel="noopener">WhatsApp {G.PHONE_SHOW}</a></p></div>
 <div><h3>Areas</h3><ul>{bl}</ul></div>
-<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
+<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/learner-tools/">Free learner tools</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
 <div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
 </div>
 <div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
@@ -965,6 +967,199 @@ b.forEach(function(x){{x.addEventListener('change',run)}});}})();</script>""")
     write(path, body, 0.8)
 
 
+TOOLS = [("pass-rate-explorer", "Pass rate explorer", "Pick a test centre, your age and your car, and see the DVSA pass rates for people like you."),
+         ("test-centre-finder", "Test centre finder", "Type your postcode district and see all nine Greater Manchester test centres, nearest first, with pass rates."),
+         ("when-could-i-pass", "When could I pass?", "Put in your hours a week and see the date your lessons would finish, and when to book each test."),
+         ("stopping-distance-calculator", "Stopping distance calculator", "Any speed, dry, wet or icy: thinking, braking and total distance in metres and car lengths."),
+         ("show-me-tell-me", "Show me, tell me practice", "All 21 vehicle safety questions as flashcards, with the answers examiners expect."),
+         ("manual-or-automatic-quiz", "Manual or automatic?", "Six quick questions and an honest recommendation."),
+         ("highway-code-quiz", "Highway Code quick quiz", "Twelve questions on the rules learners most often get wrong.")]
+TOOL_EXTRA = [("Cost calculator", "/driving-lesson-cost-calculator/", "Price any number of hours three ways."), ("Am I test ready?", "/am-i-ready-for-my-driving-test/", "An honest 18-point check.")]
+def tlurl(slug): return f"/learner-tools/{slug}/"
+
+SMTM = [("Tell me how you would check that the brakes are working before starting a journey.", "Brakes should not feel spongy or slack. Test them as you set off. The car should not pull to one side."),
+    ("Tell me where you would find the recommended tyre pressures for this car and how tyre pressures should be checked.", "In the manufacturer's guide. Use a reliable pressure gauge, check and adjust when the tyres are cold, do not forget the spare, and refit the valve caps."),
+    ("Tell me how you make sure your head restraint is correctly adjusted so it gives the best protection in a crash.", "The rigid part of the head restraint should be at least as high as your eyes or the top of your ears, and as close to the back of your head as is comfortable."),
+    ("Tell me how you would check the tyres to make sure they have enough tread depth and that their general condition is safe to use on the road.", "No cuts or bulges, and at least 1.6 mm of tread across the central three quarters of the breadth of the tyre, around the whole outer circumference."),
+    ("Tell me how you would check that the headlights and tail lights are working.", "Operate the switch (turning on the ignition if needed), then walk round the car."),
+    ("Tell me how you would know if there was a problem with your anti-lock braking system.", "A warning light should come on if there is a fault with the anti-lock braking system."),
+    ("Tell me how you would check the direction indicators are working.", "Turn on the hazard warning lights and walk round the car to check all the indicators."),
+    ("Tell me how you would check the brake lights are working on this car.", "Press the brake pedal and use reflections in windows or doors, or ask someone to help."),
+    ("Tell me how you would check the power-assisted steering is working before starting a journey.", "If the steering becomes heavy, the system may not be working. Before starting, apply gentle pressure to the wheel while starting the engine: you should feel a slight but noticeable movement. Or turn the wheel just after moving off."),
+    ("Tell me how you would switch on the rear fog light(s) and explain when you would use them.", "Operate the switch (with ignition and dipped headlights on if needed) and check the warning light is on. Use them when visibility is seriously reduced, generally below 100 metres."),
+    ("Tell me how you switch your headlight from dipped to main beam and explain how you would know the main beam is on.", "Operate the switch (with ignition or engine on if needed) and check the blue main beam warning light."),
+    ("Open the bonnet and tell me how you would check that the engine has sufficient oil.", "Identify the dipstick or oil level indicator, and describe checking the oil level against the minimum and maximum markers."),
+    ("Open the bonnet and tell me how you would check that the engine has sufficient engine coolant.", "Identify the high and low level markings on the header tank, or the radiator filler cap, and describe how to top up to the correct level."),
+    ("Open the bonnet and tell me how you would check that you have a safe level of hydraulic brake fluid.", "Identify the reservoir and check the level against the high and low markings."),
+    ("When it is safe to do so, can you show me how you wash and clean the rear windscreen?", "Show me: done while driving. Know where the rear wash and wipe control is before test day."),
+    ("When it is safe to do so, can you show me how you wash and clean the front windscreen?", "Show me: done while driving. Use the front washer and wipers."),
+    ("When it is safe to do so, can you show me how you would switch on your dipped headlights?", "Show me: done while driving. Know the light switch without looking down for long."),
+    ("When it is safe to do so, can you show me how you would set the rear demister?", "Show me: done while driving. Press the heated rear window button."),
+    ("When it is safe to do so, can you show me how you would operate the horn?", "Show me: done while driving. Press the horn only when the examiner asks and it is safe."),
+    ("When it is safe to do so, can you show me how you would demist the front windscreen?", "Show me: done while driving. Set the fan, temperature and air direction to the windscreen, and use the heated screen if fitted."),
+    ("When it is safe to do so, can you show me how you would open and close the side window?", "Show me: done while driving. Use the window switch or winder and keep control of the car.")]
+
+HCQ = [("What is the national speed limit for a car on a single carriageway road?", ["50 mph", "60 mph", "70 mph"], 1, "60 mph on single carriageways, 70 mph on dual carriageways and motorways, unless signs say otherwise."),
+    ("When may you enter a box junction when your exit is not clear?", ["Never", "When turning right and only stopped by oncoming traffic", "When the lights are green"], 1, "You may wait in the box to turn right if only oncoming traffic, or others turning right, stops you."),
+    ("What is the minimum legal tyre tread depth for a car?", ["1 mm", "1.6 mm", "2.5 mm"], 1, "1.6 mm across the central three quarters of the tyre, around the whole circumference."),
+    ("In wet weather, the gap to the vehicle in front should be at least:", ["Two seconds", "Four seconds", "Ten seconds"], 1, "Double the two-second gap in the wet. It is far more on ice."),
+    ("A red X is showing above your lane on a motorway. What must you do?", ["Slow to 50 mph", "Leave that lane: it is closed", "Carry on with hazard lights"], 1, "A red X means the lane is closed and you must not drive in it."),
+    ("Who has priority at an unmarked crossroads?", ["Traffic from the right", "The larger vehicle", "Nobody"], 2, "Nobody has priority at an unmarked junction. Approach slowly and be ready to give way."),
+    ("You want to turn left into a side road and a pedestrian is waiting to cross it. What should you do?", ["Sound the horn", "Give way to them", "Turn quickly before they step out"], 1, "The Highway Code says you should give way to pedestrians crossing or waiting to cross a road you are turning into."),
+    ("What does a flashing amber light at a pelican crossing mean?", ["Stop", "Give way to people on the crossing, then go if clear", "Speed up"], 1, "Give way to anyone still crossing. If it is clear you may go."),
+    ("From what distance must you be able to read a number plate?", ["10 metres", "20 metres", "30 metres"], 1, "20 metres, with glasses or lenses if you need them."),
+    ("When should you use rear fog lights?", ["In any rain", "When visibility is below about 100 metres", "At night on unlit roads"], 1, "Only when visibility is seriously reduced, and switch them off when it improves."),
+    ("How much room should you leave when overtaking a cyclist at up to 30 mph?", ["At least 0.5 metres", "At least 1.5 metres", "A car door's width"], 1, "At least 1.5 metres, and more at higher speeds."),
+    ("What is the typical overall stopping distance at 30 mph on a dry road?", ["12 metres", "23 metres", "36 metres"], 1, "23 metres: 9 metres thinking and 14 metres braking.")]
+
+def tool_page(slug, title, desc, h1, lead, ticks, inner, qa, script="", extra=""):
+    path = tlurl(slug); crumbs = [("PullAway", "/"), ("Free tools", "/learner-tools/"), (dict((a, b) for a, b, _ in TOOLS)[slug], None)]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, h1, lead, ticks)
+    body += sec('<div class="narrow tool">' + inner + "</div>" + (f"<script>{script}</script>" if script else ""))
+    body += extra
+    body += sec(h("More free tools", "Other tools for learners") + chips([(n, tlurl(sl)) for sl, n, _ in TOOLS if sl != slug] + [(n, u) for n, u, _ in TOOL_EXTRA] + [("DriveSQ Student Portal", "/drivesq-portal/")]), "soft")
+    body += HOW + faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.8)
+
+def build_tools():
+    C = {}
+    for k, c in G.CENTRES.items():
+        r = dvsa["centres"][k]; y = r["years"][YR]; zr = r["first"][YR]
+        C[k] = dict(name=c["name"], lat=round(c["lat"], 4), lon=round(c["lon"], 4), p=y["p"], n=y["n"], m=y.get("m"), f=y.get("f"), first=zr["p"], firstn=zr["n"], zero=zr.get("zero"), auto=r["auto"][YR]["p"], auton=r["auto"][YR]["n"],
+                    ages=[[str(a["age"]), a["p"], a["n"]] for a in r.get("age", []) if a.get("p") is not None and (a.get("n") or 0) >= 50], yrs=[[x, r["years"][x]["p"]] for x in sorted(r["years"])[-5:]], url=curl(k))
+    outcodes = json.load(open(os.path.join(ROOT, "tools/data/outcodes.json")))
+    OUT = {d: [round(outcodes[d]["latitude"], 4), round(outcodes[d]["longitude"], 4)] for d in COVER if d in outcodes and outcodes[d].get("latitude")}
+    CJ = json.dumps(C, separators=(",", ":")); OJ = json.dumps(OUT, separators=(",", ":"))
+    src = '<p class="fine rv">DVSA car driving test data by test centre, April 2025 to March 2026, published on GOV.UK under the Open Government Licence v3.0. National pass rate ' + str(NAT) + '%.</p>'
+    copts = "".join(f'<option value="{k}">{esc(c["name"])}</option>' for k, c in G.CENTRES.items())
+
+    # hub
+    path = "/learner-tools/"; crumbs = [("PullAway", "/"), ("Free tools", None)]
+    qa = [("Are the tools free?", "Yes. They are free to use and you do not need to book or sign in."), ("Do the tools save my answers?", "No. Everything runs on your own phone or computer and nothing is saved or sent."),
+          ("Where do the pass rates come from?", "The DVSA's published car driving test data for each test centre, April 2025 to March 2026, under the Open Government Licence."), ("Are there more learning tools?", "Yes. Learners who book get the DriveSQ Student Portal, with theory practice, mock tests and videos.")]
+    body = head("Free Tools for Learner Drivers in Greater Manchester | PullAway", "Nine free tools for learner drivers: pass rate explorer, test centre finder, lesson planner, cost calculator, stopping distances, show me tell me practice and more. Nothing saved, no sign-in.", path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Free <em>tools</em> for learner drivers", "Nine tools built on official DVSA figures and the Highway Code. No sign-in, nothing saved, and free whether or not you book with us.", ["Official DVSA data", "Nothing saved or sent", "No payment to book"])
+    body += sec(h("The tools", "Pick one") + '<div class="grid g3c" style="margin-top:22px">' + "".join(f'<a class="card rv d{i % 3}" href="{u}" style="text-decoration:none;color:inherit"><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for i, (n, u, d) in enumerate([(n, tlurl(sl), d) for sl, n, d in TOOLS] + TOOL_EXTRA)) + "</div>")
+    body += PORTAL + HOW + faq_block(qa) + cta("Greater Manchester") + footer(); write(path, body, 0.9)
+
+    # 1 pass rate explorer
+    inner = h("Explore", "Pass rates for people like you") + f"""<div class="card rv" style="margin-top:20px"><div class="calc"><div class="row">
+<div><label for="xC">Test centre</label><select id="xC">{copts}</select></div><div><label for="xA">Your age</label><select id="xA"></select></div>
+<div><label for="xG">Car</label><select id="xG"><option value="all">Manual or not sure</option><option value="auto">Automatic</option></select></div>
+<div><label for="xF">Attempt</label><select id="xF"><option value="first">First attempt</option><option value="all">Second or later</option></select></div></div></div></div>
+<div id="xOut" class="grid" style="gap:12px;margin-top:16px" aria-live="polite"></div>{src}
+<p class="fine">The DVSA publishes each of these figures separately. It does not publish a single rate for, say, 19-year-olds on a first attempt in an automatic, so we show each one rather than invent a combined number.</p>"""
+    js = r"""(function(){var C=__C__,NAT=__NAT__;function g(i){return document.getElementById(i)}function bar(l,p,n,note){return '<div class="card"><div class="stat-l">'+l+'</div><div class="calc-out">'+p+'%</div><div class="meter"><i style="width:'+p+'%"></i></div><div class="stat-l">'+(n?n.toLocaleString('en-GB')+' tests. ':'')+(note||'')+'</div></div>'}
+function ages(){var c=C[g('xC').value],v=g('xA').value;g('xA').innerHTML=c.ages.map(function(a){return '<option>'+a[0]+'</option>'}).join('');if(v)g('xA').value=v;if(g('xA').selectedIndex<0)g('xA').selectedIndex=0}
+function run(){var c=C[g('xC').value],a=c.ages.filter(function(x){return x[0]==g('xA').value})[0],o='';var d=(c.p-NAT).toFixed(1);
+o+=bar('Everyone at '+c.name,c.p,c.n,(d>=0?d+' points above':Math.abs(d)+' points below')+' the national '+NAT+'%.');
+if(a)o+=bar('Age '+a[0]+' at '+c.name,a[1],a[2],'');
+if(g('xG').value=='auto')o+=bar('Automatic cars at '+c.name,c.auto,c.auton,'');
+if(g('xF').value=='first')o+=bar('First attempts at '+c.name,c.first,c.firstn,c.zero?c.zero+' of them passed with no faults at all.':'');
+if(c.m&&c.f)o+='<div class="card"><div class="stat-l">Men '+c.m+'% and women '+c.f+'% at '+c.name+'. Last five years: '+c.yrs.map(function(y){return y[0].replace('-','/')+' '+y[1]+'%'}).join(', ')+'. <a href="'+c.url+'">Full '+c.name+' figures</a></div></div>';
+g('xOut').innerHTML=o}
+g('xC').addEventListener('change',function(){ages();run()});['xA','xG','xF'].forEach(function(i){g(i).addEventListener('change',run)});ages();run()})();""".replace("__C__", CJ).replace("__NAT__", str(NAT))
+    tool_page("pass-rate-explorer", "Driving Test Pass Rate Explorer: Greater Manchester by Age and Centre | PullAway", "Choose a Greater Manchester test centre, your age, manual or automatic and first attempt or not, and see the DVSA pass rates that apply to you.",
+              "Pass rate <em>explorer</em>", "Pick your test centre, age and car. See the official DVSA pass rates for people like you at all nine Greater Manchester centres.", ["Official DVSA figures", "Nine test centres", "Nothing saved"], inner,
+              [("Which Greater Manchester test centre has the highest pass rate?", f"From April 2025 to March 2026 it was {max(C.values(), key=lambda x: x['p'])['name']} at {max(C.values(), key=lambda x: x['p'])['p']}%. The lowest was {min(C.values(), key=lambda x: x['p'])['name']} at {min(C.values(), key=lambda x: x['p'])['p']}%."),
+               ("Does my age change my chance of passing?", "On average, yes: younger candidates pass more often in the DVSA figures. That is an average across thousands of people and says little about you."),
+               ("Is the automatic pass rate lower?", "At most centres the automatic pass rate is a little lower than the overall rate. The likely reasons are about who chooses automatic, not the car."),
+               ("Should I pick a centre by its pass rate?", "Usually not. Learn and take your test where you have practised.")], js)
+
+    # 2 finder
+    inner = h("Find", "Your nearest test centres") + f"""<div class="card rv" style="margin-top:20px"><div class="calc"><div><label for="fP">Your postcode, or just the first part</label><input type="text" id="fP" placeholder="For example M19 or BL3 4AB" autocomplete="postal-code" maxlength="9"></div><p class="fine" id="fMsg">Type a Greater Manchester postcode we cover.</p></div></div>
+<div class="tbl rv" style="margin-top:16px"><table><thead><tr><th>Test centre</th><th class="n">Miles</th><th class="n">All cars</th><th class="n">First attempts</th><th class="n">Automatic</th></tr></thead><tbody id="fOut"></tbody></table></div>{src}<p class="fine">Distances are straight-line from the middle of your postcode district, rounded to the nearest mile.</p>"""
+    js = r"""(function(){var C=__C__,O=__O__;function g(i){return document.getElementById(i)}function mi(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*3958.8}
+function run(){var v=g('fP').value.toUpperCase().replace(/[^A-Z0-9]/g,''),d=null;if(v.length>=5&&O[v.slice(0,v.length-3)])d=v.slice(0,v.length-3);else for(var n=4;n>=2;n--)if(O[v.slice(0,n)]){d=v.slice(0,n);break}
+var ks=Object.keys(C),rows;if(d){var p=O[d];rows=ks.map(function(k){return[Math.max(1,Math.round(mi(p[0],p[1],C[k].lat,C[k].lon))),k]}).sort(function(a,b){return a[0]-b[0]});g('fMsg').textContent='Nearest to '+d+': '+C[rows[0][1]].name+', about '+rows[0][0]+' mile'+(rows[0][0]>1?'s':'')+'.'}
+else{rows=ks.map(function(k){return['',k]});g('fMsg').textContent=v.length>1?'We do not have that postcode. We cover Greater Manchester, except Wigan.':'Type a Greater Manchester postcode we cover.'}
+g('fOut').innerHTML=rows.map(function(r){var c=C[r[1]];return '<tr><td><a href="'+c.url+'">'+c.name+'</a></td><td class="n">'+r[0]+'</td><td class="n">'+c.p+'%</td><td class="n">'+c.first+'%</td><td class="n">'+c.auto+'%</td></tr>'}).join('')}
+g('fP').addEventListener('input',run);run()})();""".replace("__C__", CJ).replace("__O__", OJ)
+    tool_page("test-centre-finder", "Driving Test Centre Finder for Greater Manchester Postcodes | PullAway", "Type your postcode and see all nine Greater Manchester driving test centres ranked by distance, with DVSA pass rates for all cars, first attempts and automatics.",
+              "Test centre <em>finder</em>", "Type your postcode. See every Greater Manchester test centre, nearest first, with its DVSA pass rates.", ["All nine centres", "Official DVSA figures", "Nothing saved"], inner,
+              [("Which is my nearest driving test centre?", "Type the first part of your postcode above and the nearest centre is listed first."), ("Can I take my test at any centre?", "Yes. You can book any centre. Most learners pick the one near where they have lessons."),
+               ("Is my postcode stored?", "No. The search happens on your own device."), ("Which areas does this cover?", "The Greater Manchester postcode districts DriveSQ teaches in. Wigan is not covered.")], js)
+
+    # 3 planner
+    inner = h("Plan", "From first lesson to test") + """<div class="card rv" style="margin-top:20px"><div class="calc"><div class="row">
+<div><label for="wS">First lesson</label><input type="date" id="wS"></div><div><label for="wH">Hours you expect to need</label><input type="number" id="wH" min="2" max="120" step="2" value="40"></div>
+<div><label for="wW">Lesson hours a week</label><select id="wW"><option>2</option><option>4</option><option>6</option><option>10</option><option>20</option></select></div>
+<div><label for="wP">Private practice at home</label><select id="wP"><option value="0">None</option><option value="0.1">Some, most weeks</option><option value="0.2">Lots, every week</option></select></div></div></div></div>
+<div id="wOut" class="grid" style="gap:12px;margin-top:16px" aria-live="polite"></div>
+<p class="fine rv">This is arithmetic, not a promise. It does not know how long the wait for a practical test will be. Check live dates on GOV.UK, and remember you need a theory pass before you can book the practical test.</p>"""
+    js = r"""(function(){function g(i){return document.getElementById(i)}var t=new Date();t.setDate(t.getDate()+7);g('wS').value=t.toISOString().slice(0,10);
+function f(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}function add(d,w){var x=new Date(d);x.setDate(x.getDate()+Math.round(w*7));return x}
+function card(a,b,c){return '<div class="card"><div class="stat-l">'+a+'</div><div class="calc-out" style="font-size:1.5rem">'+b+'</div><div class="stat-l">'+c+'</div></div>'}
+function run(){var s=new Date(g('wS').value),H=Math.max(2,+g('wH').value||40),W=+g('wW').value,P=+g('wP').value;if(isNaN(s)){g('wOut').innerHTML='';return}
+var need=Math.ceil(H*(1-P)/2)*2,wk=Math.ceil(need/W),end=add(s,wk);
+g('wOut').innerHTML=card('Lessons finish around',f(end),need+' hours of lessons at '+W+' a week is about '+wk+' week'+(wk>1?'s':'')+(P?'. Practice at home is assumed to save about '+(H-need)+' hours.':'.'))+
+card('Book your theory test by',f(add(s,Math.min(2,wk/4))),'Start revising from your first lesson. You cannot book a practical test without a theory pass.')+
+card('Look for a practical test date from',f(add(s,Math.max(1,wk/3))),'Waiting times are often long, so look early and agree the date with your instructor.')+
+card('Mock test around',f(add(s,Math.max(1,wk-2))),'A full mock test near your test centre, about two weeks before the end.')}
+['wS','wH','wW','wP'].forEach(function(i){g(i).addEventListener('input',run);g(i).addEventListener('change',run)});run()})();"""
+    tool_page("when-could-i-pass", "When Could I Pass My Driving Test? Lesson Planner | PullAway", "Enter your start date, the hours you expect to need and how many lessons a week, and see when your lessons would finish and when to book your theory and practical tests.",
+              "When could I <em>pass</em>?", "Put in your start date and how many hours a week you can do. See when your lessons would finish and when to book each test.", ["Takes one minute", "Nothing saved", "No payment to book"], inner,
+              [("How long does it take to learn to drive?", "At one two-hour lesson a week, 40 hours takes about 20 weeks. An intensive course covers the same hours in days or a few weeks."),
+               ("How many hours will I need?", "It varies. The DVSA's often-quoted average for people who pass is about 45 hours of lessons plus 22 hours of private practice."),
+               ("When should I book my practical test?", "As soon as you have passed your theory test and your instructor agrees a realistic date. Waits can be long."), ("Does the planner include the wait for a test?", "No. Test availability changes daily, so check GOV.UK.")], js)
+
+    # 4 stopping distance
+    inner = h("Calculate", "Stopping distance at any speed") + """<div class="card rv" style="margin-top:20px"><div class="calc"><div><label for="sV">Speed: <b id="sVv">30</b> mph</label><input type="range" id="sV" min="10" max="70" step="5" value="30"></div>
+<div><label for="sR">Road</label><select id="sR"><option value="1">Dry</option><option value="2">Wet (braking distance at least doubled)</option><option value="10">Ice or snow (up to ten times)</option></select></div></div></div>
+<div class="grid g3c" style="margin-top:16px" aria-live="polite"><div class="card"><div class="stat-l">Thinking</div><div class="calc-out" id="sT"></div><div class="meter"><i id="sTb"></i></div></div>
+<div class="card"><div class="stat-l">Braking</div><div class="calc-out" id="sB"></div><div class="meter"><i class="br" id="sBb"></i></div></div><div class="card"><div class="stat-l">Total</div><div class="calc-out" id="sA"></div><div class="stat-l" id="sC"></div></div></div>
+<p class="fine rv">Based on the Highway Code's typical stopping distances for a car with good brakes and tyres and an alert driver. Real distances vary. Wet and icy figures apply the Highway Code's guidance that braking distance at least doubles in the wet and can be ten times greater on ice.</p>"""
+    js = r"""(function(){function g(i){return document.getElementById(i)}function run(){var v=+g('sV').value,k=+g('sR').value,t=v*0.3048,b=v*v/20*0.3048*k,a=t+b;g('sVv').textContent=v;g('sT').textContent=Math.round(t)+' m';g('sB').textContent=Math.round(b)+' m';g('sA').textContent=Math.round(a)+' m';
+g('sC').textContent='About '+Math.round(a/4)+' car lengths';g('sTb').style.width=Math.min(100,t/a*100)+'%';g('sBb').style.width=Math.min(100,b/a*100)+'%'}g('sV').addEventListener('input',run);g('sR').addEventListener('change',run);run()})();"""
+    tool_page("stopping-distance-calculator", "Stopping Distance Calculator: Dry, Wet and Ice | PullAway", "Work out thinking, braking and total stopping distance at any speed from 10 to 70 mph, on dry, wet or icy roads, using the Highway Code's figures.",
+              "Stopping distance <em>calculator</em>", "Slide to any speed, choose the road surface, and see thinking, braking and total stopping distance in metres and car lengths.", ["Highway Code figures", "Dry, wet and ice", "Nothing saved"], inner,
+              [("What is the stopping distance at 30 mph?", "23 metres on a dry road: 9 metres thinking distance and 14 metres braking distance."), ("What is the stopping distance at 70 mph?", "96 metres on a dry road: 21 metres thinking and 75 metres braking."),
+               ("How much longer is it in the rain?", "The Highway Code says braking distance is at least doubled on a wet road."), ("Do I need these for the theory test?", "Yes. Stopping distance questions are common.")], js,
+              sec(h("Read more", "Stopping distances explained") + chips([("Stopping distances guide", "/guides/stopping-distances/"), ("Driving in rain", "/guides/driving-in-rain/") if os.path.isdir(os.path.join(ROOT, "guides/driving-in-rain")) else ("Learner guides", "/guides/")])))
+
+    # 5 show me tell me
+    inner = h("Practise", "Show me, tell me flashcards") + """<div class="card rv" style="margin-top:20px"><div class="flash"><div class="stat-l" id="mN"></div><div class="q" id="mQ"></div><div class="a" id="mA" hidden></div></div>
+<div class="tbtn"><button type="button" class="pri" id="mShow">Show answer</button><button type="button" id="mNext">Next question</button><button type="button" id="mShuf">Shuffle</button></div></div>
+<p class="fine rv">The questions are the DVSA's published 'show me, tell me' questions for car tests (GOV.UK, Open Government Licence v3.0). You are asked one 'tell me' question before driving and one 'show me' question while driving. A wrong answer is one driving fault.</p>"""
+    js = r"""(function(){var Q=__Q__,i=0;function g(x){return document.getElementById(x)}function show(){g('mN').textContent='Question '+(i+1)+' of '+Q.length;g('mQ').textContent=Q[i][0];g('mA').textContent=Q[i][1];g('mA').hidden=true;g('mShow').textContent='Show answer'}
+g('mShow').addEventListener('click',function(){g('mA').hidden=!g('mA').hidden;g('mShow').textContent=g('mA').hidden?'Show answer':'Hide answer'});g('mNext').addEventListener('click',function(){i=(i+1)%Q.length;show()});
+g('mShuf').addEventListener('click',function(){for(var j=Q.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=Q[j];Q[j]=Q[k];Q[k]=t}i=0;show()});show()})();""".replace("__Q__", json.dumps(SMTM, separators=(",", ":")))
+    allq = sec('<div class="narrow">' + h("All 21", "Every question and answer") + '<div class="prose rv"><ol>' + "".join(f"<li><b>{esc(q)}</b><br>{esc(a)}</li>" for q, a in SMTM) + "</ol></div></div>", "soft")
+    tool_page("show-me-tell-me", "Show Me, Tell Me Questions 2026: Practice Flashcards | PullAway", "Practise all 21 show me, tell me questions for the car driving test as flashcards, with the answers examiners expect. 14 tell me and 7 show me questions.",
+              "<em>Show me, tell me</em> practice", "All 14 'tell me' and 7 'show me' questions as flashcards. Say your answer out loud, then check it.", ["All 21 questions", "Answers examiners expect", "Nothing saved"], inner,
+              [("How many show me, tell me questions are asked?", "Two: one 'tell me' question at the start, before you drive, and one 'show me' question while you are driving."), ("Can I fail for getting them wrong?", "Getting one or both wrong counts as one driving fault. You would only fail if you lost control of the car while answering."),
+               ("Do I need to open the bonnet myself?", "You may be asked to open it and point things out. You do not have to touch a hot engine or pull out the dipstick."), ("Are the questions the same in every car?", "The questions are the same, but where the controls are differs. Practise in the car you will take your test in.")], js, allq)
+
+    # 6 manual or auto quiz
+    MQ = [("Do you think you will ever need to drive a manual car or van, for work or family?", 2), ("Would a cheaper first car, which is more often a manual, matter to you?", 1), ("Are you fairly confident with co-ordination, such as riding a bike or playing sport?", 1),
+          ("Do nerves or anxiety make learning new physical skills hard for you?", -2), ("Will most of your driving be in stop-start city traffic?", -1), ("Do you want to pass in as few hours as possible?", -1)]
+    inner = h("Decide", "Manual or automatic?") + '<div class="card rv" style="margin-top:20px">' + "".join(f'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>{esc(q)}</b><div class="tbtn" style="margin-top:8px"><label><input type="radio" name="q{i}" value="{w}" class="mq"> Yes</label><label><input type="radio" name="q{i}" value="0" class="mq"> No</label></div></div>' for i, (q, w) in enumerate(MQ)) + \
+            '<div class="note" style="margin-top:16px" aria-live="polite"><b id="qR">Answer the six questions.</b> <span id="qM"></span></div></div>' + f'<p class="fine rv">Both cost {money(P["hour"])} an hour with DriveSQ. A manual licence lets you drive both. An automatic licence covers automatics only.</p>'
+    js = r"""(function(){var r=[].slice.call(document.querySelectorAll('.mq'));function run(){var c=r.filter(function(x){return x.checked}),s=0;c.forEach(function(x){s+=+x.value});if(c.length<6){document.getElementById('qR').textContent='Answered '+c.length+' of 6.';document.getElementById('qM').textContent='';return}
+document.getElementById('qR').textContent=s>=2?'Manual looks right for you.':s<=-2?'Automatic looks right for you.':'It is close.';document.getElementById('qM').textContent=s>=2?'You are likely to need or want the wider licence, and the clutch should not hold you back for long.':s<=-2?'You will probably learn faster and with less stress, and most new electric cars are automatic anyway.':'Either would work. Try a first lesson and ask your instructor what they think after an hour.'}
+r.forEach(function(x){x.addEventListener('change',run)})})();"""
+    tool_page("manual-or-automatic-quiz", "Manual or Automatic? A Quick Quiz for Learner Drivers | PullAway", "Six honest questions to help you choose between manual and automatic driving lessons. Same price either way with DriveSQ.",
+              "<em>Manual or automatic</em>?", "Six questions, an honest answer, and no sales pitch: both cost the same with us.", ["Six questions", "Same price either way", "Nothing saved"], inner,
+              [("Is automatic easier to learn?", "For most people, yes, because there is no clutch or gear changing. How many hours you save varies."), ("Can I drive a manual with an automatic licence?", "No. An automatic licence covers automatic cars only. A manual licence covers both."),
+               ("Is automatic more expensive?", f"Not with DriveSQ. Both are {money(P['hour'])} an hour."), ("Can I switch later?", "Yes. You can change during your lessons, or take a manual test later to upgrade your licence.")], js,
+              COMPARE)
+
+    # 7 highway code quiz
+    inner = h("Quiz", "Twelve Highway Code questions") + """<div class="card rv" style="margin-top:20px"><div class="stat-l" id="hN"></div><div class="flash" style="min-height:0"><div class="q" id="hQ"></div></div><div class="opts" id="hO"></div><p class="a" id="hE" style="margin-top:12px" aria-live="polite"></p>
+<div class="tbtn"><button type="button" class="pri" id="hNext" hidden>Next question</button></div></div>
+<p class="fine rv">Written by PullAway from the Highway Code. These are not the official DVSA theory test questions. The Student Portal has fuller theory practice and mock tests.</p>"""
+    js = r"""(function(){var Q=__Q__,i=0,s=0;function g(x){return document.getElementById(x)}function show(){if(i>=Q.length){g('hN').textContent='Finished';g('hQ').textContent='You scored '+s+' out of '+Q.length+'.';g('hO').innerHTML='';g('hE').textContent=s==Q.length?'Full marks.':'Have another go, or read the guides on the ones you missed.';g('hNext').textContent='Start again';g('hNext').hidden=false;return}
+var q=Q[i];g('hN').textContent='Question '+(i+1)+' of '+Q.length;g('hQ').textContent=q[0];g('hE').textContent='';g('hNext').hidden=true;g('hNext').textContent='Next question';g('hO').innerHTML='';
+q[1].forEach(function(o,k){var b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',function(){if(!g('hNext').hidden)return;var all=g('hO').children;all[q[2]].className='ok';if(k==q[2])s++;else b.className='no';g('hE').textContent=(k==q[2]?'Correct. ':'Not quite. ')+q[3];g('hNext').hidden=false});g('hO').appendChild(b)})}
+g('hNext').addEventListener('click',function(){if(i>=Q.length){i=0;s=0}else i++;show()});show()})();""".replace("__Q__", json.dumps(HCQ, separators=(",", ":")))
+    tool_page("highway-code-quiz", "Highway Code Quiz: 12 Questions Learners Get Wrong | PullAway", "A quick 12-question Highway Code quiz on speed limits, box junctions, crossings, stopping distances and motorway signs, with the answer explained each time.",
+              "Highway Code <em>quick quiz</em>", "Twelve questions on the rules learners most often get wrong, with the reason given after each answer.", ["12 questions", "Answers explained", "Nothing saved"], inner,
+              [("Is this the real theory test?", "No. The real test has 50 multiple-choice questions and a hazard perception part. This is a short warm-up written by PullAway."), ("What is the theory test pass mark?", "43 out of 50 on the multiple-choice part, and 44 out of 75 on hazard perception."),
+               ("Where can I do full mock tests?", "In the DriveSQ Student Portal and Learning Centre."), ("How do I book the theory test?", "On GOV.UK. Do not use unofficial booking sites, which charge extra.")], js,
+              sec(h("Read more", "Guides on these rules") + chips([(x["title"].split(":")[0], gurl(x)) for x in M.GUIDES if x["slug"] in ("box-junctions", "pedestrian-crossings-explained", "stopping-distances", "smart-motorways", "eyesight-rules-for-driving")]), "soft"))
+
+
 def main():
     build_js(); build_home()
     for k in G.BOROUGHS: build_borough(k)
@@ -980,7 +1175,7 @@ def main():
     build_guides_index()
     for g in M.GUIDES: build_guide(g)
     for pl in M.PLACES: build_place(pl)
-    build_portal(); build_calculator(); build_ready()
+    build_portal(); build_calculator(); build_ready(); build_tools()
     for t in G.T: build_which_centre(t)
     for k in G.CENTRES: build_best_time(k)
     for sl in TOWN_LESSONS:
