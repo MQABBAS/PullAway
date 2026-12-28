@@ -188,7 +188,7 @@ def hero(crumbs, h1, lead, ticks, pc=""):
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 <div class="hero-grid"><div class="hc"><h1>{h1}</h1><p class="lead">{lead}</p>
 <ul class="ticks">{"".join(f"<li>{esc(t)}</li>" for t in ticks)}</ul>
-<a class="rev" href="{G.DRIVESQ}" aria-label="DriveSQ is rated 5 out of 5 from more than 220 Google reviews"><span class="st" aria-hidden="true">★★★★★</span><span><b>5/5</b> from <b>220+ Google reviews</b> of DriveSQ</span></a>
+<a class="rev" href="{G.DRIVESQ}" aria-label="Rated 5 out of 5 from more than 220 Google reviews"><span class="st" aria-hidden="true">★★★★★</span><span><b>5/5</b> from <b>220+ Google reviews</b></span></a>
 <div class="contact"><a class="btn btn-ghost btn-sm" href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><a class="btn btn-ghost btn-sm" href="{WA_LINK}" rel="noopener">WhatsApp us</a></div></div>
 {booking(pc)}</div></div>{ROAD}</section>"""
 
