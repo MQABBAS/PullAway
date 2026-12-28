@@ -222,7 +222,7 @@ def centre_cards(keys_with_miles, detail=True):
     return f'<div class="grid g2c">{"".join(out)}</div><p class="fine rv">Figures: DVSA car driving test data by test centre, published on GOV.UK under the Open Government Licence v3.0. A pass rate describes everyone who took a test there, not what will happen on your test.</p>'
 
 
-PORTAL = sec(h("Included with your lessons", "PullAway uses the DriveSQ Student Portal", "PullAway does not have its own learner app. Every learner who books here uses DriveSQ's Student Portal and app, at no extra cost.") + f"""
+PORTAL = sec(h("Included with your lessons", "PullAway uses the DriveSQ Student Portal", "PullAway's own app is in development. Today, every learner who books here uses DriveSQ's Student Portal and app, at no extra cost.") + f"""
 <div class="grid g3c" style="margin-top:22px">
 <div class="card rv"><h3>Your lessons</h3><p>See your booked lessons and ask to move one, from your phone.</p></div>
 <div class="card rv d1"><h3>Your progress</h3><p>Your instructor marks each skill as you improve, so you can see how close you are to test standard.</p></div>
@@ -267,10 +267,10 @@ def footer():
 <p style="margin-top:12px">Book driving lessons across Greater Manchester. Lessons are provided by DriveSQ instructors. PullAway never takes a payment.</p>
 <p><a href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><br><a href="{WA_LINK}" rel="noopener">WhatsApp {G.PHONE_SHOW}</a></p></div>
 <div><h3>Areas</h3><ul>{bl}</ul></div>
-<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/learning-hub/">Learning hub</a></li><li><a href="/hard-junctions/">Hard junctions</a></li><li><a href="/pass-stories/">Pass stories</a></li><li><a href="/greater-manchester-driving-test-report/">Test report 2026</a></li><li><a href="/learner-tools/">Free learner tools</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
+<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/about/">About PullAway</a></li><li><a href="/learning-hub/">Learning hub</a></li><li><a href="/hard-junctions/">Hard junctions</a></li><li><a href="/pass-stories/">Pass stories</a></li><li><a href="/greater-manchester-driving-test-report/">Test report 2026</a></li><li><a href="/learner-tools/">Free learner tools</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
 <div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
 </div>
-<div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
+<div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Also from DriveSQ: <a href="https://sqdrivingschool.com/">SQ Driving School</a>. Website by <a href="https://www.sqwebsites.co.uk/">SQ Websites</a>.</span><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
 </div></footer>
 <div class="mbar" id="mbar"><a class="btn btn-go" href="#bk" data-book>Check postcode</a><a class="btn btn-line" href="{WA_LINK}" rel="noopener">WhatsApp</a><a class="btn btn-line" href="tel:{G.PHONE_TEL}">Call</a></div>
 <script src="/assets/learn.js?v={TODAY}" defer></script>
@@ -889,7 +889,7 @@ def build_instructor_jobs():
 def build_portal():
     path = "/drivesq-portal/"; crumbs = [("PullAway", "/"), ("DriveSQ Student Portal", None)]
     title = "The DriveSQ Student Portal: What PullAway Learners Get | PullAway"; desc = "PullAway uses the DriveSQ Student Portal. Learners get their lessons, progress, theory practice, mock tests, hazard perception help and videos in one place, at no extra cost."
-    qa = [("Does PullAway have its own app?", "No. PullAway is DriveSQ's booking site for Greater Manchester. Learners use the DriveSQ Student Portal and the DriveSQ app."),
+    qa = [("Does PullAway have its own app?", "PullAway is building its own app and portal for driving schools, instructors and learners. It is not released yet, so today learners use the DriveSQ Student Portal and the DriveSQ app."),
           ("Does the portal cost extra?", "No. It is included with your lessons."),
           ("How do I get in?", "After you book, DriveSQ matches you with an instructor. You then sign in to the Student Portal on DriveSQ's website or in the DriveSQ app with the phone number you booked with."),
           ("Can I use the learning resources before I book?", "Yes. DriveSQ's Learning Centre is free to use on its website."),
@@ -899,7 +899,7 @@ def build_portal():
              ("Show me, tell me", "The vehicle safety questions the examiner asks, with answers."), ("Videos", "Short videos to watch between lessons."), ("Test day planning", "What to bring and what happens, step by step.")]
     body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, "PullAway uses the <em>DriveSQ Student Portal</em>", "Book your lessons here, then learn with DriveSQ's own portal and app: your lessons, your progress and a full set of learning resources, at no extra cost.", ["Included with every booking", "Theory, mock tests and videos", "No payment to book"])
-    body += sec(h("What is inside", "Everything in the DriveSQ Student Portal", "PullAway does not run a separate system. These are DriveSQ's tools, and every PullAway learner gets them.") + '<div class="grid g3c" style="margin-top:22px">' +
+    body += sec(h("What is inside", "Everything in the DriveSQ Student Portal", "PullAway's own app is still being built. Until it launches these are DriveSQ's tools, and every PullAway learner gets them.") + '<div class="grid g3c" style="margin-top:22px">' +
                 "".join(f'<div class="card rv d{i % 3}"><h3>{esc(a)}</h3><p>{esc(x)}</p></div>' for i, (a, x) in enumerate(feats)) +
                 f'</div><div class="contact rv"><a class="btn btn-lime" href="{G.DRIVESQ_RESOURCES}">Open the DriveSQ Learning Centre</a><a class="btn btn-ghost" href="{G.DRIVESQ}student.html">Student Portal sign-in</a><a class="btn btn-ghost" href="{G.APP_STORE}" rel="noopener">DriveSQ on the App Store</a></div>')
     body += sec(h("Why it matters", "Most driving schools give you a lesson and nothing else") + """<div class="grid g3c" style="margin-top:22px">
@@ -1297,6 +1297,29 @@ def build_unique():
     global PAIRS; PAIRS = pairs
 
 
+def build_about():
+    path = "/about/"; crumbs = [("PullAway", "/"), ("About", None)]
+    SQD = "https://sqdrivingschool.com/"; SQW = "https://www.sqwebsites.co.uk/"
+    qa = [("Who owns PullAway?", "DriveSQ, a driving school based in Greater Manchester. Its website is www.drivesq.co.uk."), ("Who teaches the lessons?", "DriveSQ's instructors: approved driving instructors and trainee instructors licensed by the DVSA. DriveSQ tells you which you are booking."),
+          ("Who built this website?", "SQ Websites, a Manchester web design studio, at www.sqwebsites.co.uk."), ("How are PullAway, DriveSQ and SQ Driving School connected?", "They are the same group. DriveSQ owns PullAway and powers SQ Driving School. All three give learners the DriveSQ Student Portal."),
+          ("Is PullAway building its own app?", "Yes. PullAway is developing its own app and portal for driving schools, instructors and learners. It is not released yet. Until it is, learners use the DriveSQ Student Portal."),
+          ("Does PullAway take payments?", "No. You send a booking request here and DriveSQ arranges your lessons and payment with you directly.")]
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "PullAway", "url": SITE + "/", "parentOrganization": {"@type": "DrivingSchool", "name": "DriveSQ", "url": G.DRIVESQ}, "sameAs": [G.DRIVESQ, SQD]}
+    body = head("About PullAway: Who Owns It, Who Teaches and Who Built It | PullAway", "PullAway is owned by DriveSQ. Lessons are taught by DriveSQ instructors, local knowledge comes from DriveSQ and SQ Driving School, and the site was built by SQ Websites.", path, [org, crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Who is behind <em>PullAway</em>", "PullAway is DriveSQ's booking site for driving lessons across Greater Manchester. Here is exactly who owns it, who teaches you and who built it.", ["Owned by DriveSQ", "DriveSQ instructors", "No payment to book"])
+    body += sec(h("The group", "Four names, one team") + f"""<div class="grid g2c" style="margin-top:22px">
+<div class="card rv"><h3>DriveSQ</h3><p>The driving school that owns PullAway and teaches every lesson booked here. Its instructors' day-to-day knowledge of Greater Manchester's roads and test centres is behind the area pages and guides on this site.</p><p><a href="{G.DRIVESQ}">www.drivesq.co.uk</a></p></div>
+<div class="card rv d1"><h3>SQ Driving School</h3><p>DriveSQ's sister brand for Manchester lessons. It shares the same instructors, prices and local knowledge, and helped shape how PullAway explains lessons to new learners.</p><p><a href="{SQD}">sqdrivingschool.com</a></p></div>
+<div class="card rv"><h3>PullAway</h3><p>This site: postcode-first booking, free learner tools and guides. PullAway is also building its own app and portal for driving schools, instructors and learners, separate from DriveSQ's. It is in development and not released yet. <a href="/for-schools/">PullAway for driving schools</a>.</p></div>
+<div class="card rv d1"><h3>SQ Websites</h3><p>The Manchester web design studio that designed and built this website, as well as DriveSQ's and SQ Driving School's.</p><p><a href="{SQW}">www.sqwebsites.co.uk</a></p></div></div>""")
+    body += sec(h("Why we exist", "Better lessons, and easier to keep track of") + """<div class="grid g3c" style="margin-top:22px">
+<div class="card rv"><h3>For learners</h3><p>See your lessons and your progress skill by skill, and use a learning hub between lessons, so you always know how close you are to test standard.</p></div>
+<div class="card rv d1"><h3>For instructors</h3><p>One organised place for the diary, each learner's lesson record and their progress, instead of paper notes and text messages.</p></div>
+<div class="card rv d2"><h3>For good teaching</h3><p>The DVSA's standards for instructors are built around planning each lesson to the learner's progress, and trainee instructors must keep records of their training. Good records make that possible.</p></div></div>""")
+    body += sec('<div class="narrow">' + h("What they share", "One portal for every learner") + f'<div class="prose rv"><p>Whether you book through PullAway, DriveSQ or SQ Driving School, you get the same thing afterwards: the DriveSQ Student Portal. It holds your lessons, your progress and a full set of learning resources. <a href="/drivesq-portal/">See what is in the portal</a>.</p><p>We tell you all this plainly because you should know who you are booking with. Your lessons, your instructor and your portal are DriveSQ\'s.</p></div></div>', "soft")
+    body += PORTAL + HOW + faq_block(qa) + cta("Greater Manchester") + footer(); write(path, body, 0.7)
+
+
 def main():
     build_js(); build_home()
     for k in G.BOROUGHS: build_borough(k)
@@ -1312,7 +1335,7 @@ def main():
     build_guides_index()
     for g in M.GUIDES: build_guide(g)
     for pl in M.PLACES: build_place(pl)
-    build_portal(); build_calculator(); build_ready(); build_tools(); build_unique()
+    build_portal(); build_calculator(); build_ready(); build_tools(); build_unique(); build_about()
     for t in G.T: build_which_centre(t)
     for k in G.CENTRES: build_best_time(k)
     for sl in TOWN_LESSONS:
