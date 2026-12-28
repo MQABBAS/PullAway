@@ -131,12 +131,12 @@ def booking(pc=""):
     <div class="pc-row"><input class="inp" id="bkPc" name="postcode" autocomplete="postal-code" inputmode="text" placeholder="e.g. M20 2AB" maxlength="9"><button class="btn btn-go" type="button" id="bkCheck">Check</button></div>
     <div class="msg" id="bkPcMsg" role="status" aria-live="polite"></div>
     <div class="bk-nav"><button class="btn btn-lime" type="button" id="bkGo2" hidden>Continue to book</button></div>
-    <p class="fine">No payment is taken on this site. Lessons are provided by DriveSQ instructors.</p>
+    <p class="fine"><b>Lessons are {P['min_hours']} hours minimum ({money(P['hour'] * P['min_hours'])}).</b> No payment is taken on this site. Lessons are provided by DriveSQ instructors.</p>
   </div>
   <div class="pane" data-step="2">
     <h2>Your lessons</h2><p class="sub">Three quick questions.</p>
     <label class="f">Manual or automatic?</label><div class="opts three">{o("gear", "Manual")}{o("gear", "Automatic")}{o("gear", "Not sure")}</div>
-    <label class="f">What do you want to book?</label><div class="opts">{o("lesson", "Weekly lessons", f"{money(P['hour'])} an hour")}{o("lesson", "Intensive course", f"from {money(P['int10'])}")}{o("lesson", "Refresher lessons", "already have a licence")}{o("lesson", "Motorway lessons", "after you pass")}</div>
+    <label class="f">What do you want to book?</label><div class="opts">{o("lesson", "Weekly lessons", f"{money(P['hour'])} an hour, {P['min_hours']} hours minimum")}{o("lesson", "Intensive course", f"from {money(P['int10'])}")}{o("lesson", "Refresher lessons", "already have a licence")}{o("lesson", "Motorway lessons", "after you pass")}</div>
     <label class="f">How much driving have you done?</label><div class="opts">{o("exp", "Complete beginner")}{o("exp", "Had some lessons")}{o("exp", "Test booked")}{o("exp", "Have a full licence")}</div>
     <div class="msg" id="bkMsg2" role="alert"></div>
     <div class="bk-nav"><button class="btn btn-line back" type="button" data-back>Back</button><button class="btn btn-go" type="button" id="bkGo3">Continue</button></div>
@@ -157,7 +157,7 @@ def booking(pc=""):
     <ul class="sum" id="bkSum"></ul>
     <div class="msg" id="bkMsg4" role="alert"></div>
     <div class="bk-nav"><button class="btn btn-line back" type="button" data-back>Back</button><button class="btn btn-lime" type="button" id="bkSend">Send my booking request</button></div>
-    <p class="fine">By sending this you agree that DriveSQ may contact you about your lessons. See the <a href="{G.DRIVESQ_PRIVACY}">DriveSQ privacy notice</a>. Nothing is charged.</p>
+    <p class="fine"><b>Lessons are {P['min_hours']} hours minimum ({money(P['hour'] * P['min_hours'])}).</b> By sending this you agree that DriveSQ may contact you about your lessons, and that lessons are booked under <a href="/terms/">DriveSQ's terms and conditions</a>. See the <a href="{G.DRIVESQ_PRIVACY}">DriveSQ privacy notice</a>. Nothing is charged now.</p>
   </div>
   <div class="pane" data-step="5">
     <div class="done"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="ring" cx="37" cy="37" r="30" fill="none" stroke="#0E7A55" stroke-width="5"/><path class="tick" d="M23 38l10 10 19-21" fill="none" stroke="#0E7A55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -189,11 +189,11 @@ def h(eye, title, sub=""):
 
 
 def price_table(short=False):
-    rows = [("One lesson hour, manual or automatic", money(P["hour"])), (f"First lesson (lessons are {P['min_hours']} hours minimum)", money(P["hour"] * P["min_hours"])),
+    rows = [("One lesson hour, manual or automatic", money(P["hour"])), (f"One {P['min_hours']}-hour lesson (the minimum booking)", money(P["hour"] * P["min_hours"])),
             ("10-hour block", money(P["block10"])), ("Intensive course, 10 hours", money(P["int10"])), ("Intensive course, 20 hours", money(P["int20"]))]
     if not short: rows += [("Intensive course, 30 hours", money(P["int30"])), ("Intensive course, 40 hours", money(P["int40"]))]
     return ('<div class="tbl rv"><table><thead><tr><th>Lesson</th><th class="n">Price</th></tr></thead><tbody>' + "".join(f"<tr><td>{esc(a)}</td><td class=n>{b}</td></tr>" for a, b in rows) +
-            f'</tbody></table></div><p class="fine rv">Prices are DriveSQ\'s own and are the same on this site and on <a href="{G.DRIVESQ}">drivesq.co.uk</a>. Intensive hours are {money(P["int_hour"])} each. DriveSQ sometimes runs offers for new learners, NHS staff and students: ask when you book. You pay DriveSQ or your instructor, never this website.</p>')
+            f'</tbody></table></div><div class="note rv" style="margin-top:14px"><b>{P["min_hours"]}-hour minimum:</b> every lesson is at least {P["min_hours"]} hours, so the smallest booking is {money(P["hour"] * P["min_hours"])}. One hour leaves too little driving time once you have been picked up and settled in.</div><p class="fine rv">Prices are DriveSQ\'s own and are the same on this site and on <a href="{G.DRIVESQ}">drivesq.co.uk</a>. Intensive hours are {money(P["int_hour"])} each. DriveSQ sometimes runs offers for new learners, NHS staff and students: ask when you book. You pay DriveSQ or your instructor, never this website.</p>')
 
 
 def centre_cards(keys_with_miles, detail=True):
@@ -217,7 +217,7 @@ PORTAL = sec(h("Included with your lessons", "The DriveSQ learner portal and app
 
 HOW = sec(h("How it works", "Book in three steps") + """<div class="grid g3c" style="margin-top:22px">
 <div class="card rv"><h3>1. Enter your postcode</h3><p>We tell you straight away whether we cover your street, the price, and your nearest test centre.</p></div>
-<div class="card rv d1"><h3>2. Choose your lessons</h3><p>Manual or automatic, weekly lessons or an intensive course, and when you are free.</p></div>
+<div class="card rv d1"><h3>2. Choose your lessons</h3><p>Manual or automatic, weekly lessons or an intensive course, and when you are free. Lessons are 2 hours minimum.</p></div>
 <div class="card rv d2"><h3>3. We contact you</h3><p>Your request goes straight to DriveSQ, who match you with a local instructor and arrange your first lesson. No payment is taken here.</p></div></div>""", "soft")
 
 
@@ -240,7 +240,7 @@ def footer():
 <p><a href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><br><a href="{WA_LINK}" rel="noopener">WhatsApp {G.PHONE_SHOW}</a></p></div>
 <div><h3>Areas</h3><ul>{bl}</ul></div>
 <div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li></ul></div>
-<div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
+<div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
 </div>
 <div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
 </div></footer>
@@ -283,6 +283,8 @@ def common_faq(place, near):
     return [
         (f"How much are driving lessons in {place}?", f"{money(P['hour'])} an hour for manual or automatic. Lessons are {P['min_hours']} hours minimum, so a first lesson is {money(P['hour'] * P['min_hours'])}. A 10-hour block is {money(P['block10'])}. These are DriveSQ's prices and they are the same here as on drivesq.co.uk."),
         (f"Which test centre will I use if I learn in {place}?", f"Most learners here use {c['name']}, about {mi} mile{'s' if mi != 1 else ''} away. From April 2025 to March 2026 its pass rate was {s['p']}% across {num(s['n'])} tests (DVSA figures). You can choose a different centre, and your instructor will tell you honestly which one suits you."),
+        ("Is there a minimum lesson length?", f"Yes. Every lesson is at least {P['min_hours']} hours, so the smallest booking is {money(P['hour'] * P['min_hours'])}. One hour leaves too little driving time once you have been picked up and settled in. You can book longer lessons if you want to progress faster."),
+        ("What if I need to cancel or move a lesson?", f"It is free if you give more than 24 hours' notice before the lesson starts. With less than 24 hours' notice, or if you do not turn up, DriveSQ charges for the time reserved at {money(P['hour'])} for each hour booked. These are DriveSQ's terms, and the same terms apply to bookings made here. See the <a href='/terms/'>terms and conditions</a>."),
         ("Do I pay anything on this website?", "No. PullAway never takes a payment. You send a booking request, DriveSQ contacts you, and you pay DriveSQ or your instructor directly."),
         ("Who gives the lessons?", f"DriveSQ, a Greater Manchester driving school. PullAway is owned by DriveSQ, and every booking made here goes straight to the DriveSQ office. You can read about the school at <a href='{G.DRIVESQ}'>drivesq.co.uk</a>."),
         ("Can I learn in an automatic?", f"Yes. Automatic and manual lessons are the same price, {money(P['hour'])} an hour. At {c['name']} the pass rate in automatic cars was {s['auto']}% in the same year, compared with {s['p']}% overall."),
@@ -361,7 +363,7 @@ def build_postcode(d):
     lead_w = ", ".join(wards[:3])
     title = f"Driving Lessons in {d} ({t['name']}) | {money(P['hour'])} an Hour | PullAway"
     desc = f"Driving lessons in the {d} postcode: {lead_w}. {money(P['hour'])} an hour, manual or automatic. Nearest test centre {c['name']} ({s['p']}% pass rate). Check your full postcode and book."
-    qa = [(f"Do you cover every street in {d}?", f"We cover the {d} district in {b['name']}: {', '.join(wards)}." + (f" Parts of {d} are in {' and '.join(outside)}; type your full postcode and we will confirm." if outside else " Type your full postcode in the box and we will confirm straight away."))] + common_faq(d, near)[:6]
+    qa = [(f"Do you cover every street in {d}?", f"We cover the {d} district in {b['name']}: {', '.join(wards)}." + (f" Parts of {d} are in {' and '.join(outside)}; type your full postcode and we will confirm." if outside else " Type your full postcode in the box and we will confirm straight away."))] + common_faq(d, near)[:8]
     sibs = [x for x in POSTCODE_PAGES if x != d]
     body = head(title, desc, path, [service_ld(f"Driving lessons in {d}", f"{d}, {b['name']}", path), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, f"Driving lessons in <em>{d}</em>", f"{d} covers {esc(lead_w)}{' and nearby' if len(wards) > 3 else ''}. Finish your postcode below to check your street and book.",
@@ -467,7 +469,7 @@ def build_lesson(slug, label):
     near = [(0, "west-didsbury")]
     title = f"{label} in Greater Manchester | From {money(P['hour'] if slug != 'intensive-driving-courses' else P['int10'])} | PullAway"
     desc = re.sub(r"<[^>]+>", "", L["lead"])[:155]
-    qa = L["qa"] + [x for x in common_faq("Greater Manchester", [(4, "west-didsbury")]) if x[0].startswith(("Do I pay", "Who gives", "How soon", "Will I be"))]
+    qa = L["qa"] + [x for x in common_faq("Greater Manchester", [(4, "west-didsbury")]) if x[0].startswith(("Is there a minimum", "What if I need to cancel", "Do I pay", "Who gives", "How soon", "Will I be"))]
     body = head(title, desc, path, [service_ld(label, "Greater Manchester", path, L["kind"]), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, L["h1"], L["lead"], ["Nine boroughs covered", "Picked up from your door", "No payment to book"])
     body += sec(h(label, "What to expect", esc(L["intro"])) + '<div class="grid g4c" style="margin-top:22px">' + "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(L["points"])) + "</div>")
@@ -487,12 +489,37 @@ def build_prices():
     desc = f"Driving lesson prices: {money(P['hour'])} an hour manual or automatic, 10-hour block {money(P['block10'])}, intensive courses from {money(P['int10'])}. The same prices as DriveSQ. No payment on this site."
     qa = [("Is automatic more expensive than manual?", f"No. Both are {money(P['hour'])} an hour."), ("Why is the first lesson two hours?", f"Lessons are {P['min_hours']} hours minimum because one hour leaves too little driving time once you have been picked up and settled in. Two hours is {money(P['hour'] * P['min_hours'])}."),
           ("Are there any booking fees?", "No. There is no booking fee and nothing is paid on this website."), ("Are there discounts?", "DriveSQ sometimes runs offers for new learners, NHS staff and students. Ask when DriveSQ contacts you and they will tell you what applies."),
-          ("What else will I need to pay for?", "The DVSA charges separately for the theory test and the practical test. Those fees go to the DVSA, not to DriveSQ or PullAway. Check GOV.UK for the current amounts.")] + common_faq("Greater Manchester", [(4, "west-didsbury")])[2:4]
+          ("What else will I need to pay for?", "The DVSA charges separately for the theory test and the practical test. Those fees go to the DVSA, not to DriveSQ or PullAway. Check GOV.UK for the current amounts.")] + common_faq("Greater Manchester", [(4, "west-didsbury")])[3:6]
     body = head(title, desc, path, [service_ld("Driving lessons in Greater Manchester", "Greater Manchester", path), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, "Driving lesson <em>prices</em>", f"{money(P['hour'])} an hour, manual or automatic, everywhere we cover. The same prices as DriveSQ, with nothing to pay on this site.", ["No booking fee", "Same price manual or automatic", "Pay DriveSQ, not this website"])
     body += sec(h("Prices", "Every price, in one table") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "", "prices")
     body += HOW + PORTAL + faq_block(qa) + cta("Greater Manchester") + footer()
     write(path, body, 0.8)
+
+
+def build_terms():
+    path = "/terms/"; crumbs = [("PullAway", "/"), ("Terms and conditions", None)]; h35 = money(P["hour"]); two = money(P["hour"] * P["min_hours"])
+    title = "Terms and Conditions | PullAway, owned by DriveSQ"
+    desc = f"Lessons booked through PullAway are provided by DriveSQ under DriveSQ's terms and conditions: {P['min_hours']}-hour minimum, 24 hours' notice to cancel, 14-day cooling-off on blocks."
+    qa = [("Whose terms apply when I book on PullAway?", "DriveSQ's. PullAway is owned by DriveSQ, your booking request goes to DriveSQ, and DriveSQ instructors give the lessons. The full terms are on drivesq.co.uk."),
+          ("Does PullAway take payment?", "No. Nothing is paid on this website.")]
+    T = lambda head_, rows: '<div class="tbl rv"><table><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in head_) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows) + "</tbody></table></div>"
+    L = lambda items: '<ul class="rv">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Terms and <em>conditions</em>", "Lessons booked through PullAway are provided by DriveSQ, under DriveSQ's own terms and conditions. The main points are below, in plain English.",
+                 ["The same terms as DriveSQ", f"{P['min_hours']}-hour minimum lesson", "No payment on this site"])
+    body += sec('<div class="narrow">' + h("Whose terms", "These are DriveSQ's terms") + f"""<p class="rv">PullAway is owned by DriveSQ Driving School. When you send a booking request on this site it goes to DriveSQ, and your lessons are with a DriveSQ instructor. Your agreement is with DriveSQ, on DriveSQ's terms and conditions. By booking you confirm you have read and agree to them.</p>
+<div class="note rv"><b>The full terms:</b> this page is a summary. The complete and current terms are at <a href="{G.DRIVESQ_TERMS}">drivesq.co.uk/terms.html</a>. If this summary and the full terms ever differ, the full DriveSQ terms apply.</div>
+<h2 class="rv" style="margin-top:34px">Lesson length and price</h2>""" + L([f"Every lesson is at least {P['min_hours']} hours. The smallest booking is {two}.", f"Lessons are {h35} an hour, manual or automatic. Intensive course hours are {money(P['int_hour'])} each.", "PullAway does not take payment. You pay DriveSQ, or your instructor, as explained below."]) +
+        '<h2 class="rv" style="margin-top:34px">Cancelling or moving a lesson</h2>' + T(["Notice given", "Charge"], [["More than 24 hours before the lesson", "No charge. The lesson is moved free of charge."], ["Less than 24 hours before the lesson", f"Charged for the time reserved: {h35} for each hour booked (a 2-hour lesson is {two})."], ["You do not turn up, with no contact", f"Charged for the time reserved: {h35} for each hour booked."], ["Cancelled during the lesson", f"Charged for the time reserved: {h35} for each hour booked."]]) +
+        L(["Tell your instructor directly, or WhatsApp DriveSQ on " + G.PHONE_SHOW + ".", "The 24 hours are counted from the lesson's start time, not from when the message is read.", "In a real emergency, such as a hospital stay or a bereavement, DriveSQ will use reasonable discretion and may ask for evidence.", "If DriveSQ or your instructor cancels with less than 24 hours' notice without good cause, your next lesson is free.", "Three or more late cancellations may end your booking. Unused block hours are refunded, less the lessons already taken.", "If you are late, the lesson still ends at the booked time and the full fee applies."]) +
+        '<h2 class="rv" style="margin-top:34px">Refunds</h2>' + L(["You have 14 days from buying a block or package to cancel for a full refund, as long as no lessons have been taken.", f"After lessons have started, the lessons already taken are deducted at {h35} an hour and the rest is refunded.", "Refunds are made to the original payment method within 10 working days of being approved.", "Test fees, theory materials and bookings made with other companies on your behalf are not refunded.", "If DriveSQ cannot provide a suitable instructor in your area, unused lesson time is refunded in full."]) +
+        '<h2 class="rv" style="margin-top:34px">Block bookings</h2>' + L(["Block hours must be used within 12 months of buying them.", "Block hours belong to the named learner and cannot be passed to someone else.", "If your instructor becomes unavailable, DriveSQ will try to give you a replacement within 7 days. Your unused paid hours are protected."]) +
+        '<h2 class="rv" style="margin-top:34px">Who you pay</h2>' + L(["Money paid to the DriveSQ business account (the DriveSQ website, a DriveSQ payment link, or a bank transfer to DriveSQ) is DriveSQ's responsibility.", "Money paid directly to an instructor is a private arrangement between you and that instructor, and DriveSQ is not responsible for it.", "PullAway never takes or holds money."]) +
+        '<h2 class="rv" style="margin-top:34px">What you need, and conduct in the car</h2>' + L(["You must be at least 17 and hold a valid UK provisional licence before your first lesson. Bring it to every lesson.", "You must be able to read a number plate from 20 metres, with glasses or contact lenses if you need them.", "You must be fit and legal to drive: sober, rested and not under the influence of anything.", "Your instructor can end a lesson if it is unsafe to continue, and the full lesson fee is charged.", "Phones are put away during lessons, and seatbelts are worn at all times.", "Abuse towards an instructor ends all bookings with no refund of unused hours."]) +
+        f'<h2 class="rv" style="margin-top:34px">Questions</h2><p class="rv">WhatsApp or call DriveSQ on <a href="tel:{G.PHONE_TEL}">{G.PHONE_SHOW}</a>. The full terms also cover test bookings, liability and your data: read them at <a href="{G.DRIVESQ_TERMS}">drivesq.co.uk/terms.html</a>, and the <a href="{G.DRIVESQ_PRIVACY}">privacy notice</a>.</p><p class="fine rv">Summary checked against DriveSQ\'s terms on {TODAY}.</p></div>')
+    body += faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.4)
 
 
 def build_home():
@@ -538,7 +565,7 @@ def build_js():
         t = D2T.get(d); COVER[d][5] = purl(d) if d in POSTCODE_PAGES else (turl(t) if t else "")
     js = open(os.path.join(ROOT, "tools/learn.tpl.js"), encoding="utf-8").read()
     js = (js.replace("__COVER__", json.dumps(COVER, separators=(",", ":"))).replace("__NOT__", json.dumps(G.NOT_COVERED_NOTE, separators=(",", ":")))
-            .replace("__SBURL__", url).replace("__SBKEY__", key).replace("__MAIL__", mail).replace("__PRICE__", json.dumps({"hour": P["hour"]})).replace("__WA__", G.WHATSAPP))
+            .replace("__SBURL__", url).replace("__SBKEY__", key).replace("__MAIL__", mail).replace("__PRICE__", json.dumps({"hour": P["hour"], "min": P["min_hours"]})).replace("__WA__", G.WHATSAPP))
     assert not re.search(r"__[A-Z]+__", js), "placeholder left in learn.js"
     open(os.path.join(ROOT, "assets/learn.js"), "w", encoding="utf-8").write(js)
 
@@ -551,7 +578,7 @@ def main():
     build_centres_index()
     for k in G.CENTRES: build_centre(k)
     for s, n in LESSONS: build_lesson(s, n)
-    build_prices()
+    build_prices(); build_terms()
     PAGES.append(("/for-schools/", 0.7))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in PAGES) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)

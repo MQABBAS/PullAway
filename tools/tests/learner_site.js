@@ -11,7 +11,7 @@ const BASE = 'http://localhost:8766', SHOT = process.env.SHOT || '';
     const s = fs.readFileSync(p, 'utf8');
     assert.ok(/Owned by <a href="https:\/\/www\.drivesq\.co\.uk\/">DriveSQ<\/a>/.test(s), 'owner line missing: ' + p);
     for (const m of s.matchAll(/href="(\/[^"#?]*)/g)) { links++; const t = path.join(root, m[1]); assert.ok(fs.existsSync(t.endsWith('/') ? path.join(t, 'index.html') : t), 'broken link ' + m[1] + ' in ' + p); }
-    if (!p.includes('for-schools')) { assert.strictEqual((s.match(/<h1/g) || []).length, 1, 'one h1: ' + p); JSON.parse(s.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]); assert.ok(s.length < 150000, 'page too heavy: ' + p); }
+    if (!p.includes('for-schools')) { assert.strictEqual((s.match(/<h1/g) || []).length, 1, 'one h1: ' + p); assert.ok(/href="\/terms\/"/.test(s), 'terms link missing: ' + p); assert.ok(/2 hours minimum|2-hour minimum/.test(s), '2-hour minimum missing: ' + p); JSON.parse(s.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]); assert.ok(s.length < 150000, 'page too heavy: ' + p); }
   }
   console.log('pages', pages.length, 'internal links checked', links);
 
@@ -35,7 +35,8 @@ const BASE = 'http://localhost:8766', SHOT = process.env.SHOT || '';
     await p.click('#bkGo3'); await p.click('#bkGo4'); assert.ok(/type your name/.test(await p.textContent('#bkMsg3')));
     await p.fill('#bkName', 'Test Learner'); await p.fill('#bkPhone', '123'); await p.click('#bkGo4'); assert.ok(/UK phone number/.test(await p.textContent('#bkMsg3')));
     await p.fill('#bkPhone', '07700 900123'); await p.click('#bk label.opt:has(input[name=times][value="Weekend"])'); await p.fill('#bkNote', 'Female instructor please'); await p.click('#bkGo4');
-    t = await p.textContent('#bkSum'); assert.ok(/M20 2AB \(Didsbury\)/.test(t) && /Automatic/.test(t) && /Weekend/.test(t), t);
+    t = await p.textContent('#bkSum'); assert.ok(/Minimum lesson2 hours \(£70\)/.test(t), 'minimum shown before sending: ' + t); assert.ok(/2 hours minimum \(£70\)/.test(await p.textContent('#bk')), 'minimum on the card');
+    assert.ok(/M20 2AB \(Didsbury\)/.test(t) && /Automatic/.test(t) && /Weekend/.test(t), t);
     await p.click('#bkSend'); await p.waitForSelector('.pane[data-step="5"].on');
     const row = sent.find(s => /waiting_list/.test(s.url)); assert.ok(row, 'booking sent to admin'); const j = JSON.parse(row.body);
     assert.strictEqual(j.student_name, 'Test Learner'); assert.strictEqual(j.postcode, 'M20 2AB'); assert.strictEqual(j.lesson_type, 'Automatic'); assert.strictEqual(j.status, 'waiting');

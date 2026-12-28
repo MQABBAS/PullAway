@@ -102,7 +102,7 @@
         say(pcMsg, "no", "<b>Sorry, we do not cover " + esc(d) + (where ? " (" + esc(where) + ")" : "") + " yet.</b>We cover Manchester, Salford, Trafford, Stockport, Tameside, Oldham, Rochdale, Bury and Bolton. We have not taken any of your details."); return false;
       }
       S.area = c[0];
-      var html = "<b>Yes, we cover " + esc(d) + " (" + esc(c[0]) + ").</b><ul><li>Manual and automatic lessons, £" + PRICE.hour + " an hour</li><li>Nearest test centre: " + esc(c[2]) + ", about " + c[3] + " mile" + (c[3] === 1 ? "" : "s") + " away" + (c[4] ? " (" + c[4] + "% pass rate)" : "") + "</li><li>Lessons with a DriveSQ instructor, picked up from your door</li></ul>";
+      var html = "<b>Yes, we cover " + esc(d) + " (" + esc(c[0]) + ").</b><ul><li>Manual and automatic lessons, £" + PRICE.hour + " an hour (" + PRICE.min + " hours minimum, £" + PRICE.hour * PRICE.min + ")</li><li>Nearest test centre: " + esc(c[2]) + ", about " + c[3] + " mile" + (c[3] === 1 ? "" : "s") + " away" + (c[4] ? " (" + c[4] + "% pass rate)" : "") + "</li><li>Lessons with a DriveSQ instructor, picked up from your door</li></ul>";
       if (!f) { say(pcMsg, "ok", html + "<p style='margin:10px 0 0'><b style='display:inline'>Now type your full postcode</b> so we can match the nearest instructor.</p>"); return false; }
       S.pc = f; pcIn.value = f; say(pcMsg, "ok", html); go2.hidden = false; return true;
     }
@@ -124,7 +124,7 @@
       m.className = "msg";
       var times = $$('input[name="times"]:checked', card).map(function (x) { return x.value; }).join(", ");
       S.d = { name: name, phone: phone, email: email, postcode: S.pc, area: S.area, gearbox: val("gear"), lesson: val("lesson"), exp: val("exp"), times: times, message: $("#bkNote", card).value.trim() };
-      var rows = [["Postcode", S.pc + " (" + S.area + ")"], ["Gearbox", S.d.gearbox], ["Lesson", S.d.lesson], ["Experience", S.d.exp], ["Best times", times || "Any time"], ["Name", name], ["Phone", phone]];
+      var rows = [["Postcode", S.pc + " (" + S.area + ")"], ["Gearbox", S.d.gearbox], ["Lesson", S.d.lesson], ["Minimum lesson", PRICE.min + " hours (£" + PRICE.hour * PRICE.min + ")"], ["Experience", S.d.exp], ["Best times", times || "Any time"], ["Name", name], ["Phone", phone]];
       if (email) rows.push(["Email", email]);
       $("#bkSum", card).innerHTML = rows.map(function (r) { return "<li><span>" + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></li>"; }).join("");
       show(4);
