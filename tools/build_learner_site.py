@@ -15,6 +15,7 @@ import json, math, os, re, html, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import gm_data as G
 import gm_more as M
+import gm_roads as RD
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://pullaway.co.uk"
@@ -244,7 +245,7 @@ COMPARE = sec(h("Compare", "Manual or automatic, weekly or intensive") + f"""<di
 
 HOW = sec(h("How it works", "Book in three steps") + """<div class="grid g3c" style="margin-top:22px">
 <div class="card rv"><h3>1. Enter your postcode</h3><p>We tell you straight away whether we cover your street, the price, and your nearest test centre.</p></div>
-<div class="card rv d1"><h3>2. Choose your lessons</h3><p>Manual or automatic, weekly lessons or an intensive course, and when you are free. Lessons are 2 hours minimum.</p></div>
+<div class="card rv d1"><h3>2. Choose your lessons</h3><p>Manual or automatic, weekly lessons or an intensive course, and when you are free. Lesson times are flexible, including evenings and weekends. Lessons are 2 hours minimum.</p></div>
 <div class="card rv d2"><h3>3. We contact you</h3><p>Your request goes straight to DriveSQ, who match you with a local instructor and arrange your first lesson. No payment is taken here.</p></div></div>""", "soft")
 
 
@@ -266,7 +267,7 @@ def footer():
 <p style="margin-top:12px">Book driving lessons across Greater Manchester. Lessons are provided by DriveSQ instructors. PullAway never takes a payment.</p>
 <p><a href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><br><a href="{WA_LINK}" rel="noopener">WhatsApp {G.PHONE_SHOW}</a></p></div>
 <div><h3>Areas</h3><ul>{bl}</ul></div>
-<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/learner-tools/">Free learner tools</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
+<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li><li><a href="/learning-hub/">Learning hub</a></li><li><a href="/hard-junctions/">Hard junctions</a></li><li><a href="/pass-stories/">Pass stories</a></li><li><a href="/greater-manchester-driving-test-report/">Test report 2026</a></li><li><a href="/learner-tools/">Free learner tools</a></li><li><a href="/driving-lesson-cost-calculator/">Cost calculator</a></li><li><a href="/am-i-ready-for-my-driving-test/">Am I test ready?</a></li><li><a href="/drivesq-portal/">DriveSQ Student Portal</a></li><li><a href="/become-a-driving-instructor/">Become a driving instructor</a></li></ul></div>
 <div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
 </div>
 <div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
@@ -352,7 +353,7 @@ def build_town(t):
 <div class="card rv d1"><h3>The next few</h3><p>Junctions, turning and meeting traffic on local roads, then short stretches of {esc(low(t['roads'][-1][0]))}.</p></div>
 <div class="card rv d2"><h3>Building up</h3><p>{esc(t['roads'][0][0])} and {esc(t['roads'][1][0])}, roundabouts, manoeuvres and independent driving, at the pace you are ready for.</p></div></div>""")
     body += PORTAL
-    near_links = [(f"{dict(LESSONS)[sl]} in {name}", lturl(sl, t)) for sl in TOWN_LESSONS] + [(f"Which test centre for {name}?", wcurl(t))] + [(pl[1][0].upper() + pl[1][1:], plurl(pl)) for pl in M.PLACES if pl[5] == t["slug"]] + [(n[1], nurl(n)) for n in M.N if n[2] == t["slug"]] + [(x["name"], turl(x)) for x in sib] + [(f"{pc} postcode", purl(pc)) for pc in t["pcs"] if pc in POSTCODE_PAGES] + [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]
+    near_links = [(f"{dict(LESSONS)[sl]} in {name}", lturl(sl, t)) for sl in TOWN_LESSONS] + [(f"Which test centre for {name}?", wcurl(t)), (f"Hard junctions near {G.CENTRES[nearest(t['lat'], t['lon'], 1)[0][1]]['name']} test centre", jxurl(nearest(t['lat'], t['lon'], 1)[0][1]))] + [(pl[1][0].upper() + pl[1][1:], plurl(pl)) for pl in M.PLACES if pl[5] == t["slug"]] + [(n[1], nurl(n)) for n in M.N if n[2] == t["slug"]] + [(x["name"], turl(x)) for x in sib] + [(f"{pc} postcode", purl(pc)) for pc in t["pcs"] if pc in POSTCODE_PAGES] + [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]
     body += sec(h("Nearby", f"Other areas near {esc(name)}") + chips(near_links), "soft")
     body += faq_block(qa) + cta(name) + footer()
     write(path, body, 0.8)
@@ -443,7 +444,7 @@ def build_centre(k):
                     "".join(f'<a class="card rv d{i % 3}" href="{turl(t)}"><h3>{esc(t["name"])}</h3><p>Postcodes {esc(", ".join(t["pcs"]))}. {money(P["hour"])} an hour.</p></a>' for i, t in enumerate(served)) + "</div>", "soft")
     body += HOW + PORTAL
     body += sec(h("Other centres", "Other Greater Manchester test centres") + chips([(f"{x['name']} ({CS[kk]['p']}%)", curl(kk)) for kk, x in G.CENTRES.items() if kk != k]))
-    body += sec(h("More figures", f"{esc(name)} by age and month") + chips([(f"{name} pass rates by age and month", bturl(k))] + [(f"Which test centre for {t['name']}?", wcurl(t)) for t in served]), "soft")
+    body += sec(h("More figures", f"{esc(name)} by age and month") + chips([(f"Hard junctions near {name} test centre", jxurl(k)), (f"{name} pass rates by age and month", bturl(k))] + [(f"Which test centre for {t['name']}?", wcurl(t)) for t in served]), "soft")
     body += faq_block(qa) + cta(f"the {name} area") + footer()
     write(path, body, 0.8)
 
@@ -459,7 +460,7 @@ def build_centres_index():
           ("Why are some centres missing?", "Hyde, Failsworth, Middleton and Salford no longer have test centres. Atherton is in the borough of Wigan, which PullAway does not cover.")]
     rows = "".join(f'<tr><td><a href="{curl(k)}">{esc(G.CENTRES[k]["name"])}</a></td><td class=n>{CS[k]["p"]}%</td><td class=n>{CS[k]["first"]}%</td><td class=n>{CS[k]["auto"]}%</td><td class=n>{num(CS[k]["n"])}</td></tr>' for k in ks)
     body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
-    body += hero(crumbs, "Greater Manchester <em>test centres</em>", f"Pass rates for the {len(ks)} driving test centres in the nine boroughs we cover, taken from the DVSA's own figures.",
+    body += hero(crumbs, "Greater Manchester <em>test centres</em>", f"Pass rates for the {len(ks)} driving test centres in the eight boroughs we cover, taken from the DVSA's own figures.",
                  ["Official DVSA figures", "Year to March 2026", f"National rate {NAT}%"])
     body += sec(h("Compare", "Pass rates by test centre", "Highest first. Tap a centre for its full figures.") + f'<div style="margin-top:20px"><div class="tbl rv"><table><thead><tr><th>Test centre</th><th class="n">Pass rate</th><th class="n">First attempts</th><th class="n">Automatic</th><th class="n">Tests</th></tr></thead><tbody>{rows}<tr><td><b>National</b></td><td class=n>{NAT}%</td><td class=n></td><td class=n></td><td class=n>{num(dvsa["national"]["years"][YR]["n"])}</td></tr></tbody></table></div><p class="fine rv">DVSA car driving test data by test centre, April 2025 to March 2026, published on GOV.UK under the Open Government Licence v3.0.</p></div>')
     body += HOW + faq_block(qa) + cta("Greater Manchester") + footer()
@@ -583,6 +584,7 @@ def build_home():
     body += PORTAL
     body += sec(h("Who we are", "Owned by DriveSQ, a real driving school", f"PullAway is owned and run by DriveSQ. Every booking made here goes to the DriveSQ office, and DriveSQ instructors give the lessons.") +
                 f'<div class="contact rv"><a class="btn btn-go" href="{G.DRIVESQ}">Visit DriveSQ</a><a class="btn btn-line" href="{G.DRIVESQ_REVIEWS}">Read DriveSQ\'s reviews</a><a class="btn btn-line" href="/for-schools/">Run a driving school? See PullAway software</a></div>', "soft")
+    body += PASSES
     body += faq_block(qa) + cta("Greater Manchester") + footer()
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(body); PAGES.append(("/", 1.0))
 
@@ -720,11 +722,13 @@ def article_ld(g, path):
             "publisher": {"@type": "Organization", "name": "PullAway", "url": SITE + "/"}}
 
 
+GUIDE_DIA = {"roundabouts-for-learners": "r", "dual-carriageways-for-learners": "m", "can-learners-drive-on-the-motorway": "m", "smart-motorways": "m", "box-junctions": "x", "trams-and-bus-lanes-manchester": "b", "mirror-signal-manoeuvre": "x", "middle-lane-hogging": "m"}
 def build_guide(g):
     path = gurl(g); crumbs = [("PullAway", "/"), ("Guides", "/guides/"), (g["title"], None)]
     lead = fill(g["lead"]); qa = [(a, fill(x)) for a, x in g["qa"]]
     body = head(g["title"] + " | PullAway", lead[:155], path, [article_ld(g, path), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, g["h1"], esc(lead), [f"{money(P['hour'])} an hour, manual or automatic", "Nine boroughs covered", "No payment to book"])
+    if g["slug"] in GUIDE_DIA: body += sec('<div class="narrow">' + h("See it", DIA_T[GUIDE_DIA[g["slug"]]]) + '<div class="rv" style="margin-top:18px">' + DIA[GUIDE_DIA[g["slug"]]] + f'</div><p class="fine rv">{DIA_C[GUIDE_DIA[g["slug"]]]} <a href="/hard-junctions/">See the hard junctions near each test centre</a>.</p></div>', "soft")
     inner = "".join(f'<h2 class="rv" style="margin-top:30px">{esc(a)}</h2><div class="prose rv">{fill(x)}</div>' for a, x in g["sections"])
     if g.get("auto_table") or g.get("centre_table"): inner += '<div style="margin-top:20px">' + centre_table(list(G.CENTRES)) + "</div>"
     body += sec('<div class="narrow">' + inner + f'<p class="fine rv" style="margin-top:26px">General guidance, checked on {TODAY}. Rules and fees are set by the DVSA and DVLA and can change, so confirm anything important on GOV.UK.</p></div>')
@@ -968,7 +972,7 @@ b.forEach(function(x){{x.addEventListener('change',run)}});}})();</script>""")
 
 
 TOOLS = [("pass-rate-explorer", "Pass rate explorer", "Pick a test centre, your age and your car, and see the DVSA pass rates for people like you."),
-         ("test-centre-finder", "Test centre finder", "Type your postcode district and see all nine Greater Manchester test centres, nearest first, with pass rates."),
+         ("test-centre-finder", "Test centre finder", "Type your postcode district and see all eight Greater Manchester test centres, nearest first, with pass rates."),
          ("when-could-i-pass", "When could I pass?", "Put in your hours a week and see the date your lessons would finish, and when to book each test."),
          ("stopping-distance-calculator", "Stopping distance calculator", "Any speed, dry, wet or icy: thinking, braking and total distance in metres and car lengths."),
          ("show-me-tell-me", "Show me, tell me practice", "All 21 vehicle safety questions as flashcards, with the answers examiners expect."),
@@ -1061,7 +1065,7 @@ if(c.m&&c.f)o+='<div class="card"><div class="stat-l">Men '+c.m+'% and women '+c
 g('xOut').innerHTML=o}
 g('xC').addEventListener('change',function(){ages();run()});['xA','xG','xF'].forEach(function(i){g(i).addEventListener('change',run)});ages();run()})();""".replace("__C__", CJ).replace("__NAT__", str(NAT))
     tool_page("pass-rate-explorer", "Driving Test Pass Rate Explorer: Greater Manchester by Age and Centre | PullAway", "Choose a Greater Manchester test centre, your age, manual or automatic and first attempt or not, and see the DVSA pass rates that apply to you.",
-              "Pass rate <em>explorer</em>", "Pick your test centre, age and car. See the official DVSA pass rates for people like you at all nine Greater Manchester centres.", ["Official DVSA figures", "Nine test centres", "Nothing saved"], inner,
+              "Pass rate <em>explorer</em>", "Pick your test centre, age and car. See the official DVSA pass rates for people like you at all eight Greater Manchester centres.", ["Official DVSA figures", "Eight test centres", "Nothing saved"], inner,
               [("Which Greater Manchester test centre has the highest pass rate?", f"From April 2025 to March 2026 it was {max(C.values(), key=lambda x: x['p'])['name']} at {max(C.values(), key=lambda x: x['p'])['p']}%. The lowest was {min(C.values(), key=lambda x: x['p'])['name']} at {min(C.values(), key=lambda x: x['p'])['p']}%."),
                ("Does my age change my chance of passing?", "On average, yes: younger candidates pass more often in the DVSA figures. That is an average across thousands of people and says little about you."),
                ("Is the automatic pass rate lower?", "At most centres the automatic pass rate is a little lower than the overall rate. The likely reasons are about who chooses automatic, not the car."),
@@ -1076,8 +1080,8 @@ var ks=Object.keys(C),rows;if(d){var p=O[d];rows=ks.map(function(k){return[Math.
 else{rows=ks.map(function(k){return['',k]});g('fMsg').textContent=v.length>1?'We do not have that postcode. We cover Greater Manchester, except Wigan.':'Type a Greater Manchester postcode we cover.'}
 g('fOut').innerHTML=rows.map(function(r){var c=C[r[1]];return '<tr><td><a href="'+c.url+'">'+c.name+'</a></td><td class="n">'+r[0]+'</td><td class="n">'+c.p+'%</td><td class="n">'+c.first+'%</td><td class="n">'+c.auto+'%</td></tr>'}).join('')}
 g('fP').addEventListener('input',run);run()})();""".replace("__C__", CJ).replace("__O__", OJ)
-    tool_page("test-centre-finder", "Driving Test Centre Finder for Greater Manchester Postcodes | PullAway", "Type your postcode and see all nine Greater Manchester driving test centres ranked by distance, with DVSA pass rates for all cars, first attempts and automatics.",
-              "Test centre <em>finder</em>", "Type your postcode. See every Greater Manchester test centre, nearest first, with its DVSA pass rates.", ["All nine centres", "Official DVSA figures", "Nothing saved"], inner,
+    tool_page("test-centre-finder", "Driving Test Centre Finder for Greater Manchester Postcodes | PullAway", "Type your postcode and see all eight Greater Manchester driving test centres ranked by distance, with DVSA pass rates for all cars, first attempts and automatics.",
+              "Test centre <em>finder</em>", "Type your postcode. See every Greater Manchester test centre, nearest first, with its DVSA pass rates.", ["All eight centres", "Official DVSA figures", "Nothing saved"], inner,
               [("Which is my nearest driving test centre?", "Type the first part of your postcode above and the nearest centre is listed first."), ("Can I take my test at any centre?", "Yes. You can book any centre. Most learners pick the one near where they have lessons."),
                ("Is my postcode stored?", "No. The search happens on your own device."), ("Which areas does this cover?", "The Greater Manchester postcode districts DriveSQ teaches in. Wigan is not covered.")], js)
 
@@ -1160,6 +1164,139 @@ g('hNext').addEventListener('click',function(){if(i>=Q.length){i=0;s=0}else i++;
               sec(h("Read more", "Guides on these rules") + chips([(x["title"].split(":")[0], gurl(x)) for x in M.GUIDES if x["slug"] in ("box-junctions", "pedestrian-crossings-explained", "stopping-distances", "smart-motorways", "eyesight-rules-for-driving")]), "soft"))
 
 
+def jxurl(k): return f"/hard-junctions/{k}/"
+def _svg(inner): return '<svg class="dia" viewBox="0 0 320 240" role="img" aria-label="Animated road diagram">' + inner + "</svg>"
+def _car(path, dur, cls="car", begin="0s"): return f'<circle r="7" class="{cls}"><animateMotion dur="{dur}" begin="{begin}" repeatCount="indefinite" path="{path}"/></circle>'
+DIA = {
+ "r": _svg('<path class="rd" stroke-width="34" d="M160 240V170M160 70V0M0 120H90M230 120H320"/><circle class="rd" stroke-width="34" cx="160" cy="120" r="52"/><circle cx="160" cy="120" r="30" fill="#b8e986"/><circle class="ln" cx="160" cy="120" r="52"/>'
+            + _car("M168 240 V176 C 215 172 215 68 168 64 V0", "6s") + _car("M320 112 H228 C 210 60 110 60 100 112 H0", "7s", "oth", "2.5s") + '<text x="176" y="232">You: give way to the right</text>'),
+ "m": _svg('<path class="rd" stroke-width="46" d="M0 90H320"/><path class="ln" d="M0 90H320"/><path class="rd" stroke-width="22" d="M0 215C120 215 150 118 250 104"/>'
+            + _car("M0 215 C120 215 150 118 250 102 H320", "5s") + _car("M0 78 H320", "3.4s", "oth") + _car("M0 102 H320", "4.6s", "oth", "1.2s") + '<text x="12" y="40">Slip road: match the speed, then merge</text>'),
+ "x": _svg('<path class="rd" stroke-width="40" d="M160 0V240M0 120H320"/><path class="ln" d="M160 0V96M160 144V240M0 120H136M184 120H320"/><rect x="140" y="100" width="40" height="40" fill="none" stroke="#f5c518" stroke-width="2"/><path d="M140 100L180 140M180 100L140 140" stroke="#f5c518" stroke-width="2"/>'
+            + _car("M170 240 V132 C170 118 185 110 320 110", "6s") + _car("M150 0 V240", "4s", "oth", "0.5s") + '<text x="188" y="232">Wait, then turn when clear</text>'),
+ "b": _svg('<path class="rd" stroke-width="70" d="M0 120H320"/><path class="ln" d="M0 120H320"/><path d="M0 142H320" stroke="#fff" stroke-width="3"/><rect x="0" y="143" width="320" height="12" fill="#b54a3a" opacity=".55"/><rect x="60" y="158" width="46" height="18" rx="4" fill="#64748b"/><rect x="200" y="158" width="46" height="18" rx="4" fill="#64748b"/>'
+            + _car("M0 132 H40 C70 132 80 126 110 126 H180 C215 126 215 132 250 132 H320", "6s") + _car("M320 106 H0", "4.5s", "oth", "1s") + '<text x="10" y="205">Bus lane and parked cars: read the sign, hold back</text>'),
+}
+DIA_T = {"r": "How a roundabout flows", "m": "Joining a faster road", "x": "Turning right at a junction", "b": "Bus lanes and parked cars"}
+DIA_C = {"r": "The green car gives way to traffic from the right, then follows its lane round to its exit.", "m": "The green car uses the slip road to match the speed of the traffic, then merges into a gap.",
+         "x": "The green car waits for oncoming traffic to clear, then completes its right turn.", "b": "The green car keeps out of the bus lane and moves out and back around parked vehicles."}
+
+VIDS = [(1, "Straight after the test"), (2, "Handshake moment"), (3, "Pass certificate in hand"), (4, "A learner's review"), (5, "In the car after passing"), (6, "Talking about lessons"), (7, "Fresh from the test"), (8, "Passed and showing the certificate"), (9, "Just passed with DriveSQ")]
+VIDJS = """<script>document.querySelectorAll('.vid').forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('on'))return;document.querySelectorAll('.vid video').forEach(function(v){v.pause()});var v=document.createElement('video');v.src=b.getAttribute('data-v');v.controls=true;v.playsInline=true;v.autoplay=true;b.querySelector('img').replaceWith(v);b.classList.add('on')})});</script>"""
+def vid_wall(items): return '<div class="vids rv">' + "".join(f'<button type="button" class="vid" data-v="/assets/media/review-{n}.mp4" aria-label="Play video: {esc(t)}"><img src="/assets/media/review-{n}.webp" alt="Learner who passed with DriveSQ: {esc(t.lower())}" loading="lazy" width="270" height="480"><span>{esc(t)}</span></button>' for n, t in items) + "</div>"
+PASSES = sec(h("Pass stories", "Learners who passed with DriveSQ", "Short videos recorded by DriveSQ after real driving tests. Tap one to play.") + vid_wall(VIDS[:6]) + '<div class="contact rv"><a class="btn btn-ghost" href="/pass-stories/" style="color:var(--ink);border-color:var(--line)">See all pass stories</a></div>' + VIDJS)
+
+def osm(lat, lon, d=0.022):
+    return f'<iframe class="map rv" loading="lazy" title="Road map" src="https://www.openstreetmap.org/export/embed.html?bbox={lon - d * 1.6:.4f}%2C{lat - d:.4f}%2C{lon + d * 1.6:.4f}%2C{lat + d:.4f}&amp;layer=mapnik"></iframe><p class="fine rv">Map data © OpenStreetMap contributors. It shows the area around the town, not a test route.</p>'
+def maplink(q): return "https://www.openstreetmap.org/search?query=" + re.sub(r"[^A-Za-z0-9]+", "+", q).strip("+")
+
+def build_unique():
+    JN = "These notes are general local knowledge written to help you practise. They are not official test routes: the DVSA does not publish routes, and an examiner can take you anywhere. Ask your instructor which junctions matter most for you."
+    # ---------- hard junctions ----------
+    path = "/hard-junctions/"; crumbs = [("PullAway", "/"), ("Hard junctions", None)]
+    qa = [("Are these the driving test routes?", "No. The DVSA does not publish test routes, and examiners vary them. These are junctions near each centre that learners commonly find difficult, so they are worth practising."),
+          ("Which junction type fails most learners?", "Nationally, the most common serious faults are poor observation at junctions and not using mirrors when changing direction. Roundabouts and right turns are where they show up most."),
+          ("Can I practise these in my lessons?", "Yes. Tell DriveSQ which test centre you are using and ask for lessons on the roads around it."), ("Who wrote the notes?", "PullAway, from general local knowledge. Your DriveSQ instructor knows the current road layouts and will correct anything that has changed.")]
+    body = head("Hard Junctions Near Greater Manchester Driving Test Centres | PullAway", "The junctions and roads learners find hardest near all eight Greater Manchester test centres, with real road names, animated diagrams and how to handle each one.", path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "The <em>hard junctions</em> near your test centre", "Real roads and junctions near all eight Greater Manchester test centres that learners find difficult, with animated diagrams and what to do at each.", [f"{sum(len(v) for v in RD.J.values())} junctions and roads", "Animated diagrams", "No payment to book"])
+    body += sec(h("By test centre", "Choose your centre") + '<div class="grid g3c" style="margin-top:22px">' + "".join(f'<a class="card rv d{i % 3}" href="{jxurl(k)}" style="text-decoration:none;color:inherit"><h3>{esc(G.CENTRES[k]["name"])}</h3><p>{esc(", ".join(x[0] for x in RD.J[k][:3]))} and more.</p></a>' for i, k in enumerate(RD.J)) + f'</div><p class="fine rv">{JN}</p>')
+    body += sec(h("The four situations", "What makes a junction hard") + '<div class="grid g2c" style="margin-top:22px">' + "".join(f'<div class="card rv"><h3>{DIA_T[k]}</h3>{DIA[k]}<p style="margin-top:12px">{DIA_C[k]}</p></div>' for k in "rmxb") + "</div>", "soft")
+    body += HOW + faq_block(qa) + cta("Greater Manchester") + footer(); write(path, body, 0.9)
+    for k, js in RD.J.items():
+        c = G.CENTRES[k]; name = c["name"]; s_ = CS[k]; path = jxurl(k); crumbs = [("PullAway", "/"), ("Hard junctions", "/hard-junctions/"), (name, None)]
+        served = [t for t in G.T if nearest(t["lat"], t["lon"], 1)[0][1] == k]
+        qa = [(f"What are the hardest junctions near {name} test centre?", f"Learners often mention {', '.join(x[0] for x in js[:-1])} and {js[-1][0]}. None of these is guaranteed to be on your test."),
+              (f"Are these on the {name} driving test route?", "Nobody outside the DVSA can say. Routes are not published and examiners vary them. Practise the type of junction, not a memorised route."),
+              (f"What is the pass rate at {name}?", f"{s_['p']}% across {num(s_['n'])} tests from April 2025 to March 2026, and {s_['first']}% for first attempts (DVSA)."),
+              ("How do I get lessons on these roads?", f"Check your postcode above. Lessons are {money(P['hour'])} an hour with a {P['min_hours']}-hour minimum, and you can ask for practice around {name} test centre.")]
+        body = head(f"Hard Junctions Near {name} Driving Test Centre: {len(js)} to Practise | PullAway", f"{len(js)} roads and junctions near {name} test centre that learners find hard: {', '.join(x[0] for x in js[:3])} and more, with diagrams and how to handle each.", path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+        body += hero(crumbs, f"Hard junctions near <em>{esc(name)}</em> test centre", f"{len(js)} real roads and junctions around {esc(name)} that catch learners out, what makes each one hard, and how to drive it.", [f"{len(js)} junctions and roads", f"{name} pass rate {s_['p']}%", "No payment to book"])
+        body += sec('<div class="narrow">' + h("The list", f"What to practise around {esc(name)}") + "".join(
+            f'<div class="jx rv"><div>{DIA[kind]}</div><div><h3>{i + 1}. {esc(n)}</h3><p><b>Why it is hard:</b> {esc(why)}</p><p><b>How to handle it:</b> {esc(how)}</p><p class="fine"><a href="{maplink(n.split(",")[0].split("(")[0] + " " + name)}" rel="noopener nofollow">Find it on the map</a></p></div></div>' for i, (n, kind, why, how) in enumerate(js)) + f'<p class="fine rv" style="margin-top:18px">{JN}</p></div>')
+        body += sec(h("The map", f"Roads around {esc(name)}") + '<div style="margin-top:20px">' + osm(c["lat"], c["lon"]) + "</div>", "soft")
+        body += sec(h("Your test", f"{esc(name)} test centre") + '<div style="margin-top:22px">' + centre_cards([(0, k)]) + "</div>")
+        body += HOW + sec(h("More", f"More for {esc(name)}") + chips([(f"{name} test centre guide", curl(k)), (f"{name} by age and month", bturl(k))] + [(f"Driving lessons in {t['name']}", turl(t)) for t in served[:8]] + [(f"Hard junctions near {G.CENTRES[x]['name']}", jxurl(x)) for x in RD.J if x != k]), "soft")
+        body += faq_block(qa) + cta(name) + footer(); write(path, body, 0.8)
+
+    # ---------- pass stories ----------
+    path = "/pass-stories/"; crumbs = [("PullAway", "/"), ("Pass stories", None)]
+    qa = [("Are these real learners?", "Yes. They are videos DriveSQ recorded with its own learners after their driving tests, and they also appear on DriveSQ's website."), ("Did they learn with PullAway?", "They learned with DriveSQ. PullAway is DriveSQ's booking site, so anyone who books here is taught by the same DriveSQ instructors."),
+          ("Why are there no names or scores?", "We only publish what each learner agreed to share, which is the video."), ("How do I get started?", f"Check your postcode at the top of the page. Lessons are {money(P['hour'])} an hour with a {P['min_hours']}-hour minimum, and no payment is taken here.")]
+    body = head("Pass Stories: Learners Who Passed With DriveSQ | PullAway", "Nine short videos of learners who passed their driving test with DriveSQ, recorded straight after the test. PullAway learners are taught by the same instructors.", path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "<em>Pass stories</em>", "Short videos of learners who passed with DriveSQ, recorded straight after their test. Book here and you learn with the same instructors.", ["Real DriveSQ learners", "Recorded after the test", "No payment to book"])
+    body += sec(h("Watch", "Nine learners, nine passes", "Tap a video to play it.") + vid_wall(VIDS) + VIDJS + f'<p class="fine rv">Videos © DriveSQ, shown with DriveSQ\'s permission. More on <a href="{G.DRIVESQ}">drivesq.co.uk</a>.</p>')
+    body += PORTAL + HOW + faq_block(qa) + cta("Greater Manchester") + footer(); write(path, body, 0.8)
+
+    # ---------- learning hub ----------
+    path = "/learning-hub/"; crumbs = [("PullAway", "/"), ("Learning hub", None)]
+    qa = [("Who runs the learning hub?", "DriveSQ. The theory tools, mock tests, videos and Student Portal are DriveSQ's, at drivesq.co.uk. PullAway adds its own guides, junction notes and tools on this site."), ("Is it free?", "The Learning Centre on DriveSQ's website and everything on this page are free. The Student Portal is included when you book lessons."),
+          ("Do I need to be a DriveSQ learner?", "Not for the free resources. The portal's lesson and progress tracking is for learners who have booked."), ("Where do I start?", "Start with the theory tools while you wait for your first lesson, then use the junction guides for your test centre.")]
+    cards = [("DriveSQ Learning Centre", "Theory practice, mock tests, hazard perception help, road signs and a four-week theory plan.", G.DRIVESQ_RESOURCES, "Open on drivesq.co.uk"), ("DriveSQ Student Portal", "Your lessons, your progress and learning resources once you have booked.", "/drivesq-portal/", "What is in the portal"),
+             ("Hard junctions", "Real junctions near your test centre, with animated diagrams.", "/hard-junctions/", "Choose your centre"), ("Learner guides", f"{len(M.GUIDES)} plain-English guides to the rules and the test.", "/guides/", "Read the guides"),
+             ("Free tools", "Pass rate explorer, test centre finder, planner, quizzes and calculators.", "/learner-tools/", "Open the tools"), ("Pass stories", "Videos of learners who passed with DriveSQ.", "/pass-stories/", "Watch")]
+    body = head("Learning Hub, Powered by DriveSQ | PullAway", "The PullAway learning hub, powered by DriveSQ (drivesq.co.uk): theory practice, mock tests, videos, junction guides, learner guides and free tools in one place.", path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Learning hub, <em>powered by DriveSQ</em>", f"Everything you need between lessons, in one place. The theory tools, videos and Student Portal come from DriveSQ at www.drivesq.co.uk.", ["Powered by DriveSQ", "Free to use", "No payment to book"])
+    body += sec(h("Start here", "What is in the hub", f'Powered by <a href="{G.DRIVESQ}">DriveSQ · www.drivesq.co.uk</a>') + '<div class="grid g3c" style="margin-top:22px">' + "".join(f'<div class="card rv d{i % 3}"><h3>{esc(a)}</h3><p>{esc(b)}</p><p><a href="{u}">{esc(l)}</a></p></div>' for i, (a, b, u, l) in enumerate(cards)) + "</div>")
+    body += sec('<div class="narrow">' + h("See it", "The DriveSQ Student Portal in one minute") + '<video class="wide-vid rv" controls playsinline preload="none" poster="/assets/media/learner-portal-poster.jpg"><source src="/assets/media/learner-portal.mp4" type="video/mp4"></video>' + f'<p class="fine rv">Video © DriveSQ. <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></p></div>', "soft")
+    body += sec(h("See the road", "Four situations every learner must master") + '<div class="grid g2c" style="margin-top:22px">' + "".join(f'<div class="card rv"><h3>{DIA_T[k]}</h3>{DIA[k]}<p style="margin-top:12px">{DIA_C[k]}</p></div>' for k in "rmxb") + "</div>")
+    body += PASSES + HOW + faq_block(qa) + cta("Greater Manchester") + footer(); write(path, body, 0.9)
+
+    # ---------- test report ----------
+    R = []
+    for k, c in G.CENTRES.items():
+        r = dvsa["centres"][k]; y = r["years"]; cur = y[YR]; ys = sorted(y); old = y[ys[0]]
+        R.append(dict(k=k, name=c["name"], p=cur["p"], n=cur["n"], m=cur.get("m"), f=cur.get("f"), first=r["first"][YR]["p"], zero=r["first"][YR].get("zero") or 0, firstn=r["first"][YR]["n"], auto=r["auto"][YR]["p"], auton=r["auto"][YR]["n"],
+                      cancel=(r.get("cancel") or {}).get("total"), weather=(r.get("cancel") or {}).get("weather"), prev=y["2024-25"]["p"], old=old["p"], oldy=ys[0], autoshare=round(100 * r["auto"][YR]["n"] / cur["n"]), autoold=r["auto"][ys[0]]["n"] if ys[0] in r["auto"] else None, oldn=old["n"]))
+    R.sort(key=lambda x: -x["p"]); tot = sum(x["n"] for x in R); avg = round(sum(x["p"] * x["n"] for x in R) / tot, 1); top, bot = R[0], R[-1]
+    autot = sum(x["auton"] for x in R); zt = sum(x["zero"] for x in R); gap = max(R, key=lambda x: (x["m"] or 0) - (x["f"] or 0)); up = max(R, key=lambda x: x["p"] - x["prev"]); dn = min(R, key=lambda x: x["p"] - x["prev"]); ash = max(R, key=lambda x: x["autoshare"])
+    path = "/greater-manchester-driving-test-report/"; crumbs = [("PullAway", "/"), ("Test centres", "/driving-test-centres/"), ("Test report 2026", None)]
+    finds = [f"<b>{num(tot)} car tests</b> were taken at the eight centres from April 2025 to March 2026. {avg}% were passed, against {NAT}% nationally.",
+             f"<b>{top['name']} had the highest pass rate</b> at {top['p']}%. {bot['name']} had the lowest at {bot['p']}%, a gap of {round(top['p'] - bot['p'], 1)} points.",
+             f"<b>{round(100 * autot / tot)}% of tests were in automatic cars</b> ({num(autot)} tests). The share was highest at {ash['name']}, at {ash['autoshare']}%.",
+             f"<b>Automatic pass rates were lower than the overall rate at {sum(1 for x in R if x['auto'] < x['p'])} of the {len(R)} centres.</b> The widest gap was at {max(R, key=lambda x: x['p'] - x['auto'])['name']}, {max(R, key=lambda x: x['p'] - x['auto'])['p']}% overall against {max(R, key=lambda x: x['p'] - x['auto'])['auto']}% in automatics.",
+             f"<b>{num(zt)} first-time candidates passed with no faults at all</b> across the eight centres.",
+             f"<b>Men passed more often than women at {sum(1 for x in R if (x['m'] or 0) > (x['f'] or 0))} of the 8 centres.</b> The widest gap was at {gap['name']}: {gap['m']}% against {gap['f']}%.",
+             f"<b>Biggest rise on the year before:</b> {up['name']}, {'up' if up['p'] >= up['prev'] else 'down'} {abs(round(up['p'] - up['prev'], 1))} points. <b>Biggest fall:</b> {dn['name']}, down {abs(round(dn['p'] - dn['prev'], 1))} points."]
+    rows = "".join(f'<tr><td>{i + 1}. <a href="{curl(x["k"])}">{esc(x["name"])}</a></td><td class=n>{x["p"]}%</td><td class=n>{x["first"]}%</td><td class=n>{x["auto"]}%</td><td class=n>{x["m"]}%</td><td class=n>{x["f"]}%</td><td class=n>{num(x["zero"])}</td><td class=n>{num(x["n"])}</td></tr>' for i, x in enumerate(R))
+    rows2 = "".join(f'<tr><td>{esc(x["name"])}</td><td class=n>{x["old"]}%</td><td class=n>{x["prev"]}%</td><td class=n>{x["p"]}%</td><td class=n>{num(x["oldn"])}</td><td class=n>{num(x["n"])}</td><td class=n>{x["autoshare"]}%</td><td class=n>{num(x["cancel"]) if x["cancel"] else ""}</td></tr>' for x in sorted(R, key=lambda x: x["name"]))
+    qa = [("Which driving test centre in Greater Manchester has the highest pass rate?", f"{top['name']}, at {top['p']}% from April 2025 to March 2026. {R[1]['name']} was second at {R[1]['p']}%."), ("Which has the lowest pass rate?", f"{bot['name']}, at {bot['p']}%."),
+          ("What is the average pass rate in Greater Manchester?", f"{avg}% across the eight centres in this report, weighted by the number of tests. The national rate for the same year was {NAT}%."), ("Where do the figures come from?", "The DVSA's car driving test data by test centre, published on GOV.UK under the Open Government Licence v3.0. PullAway has added the eight centres together and ranked them."),
+          ("Can I quote this report?", "Yes. Please credit PullAway and link to this page. The underlying figures are the DVSA's."), ("Does a higher pass rate mean an easier test?", "No. The test is the same standard everywhere. Rates reflect who takes tests at each centre and the roads around it.")]
+    body = head("Greater Manchester Driving Test Report 2026: All 8 Centres Ranked | PullAway", f"All eight Greater Manchester driving test centres ranked for 2025/26: {top['name']} highest at {top['p']}%, {bot['name']} lowest at {bot['p']}%. First-time, automatic, men and women, and zero-fault passes. DVSA data.", path,
+                [{"@type": "Article", "headline": "Greater Manchester Driving Test Report 2026", "url": SITE + path, "dateModified": TODAY, "author": {"@type": "Organization", "name": "PullAway", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "PullAway", "url": SITE + "/"}}, crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Greater Manchester <em>Driving Test Report</em> 2026", f"All eight test centres ranked on the DVSA's figures for April 2025 to March 2026: {num(tot)} tests, {avg}% passed.", ["Official DVSA figures", "All eight centres", "Free to quote with a link"])
+    body += sec(f"""<div class="grid g4c">
+<div class="card rv"><div class="stat" data-count="{avg}" data-suf="%">{avg}%</div><div class="stat-l">passed across Greater Manchester ({num(tot)} tests)</div><div class="bar"><i data-w="{avg}"></i></div></div>
+<div class="card rv d1"><div class="stat" data-count="{top['p']}" data-suf="%">{top['p']}%</div><div class="stat-l">highest: {esc(top['name'])}</div><div class="bar"><i data-w="{top['p']}"></i></div></div>
+<div class="card rv d2"><div class="stat" data-count="{bot['p']}" data-suf="%">{bot['p']}%</div><div class="stat-l">lowest: {esc(bot['name'])}</div><div class="bar"><i data-w="{bot['p']}"></i></div></div>
+<div class="card rv d3"><div class="stat" data-count="{NAT}" data-suf="%">{NAT}%</div><div class="stat-l">national pass rate, same year</div><div class="bar"><i data-w="{NAT}"></i></div></div></div>""", "soft")
+    body += sec('<div class="narrow">' + h("Key findings", "Seven things the figures show") + '<ol class="prose rv" style="margin-top:16px">' + "".join(f"<li style='margin-bottom:10px'>{x}</li>" for x in finds) + "</ol></div>")
+    body += sec(h("The ranking", "All eight centres, highest pass rate first") + f'<div class="tbl rv" style="margin-top:20px"><table><thead><tr><th>Test centre</th><th class="n">All cars</th><th class="n">First attempts</th><th class="n">Automatic</th><th class="n">Men</th><th class="n">Women</th><th class="n">Zero-fault first passes</th><th class="n">Tests</th></tr></thead><tbody>{rows}</tbody></table></div>', "soft")
+    body += sec(h("Then and now", f"How each centre has changed since {R[0]['oldy'].replace('-', '/')}") + f'<div class="tbl rv" style="margin-top:20px"><table><thead><tr><th>Test centre</th><th class="n">{R[0]["oldy"].replace("-", "/")}</th><th class="n">2024/25</th><th class="n">2025/26</th><th class="n">Tests then</th><th class="n">Tests now</th><th class="n">Automatic share now</th><th class="n">Tests cancelled by DVSA</th></tr></thead><tbody>{rows2}</tbody></table></div>'
+                + '<p class="fine rv">Source: DVSA car driving test data by test centre, published on GOV.UK under the Open Government Licence v3.0. Years run April to March. "Tests cancelled by DVSA" covers cancellations for examiner leave, weather and medical reasons in 2025/26. Analysis and ranking by PullAway. The eight centres are those used by learners in the Greater Manchester areas DriveSQ teaches in.</p>')
+    body += sec(h("Dig deeper", "Each centre in detail") + chips([(f"{x['name']} test centre", curl(x["k"])) for x in R] + [("Pass rate explorer", "/learner-tools/pass-rate-explorer/"), ("Test centre finder", "/learner-tools/test-centre-finder/"), ("Hard junctions", "/hard-junctions/")]), "soft")
+    body += HOW + faq_block(qa) + cta("Greater Manchester") + footer(); write(path, body, 0.9)
+
+    # ---------- centre v centre ----------
+    ks = list(G.CENTRES); pairs = [(a, b) for i, a in enumerate(ks) for b in ks[i + 1:] if miles(G.CENTRES[a]["lat"], G.CENTRES[a]["lon"], G.CENTRES[b]["lat"], G.CENTRES[b]["lon"]) <= 9]
+    for a, b in pairs:
+        A, B = G.CENTRES[a], G.CENTRES[b]; sa, sb = CS[a], CS[b]; d = max(1, round(miles(A["lat"], A["lon"], B["lat"], B["lon"]))); path = f"/driving-test-centres/compare/{a}-or-{b}/"; hi, lo = (A, B) if sa["p"] >= sb["p"] else (B, A); shi, slo = (sa, sb) if sa["p"] >= sb["p"] else (sb, sa)
+        crumbs = [("PullAway", "/"), ("Test centres", "/driving-test-centres/"), (f"{A['name']} or {B['name']}", None)]
+        row = lambda l, x, y: f"<tr><td>{l}</td><td class=n>{x}</td><td class=n>{y}</td></tr>"
+        tb = row("Pass rate, all cars", f"{sa['p']}%", f"{sb['p']}%") + row("First attempts", f"{sa['first']}%", f"{sb['first']}%") + row("Automatic cars", f"{sa['auto']}%", f"{sb['auto']}%") + row("Men", f"{sa['m']}%", f"{sb['m']}%") + row("Women", f"{sa['f']}%", f"{sb['f']}%") + row("Tests taken", num(sa["n"]), num(sb["n"])) + row("Year before", f"{sa['pp']}%", f"{sb['pp']}%")
+        ta = [t["name"] for t in G.T if nearest(t["lat"], t["lon"], 1)[0][1] == a][:5]; tbn = [t["name"] for t in G.T if nearest(t["lat"], t["lon"], 1)[0][1] == b][:5]
+        qa = [(f"Is {A['name']} or {B['name']} easier to pass at?", f"{hi['name']} had the higher pass rate, {shi['p']}% against {slo['p']}% at {lo['name']}, from April 2025 to March 2026. The test standard is the same at both, so the difference comes from the candidates and the roads, not the examiners."),
+              (f"How far apart are {A['name']} and {B['name']} test centres?", f"About {d} mile{'s' if d != 1 else ''} in a straight line."), ("Which should I choose?", "The one nearest to where you have your lessons, because you will know the roads. Ask your instructor if you live between the two."),
+              ("Can I book either?", "Yes. You can book any test centre on GOV.UK.")]
+        body = head(f"{A['name']} or {B['name']} Driving Test Centre? Pass Rates Compared | PullAway", f"{A['name']} against {B['name']} test centre: {sa['p']}% and {sb['p']}% pass rates for 2025/26, first attempts, automatics, and the hard junctions near each. DVSA data.", path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+        body += hero(crumbs, f"<em>{esc(A['name'])}</em> or <em>{esc(B['name'])}</em>?", f"The two test centres are about {d} mile{'s' if d != 1 else ''} apart. Here is how their DVSA pass rates, roads and nearby areas compare.", [f"{A['name']} {sa['p']}%", f"{B['name']} {sb['p']}%", "No payment to book"])
+        body += sec('<div class="narrow">' + h("Side by side", f"{esc(A['name'])} against {esc(B['name'])}", f"{esc(hi['name'])} was {round(shi['p'] - slo['p'], 1)} points higher overall.") + f'<div class="tbl rv" style="margin-top:20px"><table><thead><tr><th>April 2025 to March 2026</th><th class="n">{esc(A["name"])}</th><th class="n">{esc(B["name"])}</th></tr></thead><tbody>{tb}</tbody></table></div><p class="fine rv">DVSA car driving test data, Open Government Licence v3.0.</p></div>')
+        body += sec(h("The roads", "What you will meet near each") + f'<div class="grid g2c" style="margin-top:22px"><div class="card rv"><h3>Near {esc(A["name"])}</h3><ul>' + "".join(f"<li>{esc(x[0])}</li>" for x in RD.J[a]) + f'</ul><p><a href="{jxurl(a)}">Hard junctions near {esc(A["name"])}</a></p>' + (f"<p class='fine'>Nearest for {esc(', '.join(ta))}.</p>" if ta else "") + f'</div><div class="card rv d1"><h3>Near {esc(B["name"])}</h3><ul>' + "".join(f"<li>{esc(x[0])}</li>" for x in RD.J[b]) + f'</ul><p><a href="{jxurl(b)}">Hard junctions near {esc(B["name"])}</a></p>' + (f"<p class='fine'>Nearest for {esc(', '.join(tbn))}.</p>" if tbn else "") + "</div></div>", "soft")
+        body += HOW + sec(h("More", "Keep comparing") + chips([(f"{A['name']} test centre", curl(a)), (f"{B['name']} test centre", curl(b)), ("Test report 2026", "/greater-manchester-driving-test-report/")] + [(f"{G.CENTRES[x]['name']} or {G.CENTRES[y]['name']}", f"/driving-test-centres/compare/{x}-or-{y}/") for x, y in pairs if (x, y) != (a, b) and (a in (x, y) or b in (x, y))]), "soft")
+        body += faq_block(qa) + cta(f"{A['name']} and {B['name']}") + footer(); write(path, body, 0.6)
+    global PAIRS; PAIRS = pairs
+
+
 def main():
     build_js(); build_home()
     for k in G.BOROUGHS: build_borough(k)
@@ -1175,7 +1312,7 @@ def main():
     build_guides_index()
     for g in M.GUIDES: build_guide(g)
     for pl in M.PLACES: build_place(pl)
-    build_portal(); build_calculator(); build_ready(); build_tools()
+    build_portal(); build_calculator(); build_ready(); build_tools(); build_unique()
     for t in G.T: build_which_centre(t)
     for k in G.CENTRES: build_best_time(k)
     for sl in TOWN_LESSONS:

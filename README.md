@@ -25,7 +25,7 @@ Rules: no invented reviews or statistics, prices match DriveSQ, Wigan is not cov
 
 The test catches every request, so nothing reaches the real database.
 
-## Page types (599 pages)
+## Page types (627 pages)
 
 Home, 9 boroughs, 50 towns, 95 neighbourhoods, 77 postcode districts, 9 test-centre pages, 13 lesson types (including Urdu and Punjabi: the only other languages DriveSQ teaches in),
 81 lesson-type-by-borough pages, 4 university pages, 33 guides plus the guides index, prices and terms.
