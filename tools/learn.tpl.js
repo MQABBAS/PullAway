@@ -164,6 +164,12 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     rv.concat(counts, bars).forEach(function (el) { io.observe(el); });
+    // safety net: after scrolling stops, show anything on screen or above it that the observer missed (fast scrolls and jumps)
+    var sweepT = null, sweep = function () {
+      rv.forEach(function (el) { if (!el.classList.contains("in") && el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in"); });
+      bars.forEach(function (b) { if (!b.style.width && b.getBoundingClientRect().top < window.innerHeight) b.style.width = b.dataset.w + "%"; });
+    };
+    window.addEventListener("scroll", function () { clearTimeout(sweepT); sweepT = setTimeout(sweep, 160); }, { passive: true });
   } else { rv.forEach(function (el) { el.classList.add("in"); }); counts.forEach(count); bars.forEach(function (b) { b.style.width = b.dataset.w + "%"; }); }
 
   var mbar = $("#mbar"), hero = $(".hero");

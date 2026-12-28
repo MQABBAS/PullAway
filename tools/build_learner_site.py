@@ -75,7 +75,7 @@ def purl(d): return f"/driving-lessons/postcode/{d.lower()}/"
 def curl(k): return f"/driving-test-centres/{k}/"
 pc_key = lambda x: (re.sub(r"\d", "", x), int(re.sub(r"\D", "", x)))
 POSTCODE_PAGES = sorted([d for d in COVER if d in D2T], key=pc_key)   # every covered district that belongs to a town
-LESSONS = [("automatic-driving-lessons", "Automatic driving lessons"), ("intensive-driving-courses", "Intensive driving courses"),
+LESSONS = [("automatic-driving-lessons", "Automatic driving lessons"), ("intensive-driving-courses", "Intensive and crash driving courses"),
            ("refresher-driving-lessons", "Refresher and motorway lessons"), ("nervous-drivers", "Lessons for nervous drivers"),
            ("female-driving-instructors", "Female driving instructors")] + [(k, v["label"]) for k, v in M.LESSON_COPY_MORE.items()]
 BOROUGH_LESSONS = ["automatic-driving-lessons", "manual-driving-lessons", "intensive-driving-courses", "refresher-driving-lessons", "nervous-drivers", "female-driving-instructors", "driving-instructors"]
@@ -449,11 +449,11 @@ LESSON_COPY = {
         intro="In an automatic the car changes gear for you, so you can give all your attention to the road. Many learners reach test standard in fewer hours. The licence you get only covers automatic cars, so think about what you will drive afterwards.",
         points=[("Same price as manual", f"{money(P['hour'])} an hour, with the same block and intensive prices."), ("Easier in heavy traffic", "No stalling at lights or on hills, which helps on busy Greater Manchester roads."), ("An automatic-only licence", "If you pass in an automatic you cannot drive a manual car until you pass a manual test."), ("Electric cars are automatic", "If you expect to drive an electric car, an automatic licence covers it.")],
         qa=[("Is the automatic test easier to pass?", "The figures say no. At every Greater Manchester centre on this site the automatic pass rate is lower than the overall rate. The driving is simpler, but the test standard is the same."), ("Can I switch from manual to automatic part-way through?", "Yes. Tell DriveSQ and they will match you with an automatic instructor. The hours you have already done still count towards your skills.")], auto=True),
-    "intensive-driving-courses": dict(h1="<em>Intensive</em> driving courses in Greater Manchester", kind="Intensive driving course",
+    "intensive-driving-courses": dict(h1="<em>Intensive</em> and crash driving courses in Greater Manchester", kind="Intensive driving course",
         lead=f"Learn in days or weeks, not months. Courses from {money(P['int10'])} for 10 hours. Check your postcode to book.",
         intro="An intensive course packs your lessons into a short period, often several hours a day. It suits people with a test date coming up, a job that needs a licence, or time off to focus. It is hard work, and it only helps if a test slot is available at the end.",
         points=[("10 hours", f"{money(P['int10'])}. For learners who are close to test standard and need polish."), ("20 hours", f"{money(P['int20'])}. For learners with some experience."), ("30 hours", f"{money(P['int30'])}. For learners with a little experience who want to finish quickly."), ("40 hours", f"{money(P['int40'])}. For complete beginners.")],
-        qa=[("Does the price include the driving test?", "No. The DVSA test fee is paid to the DVSA when the test is booked. The course price covers your tuition hours."), ("Can you guarantee a test date at the end?", "No, and nobody honestly can. Test dates are released by the DVSA. DriveSQ will tell you what is realistic before you pay for anything."), ("How many hours do I need?", "It depends on what you can already do. Say how much driving you have done when you book and DriveSQ will recommend a course length.")], auto=False),
+        qa=[("Is a crash course the same as an intensive course?", "Yes. 'Crash course', 'fast-track course' and 'intensive course' all mean the same thing: your lesson hours packed into days or weeks."), ("Does the price include the driving test?", "No. The DVSA test fee is paid to the DVSA when the test is booked. The course price covers your tuition hours."), ("Can you guarantee a test date at the end?", "No, and nobody honestly can. Test dates are released by the DVSA. DriveSQ will tell you what is realistic before you pay for anything."), ("How many hours do I need?", "It depends on what you can already do. Say how much driving you have done when you book and DriveSQ will recommend a course length.")], auto=False),
     "refresher-driving-lessons": dict(h1="<em>Refresher</em> and motorway lessons", kind="Refresher driving lessons",
         lead=f"Already have a licence? Get your confidence back, or learn the motorway properly. {money(P['hour'])} an hour. Check your postcode to book.",
         intro="Refresher lessons are for people who passed but have not driven for a while, have moved to the UK, or want help with one thing such as parking or roundabouts. Motorway lessons take you on to the M60, M62 or M56 with an instructor beside you.",
@@ -704,7 +704,7 @@ def build_guide(g):
     if g.get("auto_table") or g.get("centre_table"): inner += '<div style="margin-top:20px">' + centre_table(list(G.CENTRES)) + "</div>"
     body += sec('<div class="narrow">' + inner + f'<p class="fine rv" style="margin-top:26px">General guidance, checked on {TODAY}. Rules and fees are set by the DVSA and DVLA and can change, so confirm anything important on GOV.UK.</p></div>')
     others = [x for x in M.GUIDES if x["slug"] != g["slug"]]
-    body += sec(h("Keep reading", "More learner guides") + chips([(x["title"], gurl(x)) for x in others]) + h("Lessons", "Kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS]) +
+    body += sec(h("Keep reading", "More learner guides") + chips([(x["title"], gurl(x)) for x in others if (M.GUIDES.index(x) - M.GUIDES.index(g)) % len(M.GUIDES) <= 12])   # the next twelve, so every guide is linked from others + h("Lessons", "Kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS]) +
                 h("Areas", "Where we teach") + chips([(b["name"], burl(k)) for k, b in G.BOROUGHS.items()]), "soft")
     body += faq_block(qa) + cta("Greater Manchester") + footer()
     write(path, body, 0.6)
@@ -716,7 +716,9 @@ def build_guides_index():
     qa = [("Are these guides free?", "Yes. Read as many as you like."), ("Who writes them?", "PullAway, which is owned by DriveSQ, a Greater Manchester driving school. Figures come from the DVSA and are labelled where they are used.")]
     body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, "Learner driver <em>guides</em>", "Straight answers to the questions learners ask most, with local figures where they exist.", ["Free to read", "Local DVSA figures", "No payment to book"])
-    body += sec(h("Guides", "Start with what you need") + '<div class="grid g3c" style="margin-top:22px">' + "".join(f'<a class="card rv d{i % 3}" href="{gurl(g)}"><h3>{esc(g["title"])}</h3><p>{esc(fill(g["lead"]))}</p></a>' for i, g in enumerate(M.GUIDES)) + "</div>")
+    cards = lambda gs: '<div class="grid g3c" style="margin-top:22px">' + "".join(f'<a class="card rv d{i % 3}" href="{gurl(g)}"><h3>{esc(g["title"])}</h3><p>{esc(fill(g["lead"]))}</p></a>' for i, g in enumerate(gs)) + "</div>"
+    body += sec(h("Guides", "Start with what you need") + cards(M.GUIDES[:12]))
+    body += sec(h("Rules and questions", "Quick answers learners look up") + cards(M.GUIDES[12:]), "soft")
     body += faq_block(qa) + cta("Greater Manchester") + footer()
     write(path, body, 0.7)
 
