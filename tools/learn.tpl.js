@@ -157,7 +157,7 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (!e.isIntersecting) return; var el = e.target; io.unobserve(el);
+        if (!e.isIntersecting && !(e.boundingClientRect.bottom < 0)) return; var el = e.target; io.unobserve(el);   // also show anything already scrolled past
         if (el.classList.contains("rv")) el.classList.add("in");
         if (el.dataset.count) count(el);
         if (el.dataset.w) el.style.width = el.dataset.w + "%";

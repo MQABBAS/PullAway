@@ -24,3 +24,9 @@ Rules: no invented reviews or statistics, prices match DriveSQ, Wigan is not cov
     node tools/tests/learner_site.js
 
 The test catches every request, so nothing reaches the real database.
+
+## Page types (314 pages)
+
+Home, 9 boroughs, 50 towns, 75 neighbourhoods, 77 postcode districts, 9 test-centre pages, 11 lesson types,
+63 lesson-type-by-borough pages, 4 university pages, 12 guides plus the guides index, prices and terms.
+Neighbourhoods, universities, the extra lesson types and the guides live in `tools/gm_more.py`.

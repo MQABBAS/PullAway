@@ -14,6 +14,7 @@
 import json, math, os, re, html, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import gm_data as G
+import gm_more as M
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://pullaway.co.uk"
@@ -72,10 +73,15 @@ def burl(b): return f"/driving-lessons/{b}/"
 def turl(t): return f"/driving-lessons/{t['borough']}/{t['slug']}/"
 def purl(d): return f"/driving-lessons/postcode/{d.lower()}/"
 def curl(k): return f"/driving-test-centres/{k}/"
-POSTCODE_PAGES = [f"BL{i}" for i in range(0, 10)]   # the trial set: Bolton and Bury's BL districts
+pc_key = lambda x: (re.sub(r"\d", "", x), int(re.sub(r"\D", "", x)))
+POSTCODE_PAGES = sorted([d for d in COVER if d in D2T], key=pc_key)   # every covered district that belongs to a town
 LESSONS = [("automatic-driving-lessons", "Automatic driving lessons"), ("intensive-driving-courses", "Intensive driving courses"),
            ("refresher-driving-lessons", "Refresher and motorway lessons"), ("nervous-drivers", "Lessons for nervous drivers"),
-           ("female-driving-instructors", "Female driving instructors")]
+           ("female-driving-instructors", "Female driving instructors")] + [(k, v["label"]) for k, v in M.LESSON_COPY_MORE.items()]
+BOROUGH_LESSONS = ["automatic-driving-lessons", "manual-driving-lessons", "intensive-driving-courses", "refresher-driving-lessons", "nervous-drivers", "female-driving-instructors", "driving-instructors"]
+def lburl(slug, k): return f"/{slug}/{k}/"
+def nurl(n): return f"/driving-lessons/{G.TOWNS[n[2]]['borough']}/{n[0]}/"
+def gurl(g): return f"/guides/{g['slug']}/"
 
 # ---------------------------------------------------------------- shared pieces
 WA_LINK = f"https://wa.me/{G.WHATSAPP}?text=" + "Hi%2C%20I%20found%20you%20on%20PullAway%20and%20I%20want%20to%20book%20driving%20lessons."
@@ -239,7 +245,7 @@ def footer():
 <p style="margin-top:12px">Book driving lessons across Greater Manchester. Lessons are provided by DriveSQ instructors. PullAway never takes a payment.</p>
 <p><a href="tel:{G.PHONE_TEL}">Call {G.PHONE_SHOW}</a><br><a href="{WA_LINK}" rel="noopener">WhatsApp {G.PHONE_SHOW}</a></p></div>
 <div><h3>Areas</h3><ul>{bl}</ul></div>
-<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li></ul></div>
+<div><h3>Lessons</h3><ul>{ll}<li><a href="/prices/">Prices</a></li><li><a href="/driving-test-centres/">Test centres and pass rates</a></li><li><a href="/guides/">Learner guides</a></li></ul></div>
 <div><h3>DriveSQ</h3><ul><li><a href="{G.DRIVESQ}">DriveSQ driving school</a></li><li><a href="{G.DRIVESQ_RESOURCES}">Free learner resources</a></li><li><a href="{G.DRIVESQ_REVIEWS}">DriveSQ reviews</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="{G.DRIVESQ_PRIVACY}">Privacy notice</a></li><li><a href="/for-schools/">PullAway for driving schools</a></li></ul></div>
 </div>
 <div class="owned"><strong>Owned by <a href="{G.DRIVESQ}">DriveSQ</a> · <a href="{G.DRIVESQ}">www.drivesq.co.uk</a></strong><span>Test-centre figures: DVSA, Open Government Licence v3.0. © {TODAY[:4]} PullAway.</span></div>
@@ -325,7 +331,7 @@ def build_town(t):
 <div class="card rv d1"><h3>The next few</h3><p>Junctions, turning and meeting traffic on local roads, then short stretches of {esc(low(t['roads'][-1][0]))}.</p></div>
 <div class="card rv d2"><h3>Building up</h3><p>{esc(t['roads'][0][0])} and {esc(t['roads'][1][0])}, roundabouts, manoeuvres and independent driving, at the pace you are ready for.</p></div></div>""")
     body += PORTAL
-    near_links = [(x["name"], turl(x)) for x in sib] + [(f"{pc} postcode", purl(pc)) for pc in t["pcs"] if pc in POSTCODE_PAGES] + [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]
+    near_links = [(n[1], nurl(n)) for n in M.N if n[2] == t["slug"]] + [(x["name"], turl(x)) for x in sib] + [(f"{pc} postcode", purl(pc)) for pc in t["pcs"] if pc in POSTCODE_PAGES] + [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]
     body += sec(h("Nearby", f"Other areas near {esc(name)}") + chips(near_links), "soft")
     body += faq_block(qa) + cta(name) + footer()
     write(path, body, 0.8)
@@ -351,6 +357,8 @@ def build_borough(k):
     body += HOW + PORTAL
     body += sec(h("Postcodes", f"Postcode districts we cover in {esc(name)}") + chips([(pc, purl(pc) if pc in POSTCODE_PAGES else None) for pc in pcs]) +
                 h("Other boroughs", "Elsewhere in Greater Manchester") + chips([(x["name"], burl(kk)) for kk, x in G.BOROUGHS.items() if kk != k]), "soft")
+    body += sec(h("Lessons", f"Kinds of lesson in {esc(name)}") + chips([(f"{dict(LESSONS)[sl]} in {name}", lburl(sl, k)) for sl in BOROUGH_LESSONS]) +
+                h("Smaller areas", f"Neighbourhoods in {esc(name)}") + chips([(n[1], nurl(n)) for n in M.N if G.TOWNS[n[2]]["borough"] == k]))
     body += faq_block(qa) + cta(name) + footer()
     write(path, body, 0.9)
 
@@ -364,7 +372,7 @@ def build_postcode(d):
     title = f"Driving Lessons in {d} ({t['name']}) | {money(P['hour'])} an Hour | PullAway"
     desc = f"Driving lessons in the {d} postcode: {lead_w}. {money(P['hour'])} an hour, manual or automatic. Nearest test centre {c['name']} ({s['p']}% pass rate). Check your full postcode and book."
     qa = [(f"Do you cover every street in {d}?", f"We cover the {d} district in {b['name']}: {', '.join(wards)}." + (f" Parts of {d} are in {' and '.join(outside)}; type your full postcode and we will confirm." if outside else " Type your full postcode in the box and we will confirm straight away."))] + common_faq(d, near)[:8]
-    sibs = [x for x in POSTCODE_PAGES if x != d]
+    pre = re.sub(r"\d", "", d); sibs = [x for x in POSTCODE_PAGES if x != d and (re.sub(r"\d", "", x) == pre or D2T[x]["borough"] == t["borough"])][:16]
     body = head(title, desc, path, [service_ld(f"Driving lessons in {d}", f"{d}, {b['name']}", path), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, f"Driving lessons in <em>{d}</em>", f"{d} covers {esc(lead_w)}{' and nearby' if len(wards) > 3 else ''}. Finish your postcode below to check your street and book.",
                  [f"{money(P['hour'])} an hour, manual or automatic", f"Nearest test centre: {c['name']}", "No payment to book"], pc=d)
@@ -374,7 +382,7 @@ def build_postcode(d):
     body += sec(h("Your driving test", f"Test centres nearest to {d}") + '<div style="margin-top:22px">' + centre_cards(near) + "</div>", "soft")
     body += sec(h("Prices", f"What driving lessons cost in {d}") + '<div style="margin-top:20px" class="narrow">' + price_table(True) + "</div>", "", "prices")
     body += HOW + PORTAL
-    body += sec(h("Nearby postcodes", "Other BL postcode districts") + chips([(x, purl(x)) for x in sibs] + [(t["name"], turl(t)), (b["name"], burl(t["borough"]))]), "soft")
+    body += sec(h("Nearby postcodes", "Other postcode districts nearby") + chips([(x, purl(x)) for x in sibs] + [(t["name"], turl(t)), (b["name"], burl(t["borough"]))]), "soft")
     body += faq_block(qa) + cta(d) + footer()
     write(path, body, 0.6)
 
@@ -478,7 +486,7 @@ def build_lesson(slug, label):
         body += sec(h("The figures", "Automatic pass rates at local test centres", "April 2025 to March 2026, DVSA.") + f'<div style="margin-top:20px" class="narrow"><div class="tbl rv"><table><thead><tr><th>Test centre</th><th class="n">Automatic</th><th class="n">All cars</th><th class="n">Automatic tests</th></tr></thead><tbody>{rows}</tbody></table></div></div>', "soft")
     body += sec(h("Prices", "What it costs") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "" if L["auto"] else "soft", "prices")
     body += HOW + PORTAL
-    body += sec(h("Areas", "Where we teach") + chips([(b["name"], burl(k)) for k, b in G.BOROUGHS.items()]) + h("More", "Other kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS if s != slug]), "soft")
+    body += sec(h("Areas", "Where we teach") + chips([(b["name"], burl(k)) for k, b in G.BOROUGHS.items()]) + (h(f"{label} by borough", "Choose your borough") + chips([(f"{label} in {b['name']}", lburl(slug, k)) for k, b in G.BOROUGHS.items()]) if slug in BOROUGH_LESSONS else "") + h("More", "Other kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS if s != slug]) + h("Guides", "Helpful reading") + chips([(g["title"], gurl(g)) for g in M.GUIDES[:6]]), "soft")
     body += faq_block(qa) + cta("Greater Manchester") + footer()
     write(path, body, 0.8)
 
@@ -570,6 +578,149 @@ def build_js():
     open(os.path.join(ROOT, "assets/learn.js"), "w", encoding="utf-8").write(js)
 
 
+def fill(x):
+    for a, b in (("{hour}", money(P["hour"])), ("{two}", money(P["hour"] * P["min_hours"])), ("{block}", money(P["block10"])), ("{nhs}", money(P["block10_nhs"])),
+                 ("{int10}", money(P["int10"])), ("{int40}", money(P["int40"])), ("{res}", G.DRIVESQ_RESOURCES)):
+        x = x.replace(a, b)
+    return x
+
+
+for _k, _v in M.LESSON_COPY_MORE.items():
+    LESSON_COPY[_k] = dict(h1=_v["h1"], kind=_v["kind"], lead=fill(_v["lead"]), intro=fill(_v["intro"]), auto=_v["auto"],
+                           points=[(a, fill(b)) for a, b in _v["points"]], qa=[(a, fill(b)) for a, b in _v["qa"]])
+
+
+def centre_table(keys, auto=False):
+    rows = "".join(f'<tr><td><a href="{curl(k)}">{esc(G.CENTRES[k]["name"])}</a></td><td class=n>{CS[k]["p"]}%</td><td class=n>{CS[k]["auto"]}%</td><td class=n>{CS[k]["first"]}%</td><td class=n>{num(CS[k]["n"])}</td></tr>' for k in keys)
+    return f'<div class="tbl rv"><table><thead><tr><th>Test centre</th><th class="n">All cars</th><th class="n">Automatic</th><th class="n">First attempts</th><th class="n">Tests</th></tr></thead><tbody>{rows}</tbody></table></div><p class="fine rv">DVSA car driving test data, April 2025 to March 2026, Open Government Licence v3.0. National pass rate {NAT}%.</p>'
+
+
+def borough_centres(k):
+    towns = [t for t in G.T if t["borough"] == k]
+    lat = sum(t["lat"] for t in towns) / len(towns); lon = sum(t["lon"] for t in towns) / len(towns)
+    inb = [ck for ck, c in G.CENTRES.items() if c["borough"] == k]
+    return (inb + [ck for _, ck in nearest(lat, lon, 3) if ck not in inb])[:3], nearest(lat, lon)
+
+
+def build_lesson_borough(slug, k):
+    L = LESSON_COPY[slug]; label = dict(LESSONS)[slug]; b = G.BOROUGHS[k]; name = b["name"]; path = lburl(slug, k)
+    towns = [t for t in G.T if t["borough"] == k]; keys, near = borough_centres(k); ck = keys[0]; s = CS[ck]; c = G.CENTRES[ck]
+    pcs = sorted({pc for t in towns for pc in t["pcs"]}, key=pc_key)
+    crumbs = [("PullAway", "/"), (label, f"/{slug}/"), (name, None)]
+    price = money(P["int10"]) if slug == "intensive-driving-courses" else money(P["hour"])
+    title = f"{label} in {name} | From {price} | PullAway"
+    desc = f"{label} in {name}: {', '.join(t['name'] for t in towns[:3])} and more. From {price}, with DriveSQ instructors. Nearest test centre {c['name']} ({s['p']}% pass rate). Check your postcode."
+    local = {"automatic-driving-lessons": f"At {c['name']}, the automatic pass rate was {s['auto']}% across {num(s['auton'])} automatic tests, against {s['p']}% for all cars (DVSA, April 2025 to March 2026).",
+             "manual-driving-lessons": f"At {c['name']}, {s['p']}% of all car tests were passed across {num(s['n'])} tests (DVSA, April 2025 to March 2026).",
+             "intensive-driving-courses": f"An intensive course in {name} only works if a test date is available at {c['name']} or another nearby centre. DriveSQ will tell you what is realistic before you commit.",
+             "refresher-driving-lessons": f"Refresher lessons in {name} start on roads you already know and build up to the faster ones. {b['learn']}",
+             "nervous-drivers": f"Lessons for nervous learners in {name} start on quiet residential streets near your home and only move on when you say so.",
+             "female-driving-instructors": f"Female instructor availability in {name} changes by postcode and by gearbox. Send your postcode and DriveSQ will tell you honestly what is free now.",
+             "driving-instructors": f"DriveSQ instructors in {name} teach across {', '.join(t['name'] for t in towns[:4])} and know the roads around {c['name']} test centre."}[slug]
+    qa = [(f"Do you offer {label[0].lower() + label[1:]} everywhere in {name}?", f"Yes, across {', '.join(t['name'] for t in towns)}. That is postcode districts {pcs_text(pcs)}. Type your postcode to check your street."),
+          (f"Which test centre do {name} learners use?", f"Most use {c['name']}. Its pass rate from April 2025 to March 2026 was {s['p']}% across {num(s['n'])} tests, and {s['first']}% for first attempts (DVSA figures).")] + L["qa"] + \
+         [x for x in common_faq(name, near) if x[0].startswith(("How much", "Is there a minimum", "What if I need to cancel", "Do I pay", "Who gives"))]
+    body = head(title, desc, path, [service_ld(f"{label} in {name}", name, path, L["kind"]), crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"{esc(label)} in <em>{esc(name)}</em>", L["lead"], [f"From {price}", f"{len(towns)} {name} areas covered", "No payment to book"])
+    body += sec(h(f"{label} in {name}", f"What to expect in {esc(name)}", esc(L["intro"])) + f'<div class="note rv" style="margin-top:18px"><b>In {esc(name)}:</b> {esc(local)}</div><div class="grid g4c" style="margin-top:22px">' +
+                "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(x)}</p></div>' for i, (a, x) in enumerate(L["points"])) + "</div>")
+    body += sec(h("Your driving test", f"Test centres for {esc(name)} learners", "Pass rates for all cars, automatic cars and first attempts.") + '<div style="margin-top:20px">' + centre_table(keys) + "</div>", "soft")
+    body += sec(h("Where we teach", f"{esc(label)} across {esc(name)}", esc(b["blurb"])) + chips([(t["name"], turl(t)) for t in towns] + [(pc, purl(pc)) for pc in pcs if pc in POSTCODE_PAGES]))
+    body += sec(h("Prices", f"What it costs in {esc(name)}") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "soft", "prices")
+    body += HOW + PORTAL
+    body += sec(h("More", f"Other lessons in {esc(name)}") + chips([(f"{dict(LESSONS)[x]} in {name}", lburl(x, k)) for x in BOROUGH_LESSONS if x != slug] + [(f"All driving lessons in {name}", burl(k))]) +
+                h("Other boroughs", f"{esc(label)} elsewhere") + chips([(x["name"], lburl(slug, kk)) for kk, x in G.BOROUGHS.items() if kk != k]), "soft")
+    body += faq_block(qa) + cta(name) + footer()
+    write(path, body, 0.7)
+
+
+def build_neighbourhood(n):
+    slug, name, parent, pc, lat, lon = n; t = G.TOWNS[parent]; b = G.BOROUGHS[t["borough"]]; path = nurl(n)
+    near = nearest(lat, lon); mi, ck = near[0]; s = CS[ck]; c = G.CENTRES[ck]; o = OUT.get(pc) or {}; wards = o.get("admin_ward") or []
+    crumbs = [("PullAway", "/"), (b["name"], burl(t["borough"])), (t["name"], turl(t)), (name, None)]
+    title = f"Driving Lessons in {name} ({pc}) | {money(P['hour'])} an Hour | PullAway"
+    desc = f"Driving lessons in {name}, {b['name']} ({pc}). {money(P['hour'])} an hour, manual or automatic, picked up from your door. Nearest test centre {c['name']}, about {mi} mile{'s' if mi != 1 else ''} away, {s['p']}% pass rate."
+    qa = common_faq(name, near) + [(f"Where do lessons in {name} start?", f"From your door. {name} is in the {pc} postcode district, and lessons here are run by the instructors who cover {t['name']}. Early lessons use quieter streets close to where you live."),
+                                   (f"Which roads will I drive on around {name}?", "As you improve you move on to " + ", ".join(r[0] for r in t["roads"][:3]) + f", the main roads for the {t['name']} area. Your instructor chooses the route to match what you are ready for.")]
+    sib = [x for x in M.N if x[2] == parent and x[0] != slug]
+    roads = "".join(f"<li class=rv><b>{esc(r)}</b><span>{esc(w)}</span></li>" for r, w in t["roads"])
+    body = head(title, desc, path, [service_ld(f"Driving lessons in {name}", f"{name}, {b['name']}", path), crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"Driving lessons in <em>{esc(name)}</em>", f"Driving lessons in {esc(name)}, {esc(b['name'])}, with pick-up from your door in {pc}. Enter your postcode to check your street, then book in about a minute.",
+                 [f"{money(P['hour'])} an hour, manual or automatic", f"Nearest test centre: {c['name']}", "No payment to book"], pc=pc)
+    body += sec(f"""<div class="grid g4c">
+<div class="card rv"><div class="stat" data-count="{P['hour']}" data-pre="£">£{P['hour']}</div><div class="stat-l">an hour, manual or automatic</div></div>
+<div class="card rv d1"><div class="stat" data-count="{s['p']}" data-suf="%">{s['p']}%</div><div class="stat-l">pass rate at {esc(c['name'])}, the nearest test centre</div></div>
+<div class="card rv d2"><div class="stat" data-count="{mi}">{mi}</div><div class="stat-l">mile{'s' if mi != 1 else ''}, roughly, from {esc(name)} to that centre</div></div>
+<div class="card rv d3"><div class="stat" data-count="{s['first']}" data-suf="%">{s['first']}%</div><div class="stat-l">of first attempts passed there, April 2025 to March 2026</div></div></div>""", "soft")
+    body += sec(h(f"Learning to drive in {name}", f"Where {esc(name)} learners drive", f"{esc(name)} is in the {pc} postcode district of {esc(b['name'])}. Lessons here are run by the DriveSQ instructors who cover {esc(t['name'])}, so these are the main roads you will get to know.") + f"""
+<div class="grid g2c" style="margin-top:24px;align-items:start"><ol class="rd">{roads}</ol>
+<div><div class="card rv"><h3>Pick-up in {esc(name)}</h3><p>Your instructor collects you from home, work, school or college in {esc(name)}. Early lessons stay on quieter streets nearby, so you spend your time driving and not being driven across town.</p><p style="margin-top:10px"><a href="{turl(t)}">Read the full {esc(t['name'])} guide</a></p></div>
+<div class="note warn rv" style="margin-top:16px"><b>What catches learners out around here:</b> {esc(t['watch'])}</div>""" + (f'<p class="fine rv">Council wards in the {pc} district: {esc(", ".join(wards))}.</p>' if wards else "") + "</div></div>")
+    body += sec(h("Your driving test", f"Test centres near {esc(name)}", f"The two centres closest to {esc(name)}, with the DVSA's own figures.") + '<div style="margin-top:22px">' + centre_cards(near) + "</div>", "soft")
+    body += sec(h("Prices", f"What driving lessons cost in {esc(name)}", "Clear prices, the same for manual and automatic.") + '<div style="margin-top:20px" class="narrow">' + price_table(True) + "</div>", "", "prices")
+    body += HOW + PORTAL
+    body += sec(h("Nearby", f"Other areas near {esc(name)}") + chips([(t["name"], turl(t))] + [(x[1], nurl(x)) for x in sib] + ([(f"{pc} postcode", purl(pc))] if pc in POSTCODE_PAGES else []) +
+                [(f"All of {b['name']}", burl(t["borough"])), (f"{c['name']} test centre", curl(ck))]) +
+                h("Lessons", f"Kinds of lesson in {esc(b['name'])}") + chips([(f"{dict(LESSONS)[sl]} in {b['name']}", lburl(sl, t["borough"])) for sl in BOROUGH_LESSONS]), "soft")
+    body += faq_block(qa) + cta(name) + footer()
+    write(path, body, 0.7)
+
+
+def build_uni(u):
+    slug, name, short, pc, lat, lon, parent = u; t = G.TOWNS[parent]; b = G.BOROUGHS[t["borough"]]; path = f"/student-driving-lessons/{slug}/"
+    near = nearest(lat, lon); mi, ck = near[0]; s = CS[ck]; c = G.CENTRES[ck]; L = LESSON_COPY["student-driving-lessons"]
+    crumbs = [("PullAway", "/"), ("Driving lessons for students", "/student-driving-lessons/"), (name, None)]
+    title = f"Driving Lessons for {name} Students | {money(P['hour'])} an Hour | PullAway"
+    desc = f"Driving lessons for students at {name}. Pick-up from campus or halls in {pc}, {money(P['hour'])} an hour, 10-hour student block {money(P['block10_nhs'])}. Nearest test centre {c['name']}."
+    qa = [(f"Can you pick me up from {short}?", f"Yes. Pick-up is from campus, halls or your student house, as long as it is in the postcode you book for. The main campus is in {pc}."),
+          ("Is there a student price?", f"A 10-hour block is {money(P['block10_nhs'])} for students. Single lessons are {money(P['hour'])} an hour with a {P['min_hours']}-hour minimum. Have your student ID ready when DriveSQ contacts you."),
+          (f"Which test centre is nearest to {short}?", f"{c['name']}, about {mi} mile{'s' if mi != 1 else ''} away. Its pass rate from April 2025 to March 2026 was {s['p']}% across {num(s['n'])} tests (DVSA figures).")] + L["qa"] + \
+         [x for x in common_faq(name, near) if x[0].startswith(("Is there a minimum", "What if I need to cancel", "Do I pay", "Who gives", "Can I ask for a female"))]
+    body = head(title, desc, path, [service_ld(f"Driving lessons for {name} students", f"{name}, {b['name']}", path, L["kind"]), crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, f"Driving lessons for <em>{esc(short)}</em> students", f"Studying at {esc(name)}? Learn to drive around your timetable, with pick-up from campus or halls. {money(P['hour'])} an hour, and a 10-hour student block for {money(P['block10_nhs'])}.",
+                 [f"Student block {money(P['block10_nhs'])}", "Pick-up from campus or halls", "No payment to book"], pc=pc)
+    body += sec(h("For students", f"Learning to drive while you study at {esc(short)}", esc(L["intro"])) + '<div class="grid g4c" style="margin-top:22px">' + "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(x)}</p></div>' for i, (a, x) in enumerate(L["points"])) +
+                f'</div><p class="fine rv">PullAway and DriveSQ are independent of {esc(name)} and are not endorsed by it.</p>')
+    body += sec(h("Roads near campus", f"Where you will drive from {esc(short)}", f"Lessons from the {pc} area are run by the instructors who cover {esc(t['name'])}.") + '<ol class="rd" style="margin-top:20px">' + "".join(f"<li class=rv><b>{esc(r)}</b><span>{esc(w)}</span></li>" for r, w in t["roads"]) + "</ol>", "soft")
+    body += sec(h("Your driving test", f"Test centres near {esc(short)}") + '<div style="margin-top:22px">' + centre_cards(near) + "</div>")
+    body += sec(h("Prices", "What it costs") + '<div style="margin-top:20px" class="narrow">' + price_table() + "</div>", "soft", "prices")
+    body += HOW + PORTAL
+    body += sec(h("More", "Other universities and areas") + chips([(x[1], f"/student-driving-lessons/{x[0]}/") for x in M.UNIS if x[0] != slug] + [(t["name"], turl(t)), ("All student lessons", "/student-driving-lessons/")]), "soft")
+    body += faq_block(qa) + cta(name) + footer()
+    write(path, body, 0.6)
+
+
+def article_ld(g, path):
+    return {"@type": "Article", "headline": g["title"], "url": SITE + path, "dateModified": TODAY, "author": {"@type": "Organization", "name": "DriveSQ", "url": G.DRIVESQ},
+            "publisher": {"@type": "Organization", "name": "PullAway", "url": SITE + "/"}}
+
+
+def build_guide(g):
+    path = gurl(g); crumbs = [("PullAway", "/"), ("Guides", "/guides/"), (g["title"], None)]
+    lead = fill(g["lead"]); qa = [(a, fill(x)) for a, x in g["qa"]]
+    body = head(g["title"] + " | PullAway", lead[:155], path, [article_ld(g, path), crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, g["h1"], esc(lead), [f"{money(P['hour'])} an hour, manual or automatic", "Nine boroughs covered", "No payment to book"])
+    inner = "".join(f'<h2 class="rv" style="margin-top:30px">{esc(a)}</h2><div class="prose rv">{fill(x)}</div>' for a, x in g["sections"])
+    if g.get("auto_table") or g.get("centre_table"): inner += '<div style="margin-top:20px">' + centre_table(list(G.CENTRES)) + "</div>"
+    body += sec('<div class="narrow">' + inner + f'<p class="fine rv" style="margin-top:26px">General guidance, checked on {TODAY}. Rules and fees are set by the DVSA and DVLA and can change, so confirm anything important on GOV.UK.</p></div>')
+    others = [x for x in M.GUIDES if x["slug"] != g["slug"]]
+    body += sec(h("Keep reading", "More learner guides") + chips([(x["title"], gurl(x)) for x in others]) + h("Lessons", "Kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS]) +
+                h("Areas", "Where we teach") + chips([(b["name"], burl(k)) for k, b in G.BOROUGHS.items()]), "soft")
+    body += faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.6)
+
+
+def build_guides_index():
+    path = "/guides/"; crumbs = [("PullAway", "/"), ("Guides", None)]
+    title = "Learner Driver Guides for Greater Manchester | PullAway"; desc = "Plain-English guides for learner drivers: how many lessons you need, what it costs, manual or automatic, the theory test, test day and local pass rates."
+    qa = [("Are these guides free?", "Yes. Read as many as you like."), ("Who writes them?", "PullAway, which is owned by DriveSQ, a Greater Manchester driving school. Figures come from the DVSA and are labelled where they are used.")]
+    body = head(title, desc, path, [crumbs_ld(crumbs, path), faq_ld(qa)])
+    body += hero(crumbs, "Learner driver <em>guides</em>", "Straight answers to the questions learners ask most, with local figures where they exist.", ["Free to read", "Local DVSA figures", "No payment to book"])
+    body += sec(h("Guides", "Start with what you need") + '<div class="grid g3c" style="margin-top:22px">' + "".join(f'<a class="card rv d{i % 3}" href="{gurl(g)}"><h3>{esc(g["title"])}</h3><p>{esc(fill(g["lead"]))}</p></a>' for i, g in enumerate(M.GUIDES)) + "</div>")
+    body += faq_block(qa) + cta("Greater Manchester") + footer()
+    write(path, body, 0.7)
+
+
 def main():
     build_js(); build_home()
     for k in G.BOROUGHS: build_borough(k)
@@ -578,6 +729,12 @@ def main():
     build_centres_index()
     for k in G.CENTRES: build_centre(k)
     for s, n in LESSONS: build_lesson(s, n)
+    for s in BOROUGH_LESSONS:
+        for k in G.BOROUGHS: build_lesson_borough(s, k)
+    for n in M.N: build_neighbourhood(n)
+    for u in M.UNIS: build_uni(u)
+    build_guides_index()
+    for g in M.GUIDES: build_guide(g)
     build_prices(); build_terms()
     PAGES.append(("/for-schools/", 0.7))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in PAGES) + "</urlset>\n"
