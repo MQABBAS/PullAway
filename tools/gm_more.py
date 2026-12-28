@@ -369,3 +369,14 @@ GUIDES += [
                   ("Lessons and tests in bad weather", "<p>Learning in rain and darkness makes you a better driver, so lessons usually go ahead. The DVSA may cancel tests in snow, ice, fog or high wind and rebook you free of charge.</p>" + _HC)],
         qa=[("Should I avoid learning in winter?", "No. You will drive in winter for the rest of your life, and it is better to meet it first with an instructor beside you."), ("What if my lesson is cancelled for weather?", "If DriveSQ or your instructor cancels for safety, you are not charged for it.")]),
 ]
+
+# ---- lessons in other languages. DriveSQ teaches in English, Urdu and Punjabi only. Do not add others. ----
+def _lang(lang, native=""):
+    return dict(label=f"Driving lessons in {lang}", h1=f"Driving lessons in <em>{lang}</em>", kind=f"Driving lessons in {lang}",
+        lead=f"Learn with an instructor who explains things in {lang} as well as English. " + "{hour} an hour, manual or automatic. Check your postcode to book.",
+        intro=f"Some things are easier to understand in your first language, especially at the start. DriveSQ has instructors who teach in {lang} and English. Your instructor explains in {lang} and also teaches you the English words you will hear on test day, because the driving test itself is taken in English." + native,
+        points=[(f"Explained in {lang}", f"Controls, rules and feedback explained in {lang}, so nothing is lost."), ("Test words in English", "You learn the instructions an examiner uses, such as 'pull up on the left' and 'take the next road on the right'."), ("Ask in the notes", f"Write '{lang} speaking instructor please' in the last step of the booking form."), ("Same price", "{hour} an hour. No extra charge for the request.")],
+        qa=[(f"Can I take my driving test in {lang}?", "No. The theory test is in English or Welsh, and interpreters have not been allowed on theory or practical tests since April 2014. Your instructor prepares you for the English instructions you will hear."), (f"Do you have {lang}-speaking instructors in every area?", "Not in every postcode at every time. Send your postcode and DriveSQ will tell you honestly who is available and how long the wait is."),
+            (f"Can a parent book {lang} lessons for a son or daughter?", "Yes. Put the learner's name and your own contact number on the form."), ("Which languages does DriveSQ teach in?", "English, Urdu and Punjabi.")], auto=False)
+LESSON_COPY_MORE["driving-lessons-in-urdu"] = _lang("Urdu", " اردو ؚولنے والے انسٹرکٹر دستیاؚ ہیں۔")
+LESSON_COPY_MORE["driving-lessons-in-punjabi"] = _lang("Punjabi")

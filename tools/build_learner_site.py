@@ -78,7 +78,7 @@ POSTCODE_PAGES = sorted([d for d in COVER if d in D2T], key=pc_key)   # every co
 LESSONS = [("automatic-driving-lessons", "Automatic driving lessons"), ("intensive-driving-courses", "Intensive and crash driving courses"),
            ("refresher-driving-lessons", "Refresher and motorway lessons"), ("nervous-drivers", "Lessons for nervous drivers"),
            ("female-driving-instructors", "Female driving instructors")] + [(k, v["label"]) for k, v in M.LESSON_COPY_MORE.items()]
-BOROUGH_LESSONS = ["automatic-driving-lessons", "manual-driving-lessons", "intensive-driving-courses", "refresher-driving-lessons", "nervous-drivers", "female-driving-instructors", "driving-instructors"]
+BOROUGH_LESSONS = ["automatic-driving-lessons", "manual-driving-lessons", "intensive-driving-courses", "refresher-driving-lessons", "nervous-drivers", "female-driving-instructors", "driving-instructors", "driving-lessons-in-urdu", "driving-lessons-in-punjabi"]
 def lburl(slug, k): return f"/{slug}/{k}/"
 def nurl(n): return f"/driving-lessons/{G.TOWNS[n[2]]['borough']}/{n[0]}/"
 def gurl(g): return f"/guides/{g['slug']}/"
@@ -616,7 +616,8 @@ def build_lesson_borough(slug, k):
              "refresher-driving-lessons": f"Refresher lessons in {name} start on roads you already know and build up to the faster ones. {b['learn']}",
              "nervous-drivers": f"Lessons for nervous learners in {name} start on quiet residential streets near your home and only move on when you say so.",
              "female-driving-instructors": f"Female instructor availability in {name} changes by postcode and by gearbox. Send your postcode and DriveSQ will tell you honestly what is free now.",
-             "driving-instructors": f"DriveSQ instructors in {name} teach across {', '.join(t['name'] for t in towns[:4])} and know the roads around {c['name']} test centre."}[slug]
+             "driving-instructors": f"DriveSQ instructors in {name} teach across {', '.join(t['name'] for t in towns[:4])} and know the roads around {c['name']} test centre."}.get(slug,
+             f"Availability in {name} changes by postcode and by gearbox. Send your postcode and DriveSQ will tell you honestly which instructors are free in {', '.join(t['name'] for t in towns[:3])} and nearby.")
     qa = [(f"Do you offer {label[0].lower() + label[1:]} everywhere in {name}?", f"Yes, across {', '.join(t['name'] for t in towns)}. That is postcode districts {pcs_text(pcs)}. Type your postcode to check your street."),
           (f"Which test centre do {name} learners use?", f"Most use {c['name']}. Its pass rate from April 2025 to March 2026 was {s['p']}% across {num(s['n'])} tests, and {s['first']}% for first attempts (DVSA figures).")] + L["qa"] + \
          [x for x in common_faq(name, near) if x[0].startswith(("How much", "Is there a minimum", "What if I need to cancel", "Do I pay", "Who gives"))]
@@ -704,7 +705,7 @@ def build_guide(g):
     if g.get("auto_table") or g.get("centre_table"): inner += '<div style="margin-top:20px">' + centre_table(list(G.CENTRES)) + "</div>"
     body += sec('<div class="narrow">' + inner + f'<p class="fine rv" style="margin-top:26px">General guidance, checked on {TODAY}. Rules and fees are set by the DVSA and DVLA and can change, so confirm anything important on GOV.UK.</p></div>')
     others = [x for x in M.GUIDES if x["slug"] != g["slug"]]
-    body += sec(h("Keep reading", "More learner guides") + chips([(x["title"], gurl(x)) for x in others if (M.GUIDES.index(x) - M.GUIDES.index(g)) % len(M.GUIDES) <= 12])   # the next twelve, so every guide is linked from others + h("Lessons", "Kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS]) +
+    body += sec(h("Keep reading", "More learner guides") + chips([(x["title"], gurl(x)) for x in others if (M.GUIDES.index(x) - M.GUIDES.index(g)) % len(M.GUIDES) <= 12]) + h("Lessons", "Kinds of lesson") + chips([(n, f"/{s}/") for s, n in LESSONS]) +
                 h("Areas", "Where we teach") + chips([(b["name"], burl(k)) for k, b in G.BOROUGHS.items()]), "soft")
     body += faq_block(qa) + cta("Greater Manchester") + footer()
     write(path, body, 0.6)
