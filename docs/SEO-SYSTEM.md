@@ -9,7 +9,7 @@ Inputs used: brand **PullAway** (owned by DriveSQ) Â· **manual and automatic** Â
 
 | Intent | Page type | Count | URL pattern | Main search term | Also targets | Links to |
 |---|---|---|---|---|---|---|
-| Service | Lesson type | 13 | `/automatic-driving-lessons/` | automatic driving lessons manchester | automatic instructor, auto lessons near me | borough versions, prices, calculator |
+| Service | Lesson type | 17 | `/automatic-driving-lessons/` | automatic driving lessons manchester | automatic instructor, auto lessons near me | borough versions, prices, calculator |
 | Service + place | Lesson type by borough | 81 | `/intensive-driving-courses/stockport/` | intensive driving course stockport | crash course stockport | town versions, borough hub |
 | Service + place | Automatic and intensive by town | 100 | `/automatic-driving-lessons/manchester/didsbury/` | automatic driving lessons didsbury | | town page, test-centre finder |
 | Local hub | Borough | 9 | `/driving-lessons/stockport/` | driving lessons stockport | driving school stockport, instructors | towns, postcodes, places |
@@ -21,7 +21,7 @@ Inputs used: brand **PullAway** (owned by DriveSQ) Â· **manual and automatic** Â
 | Test centre | Centre guide | 9 | `/driving-test-centres/bolton/` | bolton driving test centre pass rate | | areas served, best-time page |
 | Test centre | By age and month | 9 | `/driving-test-centres/bolton/best-time/` | best time to take driving test bolton | pass rate by age | centre guide |
 | Test centre | Which centre for my area | 50 | `/driving-test-centres/for/didsbury/` | nearest driving test centre didsbury | which test centre | town, centre guides |
-| Question | Learner guide | 71 | `/guides/box-junctions/` | box junction rules | | related guides, lesson types |
+| Question | Learner guide | 75 | `/guides/box-junctions/` | box junction rules | | related guides, lesson types |
 | Tool | Cost calculator, readiness check | 2 | `/driving-lesson-cost-calculator/` | driving lesson cost calculator | how much to learn to drive | prices, lesson types |
 | Trust | Portal, prices, terms, instructor jobs | 5 | `/drivesq-portal/` | | | everything |
 
@@ -78,3 +78,13 @@ Not built on purpose: areas DriveSQ does not cover (including Wigan), "cheap dri
 - **Internal links**: descriptive anchors ("Automatic driving lessons in Didsbury"), every page reachable from a hub, checked by the test.
 - **Speed**: static pages, no images required, each under 150 KB.
 - **Check before publishing**: `node tools/tests/learner_site.js`.
+
+## Learners who need the lesson adapted
+
+Four lesson pages (`/adhd-driving-lessons/`, `/autism-friendly-driving-lessons/`, `/dyspraxia-and-dyslexia-driving-lessons/`, `/driving-lessons-for-mature-learners/`) and four guides (ADHD, autism, dyslexia and dyspraxia, a parent's guide).
+
+Rules for these pages:
+- No claim that instructors are specialists or have extra qualifications. `[VERIFY: any instructor training in neurodiversity]` before saying more.
+- Every promise is something the learner asks for in the booking notes (short instructions, same instructor, a break, radio off).
+- DVLA and DVSA rules are stated briefly and link to GOV.UK.
+- No guarantees, no therapy language.
