@@ -21,7 +21,7 @@ Inputs used: brand **PullAway** (owned by DriveSQ) Â· **manual and automatic** Â
 | Test centre | Centre guide | 9 | `/driving-test-centres/bolton/` | bolton driving test centre pass rate | | areas served, best-time page |
 | Test centre | By age and month | 9 | `/driving-test-centres/bolton/best-time/` | best time to take driving test bolton | pass rate by age | centre guide |
 | Test centre | Which centre for my area | 50 | `/driving-test-centres/for/didsbury/` | nearest driving test centre didsbury | which test centre | town, centre guides |
-| Question | Learner guide | 49 | `/guides/box-junctions/` | box junction rules | | related guides, lesson types |
+| Question | Learner guide | 71 | `/guides/box-junctions/` | box junction rules | | related guides, lesson types |
 | Tool | Cost calculator, readiness check | 2 | `/driving-lesson-cost-calculator/` | driving lesson cost calculator | how much to learn to drive | prices, lesson types |
 | Trust | Portal, prices, terms, instructor jobs | 5 | `/drivesq-portal/` | | | everything |
 
