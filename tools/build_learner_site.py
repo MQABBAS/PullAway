@@ -326,7 +326,7 @@ def common_faq(place, near):
 # One link from each PullAway page to the DriveSQ page on the same subject. DriveSQ owns PullAway and gives the lessons, so its page is the fuller source.
 DSQ_SITE = "https://www.drivesq.co.uk/"
 DSQ_MORE = {"automatic-driving-lessons": ("automatic-driving-lessons-manchester.html", "automatic driving lessons in Manchester", "The month-by-month share of learners asking for automatic, and the automatic pass rate at every Greater Manchester test centre, are on DriveSQ's"),
-            "intensive-driving-courses": ("intensive-driving-course-manchester.html", "intensive driving courses in Manchester", "Course lengths, prices and how DriveSQ plans an intensive course around a test date are on DriveSQ's"),
+            "intensive-driving-courses": ("https://sqdrivingschool.com/intensive.html", "intensive driving course Manchester", "The test waiting time at every Greater Manchester centre, the best month to take a test and pass rates by age are on SQ Driving School's (also owned by DriveSQ)"),
             "female-driving-instructors": ("female-driving-instructor-manchester.html", "female driving instructors in Manchester", "DriveSQ gives these lessons. How to ask for a female instructor, and the areas covered, are on DriveSQ's"),
             "driving-instructors": ("driving-instructor-manchester.html", "driving instructors in Manchester", "DriveSQ's instructors give every lesson booked here. Read about them on DriveSQ's"),
             "manual-driving-lessons": ("manual-driving-lessons-manchester.html", "manual driving lessons in Manchester", "Manual pass rates at every Greater Manchester test centre, and DriveSQ's manual lesson prices, are on DriveSQ's"),
@@ -337,7 +337,7 @@ DSQ_BORO = {k: (f"driving-lessons-{k}.html", f"driving lessons in {k.capitalize(
 
 
 def dsq_note(page, label, lead):
-    return f'<div class="note rv"><b>More from DriveSQ:</b> {lead} <a href="{DSQ_SITE}{page}">{label}</a> page.</div>'
+    return f'<div class="note rv"><b>More from DriveSQ:</b> {lead} <a href="{page if page.startswith("http") else DSQ_SITE + page}">{label}</a> page.</div>'
 
 
 def build_town(t):
