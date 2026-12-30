@@ -323,6 +323,23 @@ def common_faq(place, near):
 
 
 # ---------------------------------------------------------------- pages
+# One link from each PullAway page to the DriveSQ page on the same subject. DriveSQ owns PullAway and gives the lessons, so its page is the fuller source.
+DSQ_SITE = "https://www.drivesq.co.uk/"
+DSQ_MORE = {"automatic-driving-lessons": ("automatic-driving-lessons-manchester.html", "automatic driving lessons in Manchester", "The month-by-month share of learners asking for automatic, and the automatic pass rate at every Greater Manchester test centre, are on DriveSQ's"),
+            "intensive-driving-courses": ("intensive-driving-course-manchester.html", "intensive driving courses in Manchester", "Course lengths, prices and how DriveSQ plans an intensive course around a test date are on DriveSQ's"),
+            "female-driving-instructors": ("female-driving-instructor-manchester.html", "female driving instructors in Manchester", "DriveSQ gives these lessons. How to ask for a female instructor, and the areas covered, are on DriveSQ's"),
+            "driving-instructors": ("driving-instructor-manchester.html", "driving instructors in Manchester", "DriveSQ's instructors give every lesson booked here. Read about them on DriveSQ's"),
+            "manual-driving-lessons": ("manual-driving-lessons-manchester.html", "manual driving lessons in Manchester", "Manual pass rates at every Greater Manchester test centre, and DriveSQ's manual lesson prices, are on DriveSQ's"),
+            "nervous-drivers": ("nervous-driver-lessons-manchester.html", "lessons for nervous drivers in Manchester", "How DriveSQ paces lessons for nervous learners is on DriveSQ's"),
+            "refresher-driving-lessons": ("refresher-driving-lessons-manchester.html", "refresher driving lessons in Manchester", "What a DriveSQ refresher covers, and its prices, are on DriveSQ's"),
+            "pass-plus": ("pass-plus-manchester.html", "Pass Plus in Manchester", "The six Pass Plus modules and DriveSQ's price are on DriveSQ's")}
+DSQ_BORO = {k: (f"driving-lessons-{k}.html", f"driving lessons in {k.capitalize()}") for k in ("manchester", "salford", "trafford", "stockport", "tameside", "oldham", "rochdale", "bury", "bolton")}
+
+
+def dsq_note(page, label, lead):
+    return f'<div class="note rv"><b>More from DriveSQ:</b> {lead} <a href="{DSQ_SITE}{page}">{label}</a> page.</div>'
+
+
 def build_town(t):
     b = G.BOROUGHS[t["borough"]]; path = turl(t); name = t["name"]; near = nearest(t["lat"], t["lon"]); mi, ck = near[0]; s = CS[ck]; c = G.CENTRES[ck]
     crumbs = [("PullAway", "/"), (f"{b['name']}", burl(t["borough"])), (name, None)]
@@ -375,6 +392,7 @@ def build_borough(k):
     cards = "".join(f'<a class="card rv d{i % 3}" href="{turl(t)}"><h3>{esc(t["name"])}</h3><p>{esc(t["feel"][0].upper() + t["feel"][1:])}. Postcodes {esc(", ".join(t["pcs"]))}.</p></a>' for i, t in enumerate(towns))
     body += sec(h(f"{name} areas", f"Choose your part of {esc(name)}", esc(b["learn"])) + f'<div class="grid g3c" style="margin-top:22px">{cards}</div>', "", "areas")
     body += sec(h("Prices", f"What driving lessons cost in {esc(name)}") + '<div style="margin-top:20px" class="narrow">' + price_table(True) + "</div>", "soft", "prices")
+    body += sec(dsq_note(*DSQ_BORO[k], f"Prices, the full cost to pass and real pass rates for the test centres near {esc(name)} are on DriveSQ's"))
     body += sec(h("Your driving test", f"Test centres for {esc(name)} learners", "Pass rates published by the DVSA.") + '<div style="margin-top:22px">' + centre_cards(show) + "</div>")
     body += HOW + PORTAL
     body += sec(h("Postcodes", f"Postcode districts we cover in {esc(name)}") + chips([(pc, purl(pc) if pc in POSTCODE_PAGES else None) for pc in pcs]) +
@@ -505,8 +523,8 @@ def build_lesson(slug, label):
     body = head(title, desc, path, [service_ld(label, "Greater Manchester", path, L["kind"]), crumbs_ld(crumbs, path), faq_ld(qa)])
     body += hero(crumbs, L["h1"], L["lead"], ["Nine boroughs covered", "Picked up from your door", "No payment to book"])
     body += sec(h(label, "What to expect", esc(L["intro"])) + '<div class="grid g4c" style="margin-top:22px">' + "".join(f'<div class="card rv d{i}"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(L["points"])) + "</div>")
-    if slug == "automatic-driving-lessons":
-        body += sec('<div class="note rv"><b>The figures behind it:</b> the month-by-month share of learners asking for automatic, and the automatic pass rate at every Greater Manchester test centre, are on DriveSQ\'s <a href="https://www.drivesq.co.uk/automatic-driving-lessons-manchester.html">automatic driving lessons in Manchester</a> page.</div>')
+    if slug in DSQ_MORE:
+        body += sec(dsq_note(*DSQ_MORE[slug]))
     if L["auto"]:
         rows = "".join(f'<tr><td><a href="{curl(k)}">{esc(c["name"])}</a></td><td class=n>{CS[k]["auto"]}%</td><td class=n>{CS[k]["p"]}%</td><td class=n>{num(CS[k]["auton"])}</td></tr>' for k, c in G.CENTRES.items())
         body += sec(h("The figures", "Automatic pass rates at local test centres", "April 2025 to March 2026, DVSA.") + f'<div style="margin-top:20px" class="narrow"><div class="tbl rv"><table><thead><tr><th>Test centre</th><th class="n">Automatic</th><th class="n">All cars</th><th class="n">Automatic tests</th></tr></thead><tbody>{rows}</tbody></table></div></div>', "soft")
