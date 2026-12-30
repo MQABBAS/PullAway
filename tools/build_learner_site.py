@@ -392,7 +392,7 @@ def build_borough(k):
     cards = "".join(f'<a class="card rv d{i % 3}" href="{turl(t)}"><h3>{esc(t["name"])}</h3><p>{esc(t["feel"][0].upper() + t["feel"][1:])}. Postcodes {esc(", ".join(t["pcs"]))}.</p></a>' for i, t in enumerate(towns))
     body += sec(h(f"{name} areas", f"Choose your part of {esc(name)}", esc(b["learn"])) + f'<div class="grid g3c" style="margin-top:22px">{cards}</div>', "", "areas")
     body += sec(h("Prices", f"What driving lessons cost in {esc(name)}") + '<div style="margin-top:20px" class="narrow">' + price_table(True) + "</div>", "soft", "prices")
-    body += sec(dsq_note(*DSQ_BORO[k], f"Prices, the full cost to pass and real pass rates for the test centres near {esc(name)} are on DriveSQ's"))
+    body += sec(dsq_note(*DSQ_BORO[k], ("Prices, the full cost to pass, a postcode test centre tool and real pass rates for all 9 test centres are on DriveSQ's" if k == "manchester" else f"Prices and pass rates for the test centres near {esc(name)} are on DriveSQ's")))
     body += sec(h("Your driving test", f"Test centres for {esc(name)} learners", "Pass rates published by the DVSA.") + '<div style="margin-top:22px">' + centre_cards(show) + "</div>")
     body += HOW + PORTAL
     body += sec(h("Postcodes", f"Postcode districts we cover in {esc(name)}") + chips([(pc, purl(pc) if pc in POSTCODE_PAGES else None) for pc in pcs]) +
